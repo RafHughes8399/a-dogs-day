@@ -89,7 +89,8 @@ maybe a recipe_system. it can get all the recipe componetns
 unless we introduce some active component for the indivudal hud elemnetns as well as the entity as a whole ? that could solve our problem
 then incoporate that into the render check for the hud system ? so like if it has a hidden_component and is hidden then dont render ?
 
-that would simplify things
+that would simplify things. then these buttons can be given the component and the page nav can just signal the recipe component to 
+hide one and show the other. that works much better i like that
 
 amongst some art pieces including:
 -> hud elements for recipes 
@@ -99,4 +100,12 @@ amongst some art pieces including:
 -> dogmatix and the cauldron
 -> gromit on the plane, like on a runway
 -> then that wildwood dog knitting
--> sandvich food art
+-> sandvich food art x 
+-> tiger pie x 
+-> bucket of pizzles
+-> the foot fetish
+-> the mum statue
+-> the raf coding
+-> jonah's khiri and mack
+-> dad salt factory ? somehow maybe him in some yoga pose ? him doing the downward dog ? 
+-> the pisa dogs
