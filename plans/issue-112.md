@@ -12,6 +12,12 @@ i.e you select a recipe to cook, and then you send a dog to work the station
 bene
 
 
+## Button scaling
+adjustments must be made to the button building for two things. 
+1. the base dimensions for each button must be defined in config and applied to buiildesr
+2. the rendberable component needs to take in a scale argument so it can be applied properly
+
+
 ## The Recipe Hud Interface
 this needs a rework on a multitude of levels i suppose. we are to take a different approach. it should be a carousel with one 
 button showing at a time not four. 
@@ -93,7 +99,9 @@ that would simplify things. then these buttons can be given the component and th
 hide one and show the other. that works much better i like that
 
 amongst some art pieces including:
--> hud elements for recipes 
+-> hud elements for recipes
+-> page navigation buttons
+-> inventory category icons 
 -> more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 -> daft pug
 -> ben but 
