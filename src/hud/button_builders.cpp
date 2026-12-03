@@ -5,6 +5,7 @@
 #include <algorithm>
 #include "sprite.h"
 
+// TODO ADD PARAM FOR SCALE
 void button_builders::build_button(size_t id, Vector2 position, sprite::sprite& sprite, hitbox::hitbox& hitbox,
     size_t action, components::click_payload payload, Vector2 scale, Vector2 offset){
     component_helpers::add_hud_positional_component(id, position);
