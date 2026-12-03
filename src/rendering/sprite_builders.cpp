@@ -313,6 +313,7 @@ sprite::sprite sprite_builders::build_background_sprite(){
         entity_config::background_attributes[entity_config::attributes::animations]);
 }
 
+// TODO update these values, they should not all be the same size 
 sprite::sprite sprite_builders::build_button_sprite(size_t texture_id, const char *button_path){
     return build_sprite(textures::textures_.get_texture(texture_id, button_path), hud_config::decoration_button_attributes[entity_config::attributes::frame_width], 
          hud_config::decoration_button_attributes[entity_config::attributes::frame_height],  hud_config::decoration_button_attributes[entity_config::attributes::frames],  hud_config::decoration_button_attributes[entity_config::attributes::animations]);
@@ -325,6 +326,13 @@ sprite::sprite sprite_builders::build_sell_decoration_button_sprite(){
 }
 sprite::sprite sprite_builders::build_to_storage_decoration_button_sprite(){
     return build_button_sprite(textures::to_storage_button, hud_config::store_item_path);
+}
+sprite::sprite sprite_builders::build_next_page_button_sprite(){
+    return sprite_builders::build_button_sprite(textures::next_page_button, hud_config::next_page_navigation_path);
+}
+sprite::sprite sprite_builders::build_previous_page_button_sprite(){
+    return sprite_builders::build_button_sprite(textures::previous_page_button, hud_config::previous_page_navigation_path);
+
 }
 sprite::sprite sprite_builders::build_item_sprite(size_t category, size_t id){
     if(category == entity_config::station_category){

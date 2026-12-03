@@ -44,6 +44,8 @@ namespace button_builders {
     void build_brisket_leftovers_button(size_t id, Vector2 position, size_t recipe);
     void build_steak_leftovers_button(size_t id, Vector2 position, size_t recipe);
     void build_page_navigation_button(size_t id, Vector2 position, int direction);
+    void build_previous_page_navigation_button(size_t id, Vector2 position);
+    void build_next_page_navigation_button(size_t id, Vector2 position);
     void build_inventory_category_button(size_t id, Vector2 position, size_t category);
 
     // decoration button builders

@@ -104,6 +104,7 @@ amongst some art pieces including:
 -> tiger pie x 
 -> bucket of pizzles
 -> the foot fetish
+-> la tour pizzel
 -> the mum statue
 -> the raf coding
 -> jonah's khiri and mack

@@ -201,6 +201,8 @@ namespace sprite_builders{
     sprite::sprite build_move_decoration_button_sprite();
     sprite::sprite build_sell_decoration_button_sprite();
     sprite::sprite build_to_storage_decoration_button_sprite();
+    sprite::sprite build_next_page_button_sprite();
+    sprite::sprite build_previous_page_button_sprite();
     sprite::sprite build_item_sprite(size_t category, size_t id);
 
     sprite::sprite build_nine_corner_piece();

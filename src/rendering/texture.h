@@ -98,6 +98,8 @@ namespace textures{
         nine_sprite_vertical,
         nine_sprite_horizontal,
         to_storage_button,
+        next_page_button,
+        previous_page_button,
         move_decoration_button,
         sell_decoration_button,
         ficus_lytra,

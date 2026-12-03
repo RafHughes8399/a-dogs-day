@@ -109,11 +109,11 @@ void game::game::init(){
         entity_config::decorations::dog_painting, entity_config::decorations::frangipani,
         entity_config::decorations::pavlov, entity_config::decorations::ficus_lytra,
         entity_config::decorations::polish_cow, entity_config::decorations::conversation_pit};
-    const size_t stock_copies = 5;
+    const size_t stock_copies = 8;
     const float stock_gap = level_config::edge_weight * 0.5f;
     const float stock_left = level_config::edge_weight * 6;
-    const float stock_right = level_config::edge_weight * 47;
-    const float stock_bottom = level_config::edge_weight * 47;
+    const float stock_right = level_config::edge_weight * 54;
+    const float stock_bottom = level_config::edge_weight * 54;
     float stock_x = stock_left;
     float stock_y = level_config::edge_weight * 33;
     float stock_row_height = 0.0f;
