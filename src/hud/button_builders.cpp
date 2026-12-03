@@ -5,6 +5,7 @@
 #include <algorithm>
 #include "sprite.h"
 
+// TODO ADD PARAM FOR SCALE
 void button_builders::build_button(size_t id, Vector2 position, sprite::sprite& sprite, hitbox::hitbox& hitbox,
     size_t action, components::click_payload payload, Vector2 scale, Vector2 offset){
     component_helpers::add_hud_positional_component(id, position);
@@ -181,8 +182,26 @@ void button_builders::build_inventory_category_button(size_t id, Vector2 positio
 }
 void button_builders::build_page_navigation_button(size_t id, Vector2 position, int direction){
     auto sprite = sprite_builders::build_to_storage_decoration_button_sprite();
+    
     auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y,
         hud_config::page_nav_button_size, hud_config::page_nav_button_size});
-    build_button(id, position, sprite, hitbox, hud_config::click_actions::change_page,
-        components::page_turn{direction});
+        build_button(id, position, sprite, hitbox, hud_config::click_actions::change_page,
+            components::page_turn{direction});
+        }
+void button_builders::build_next_page_navigation_button(size_t id, Vector2 position){
+    auto sprite = sprite_builders::build_next_page_button_sprite();
+    
+    auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y,
+        hud_config::page_nav_button_size, hud_config::page_nav_button_size});
+        build_button(id, position, sprite, hitbox, hud_config::click_actions::change_page,
+            components::page_turn{1});
 }
+void button_builders::build_previous_page_navigation_button(size_t id, Vector2 position){
+    auto sprite = sprite_builders::build_previous_page_button_sprite();
+    
+    auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y,
+        hud_config::page_nav_button_size, hud_config::page_nav_button_size});
+        build_button(id, position, sprite, hitbox, hud_config::click_actions::change_page,
+            components::page_turn{-1});
+}
+

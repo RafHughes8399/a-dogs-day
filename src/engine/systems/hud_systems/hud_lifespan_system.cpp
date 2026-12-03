@@ -22,8 +22,14 @@ size_t hud_systems::hud_lifespan_system::create_inventory_menu(size_t category){
     auto buffer = hud_config::inventory_category_button_buffer;
     for(size_t slot = 0; slot < static_cast<size_t>(entity_config::item_categories_size); ++slot){
         auto offset = Vector2{-(size + buffer), buffer + static_cast<float>(slot) * (size + buffer)};
-        request_button(root, hud_config::button_kinds::inventory_category_button,
-            Vector2Add(anchor, offset), slot);
+        if(slot % 2 == 0){
+            request_button(root, hud_config::button_kinds::next_page_button,
+                Vector2Add(anchor, offset), slot);
+        }
+        else{
+            request_button(root, hud_config::button_kinds::previous_page_button,
+                Vector2Add(anchor, offset), slot);
+        }
     }
     return root;
 }

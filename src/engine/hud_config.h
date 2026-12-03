@@ -77,6 +77,8 @@ namespace hud_config{
     inline const char* move_decoration_path = "../sprites/hud/move-decoration.png";
     inline const char* store_item_path = "../sprites/hud/store-decoration.png";
     inline const char* sell_decoration_path = "../sprites/hud/sell-decoration.png";
+    inline const char* previous_page_navigation_path = "../sprites/hud/previous-page.png";
+    inline const char* next_page_navigation_path = "../sprites/hud/next-page.png";
     inline const float edit_wheel_attributes[entity_config::attributes::size] = {35.0f, 35.0f, static_cast<float>(game_config::hold_duration),  1.0f}; // for now, pending animation play speed implementation , frames is 90
 
     inline const float nine_sprite_corner_width = level_config::edge_weight * 0.5;
