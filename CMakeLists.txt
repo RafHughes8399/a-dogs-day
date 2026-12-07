@@ -153,6 +153,7 @@ add_library(components
   src/engine/components/hud_components/hud_component.cpp
   src/engine/components/hud_components/clickable_component.cpp
   src/engine/components/hud_components/hoverable_component.cpp
+  src/engine/components/hud_components/hidden_component.cpp
   src/engine/components/hud_components/owner_component.cpp
   src/engine/components/hud_components/inventory_storage_component.cpp)
 link_libraries(components)
@@ -208,7 +209,7 @@ link_libraries(hitbox)
 add_library(texture src/rendering/texture.cpp)
 link_libraries(texture)
 
-add_library(entities src/entities/ecs_builders.cpp src/hud/button_builders.cpp src/hud/page_builders.cpp)
+add_library(entities src/entities/ecs_builders.cpp src/hud/button_builders.cpp src/hud/page_builders.cpp src/hud/hud_builders.cpp)
 link_libraries(entities)
 
 add_library(render_layer src/engine/structures/render_layer.cpp)

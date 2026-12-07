@@ -16,6 +16,7 @@ namespace recipe_config{
         entity_config::foods::lasagna,
         entity_config::foods::bone_biscuits,
         entity_config::foods::mutton,
+        entity_config::foods::tiger_pie,
     };
     inline std::vector<int> espresso_station_recipes = {
         entity_config::foods::espresso,
@@ -39,6 +40,7 @@ namespace recipe_config{
         entity_config::foods::steak_leftovers,
         entity_config::foods::muttoff,
         entity_config::foods::prozac,
+        entity_config::foods::sandvich,
     };
 }
 #endif

@@ -83,6 +83,8 @@ namespace entity_config{
         brisket_leftovers,
         steak_leftovers,
         escargot,
+        tiger_pie,
+        sandvich,
         foods_size
     };
     enum decorations{
@@ -250,6 +252,8 @@ namespace entity_config{
     inline const char* muttoff_food_path = "../sprites/muttoff.png"; // TODO art not made yet
     inline const char* prozac_food_path = "../sprites/prozac.png"; // TODO art not made yet
     inline const char* escargot_food_path = "../sprites/escargot.png"; // TODO art not made yet
+    inline const char* tiger_pie_food_path = "../sprites/tiger-pie.png";
+    inline const char* sandvich_food_path = "../sprites/sandvich.png";
 
     inline const float station_width = level_config::edge_weight * 1.5f;
     inline const float station_height = level_config::edge_weight * 1.5f;
@@ -343,22 +347,13 @@ namespace entity_config{
 
     // food is a small one-tile entity; it reuses the test_decoration texture for now.
     inline const float test_food_attributes[attributes::size] = {level_config::edge_weight, level_config::edge_weight, 1.0f, 1.0f};
-    inline const float lasagna_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
-    inline const float espresso_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
-    inline const float cutlets_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
-    inline const float mutton_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
-    inline const float muttoff_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
-    inline const float prozac_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
-    inline const float escargot_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
+    inline const float food_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
 
     inline const Vector2 station_slot_left  = Vector2Zero();
     inline const Vector2 station_slot_right = Vector2Zero();
 
     inline const float station_reach = level_config::edge_weight * 0.5f;
 
-
-
-    
 
 }
 #endif

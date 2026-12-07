@@ -98,6 +98,20 @@ then incoporate that into the render check for the hud system ? so like if it ha
 that would simplify things. then these buttons can be given the component and the page nav can just signal the recipe component to 
 hide one and show the other. that works much better i like that
 
+that is better. so to summarise what we need for the hud stuff only
+-> extract the cooking hud creation to a hud builder as it should be
+-> build the left and right page nav buttons, scale them by half compared to their original size
+-> introduce the hidden component for these buttons and add them to these recipe buttons builders
+-> scaffold the on click behaviour for these recipes
+-> recipes compoennt on the same entitiy that knows what recipes it has and is active. like it knows the buttons ? std vector size t kind of thing 
+-> the reciep component i think is needed for the "backend" calculation of like cooking and producign the food. 
+-> but then how are they linked, how are they stored. through the elements in the hud component. ok so they can just 
+
+
+-> each station should have its own hud builder function that passes in an id list of buttons to build and then uses the button factory to build them
+-> the list of buttons to build would be defined in the hug config for each station based on the entity config enum that defines the fod 
+
+before we wrpa this up. when hovering, slightly adjust hte postion so it doesnt step on the toes of others. slightlt increase the station recipe hud size and bring it down a little bit 
 amongst some art pieces including:
 -> hud elements for recipes
 -> page navigation buttons

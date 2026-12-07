@@ -122,6 +122,7 @@ namespace hud_systems{
         : defined_clicks_(){
             defined_clicks_[hud_config::click_actions::select_recipe] = select_recipe;
             defined_clicks_[hud_config::click_actions::change_page] = change_page;
+            defined_clicks_[hud_config::click_actions::change_recipe] = change_recipe;
             defined_clicks_[hud_config::click_actions::move_decoration] = move_decoration;
             defined_clicks_[hud_config::click_actions::sell_decoration] = sell_decoration;
             defined_clicks_[hud_config::click_actions::store_item] = store_item;
@@ -131,6 +132,8 @@ namespace hud_systems{
 
         static void select_recipe(size_t button, const components::click_payload& payload);
         static void change_page(size_t button, const components::click_payload& payload);
+        static void change_recipe(size_t button, const components::click_payload& payload);
+        static components::hidden_component* hidden_of(std::optional<size_t> button);
         static void move_decoration(size_t button, const components::click_payload& payload);
         static void sell_decoration(size_t button, const components::click_payload& payload);
         static void store_item(size_t button, const components::click_payload& payload);

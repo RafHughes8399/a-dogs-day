@@ -111,8 +111,30 @@ namespace factories{
         food_factory()
         :food_builders_({
             [](size_t id, Vector2 position) -> void {ecs_entities::build_lasagna(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_bone_biscuits(id, position);},
             [](size_t id, Vector2 position) -> void {ecs_entities::build_espresso(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_cutlets(id, position);}
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_pup_cup(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_cutlets(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_boiled_chicken(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_risotto(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_carbonara(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_bird(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_sausage_on_a_stick(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_pork_knuckles(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_lemongrass(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_mutton(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_muttoff(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_prozac(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_charpoocherie_board(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_cheddar(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_parmigiano(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_shishamo(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_rabbit_foot(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_brisket_leftovers(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_steak_leftovers(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_escargot(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_tiger_pie(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_sandvich(id, position);}
         }){
 
         }

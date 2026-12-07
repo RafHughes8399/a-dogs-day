@@ -5,11 +5,13 @@
 #include "entity_config.h"
 #include "game_config.h"
 #include "raylib.h"
+#include <vector>
 
 namespace hud_config{
     enum click_actions{
         select_recipe = 0,
         change_page,
+        change_recipe,
         move_decoration,
         sell_decoration,
         store_item,
@@ -25,6 +27,9 @@ namespace hud_config{
         previous_page_button,
         next_page_button,
         inventory_category_button,
+        recipe_button,
+        previous_recipe_button,
+        next_recipe_button,
         button_kinds_size
     };
     inline const Rectangle inventory_item_slot_dimensions = Rectangle {0.0, 0.0, level_config::edge_weight * 2.5f, level_config::edge_weight * 2.5f};
@@ -32,6 +37,12 @@ namespace hud_config{
     inline const Vector2 button_hover_scale = Vector2 {1.25f, 1.25f};
     inline const Rectangle menu_frame = Rectangle{400.0f, 400.0f, 200.0f, 200.0f};
     inline const float page_nav_button_size = 20;
+    inline const float page_nav_button_art_size = 32.0f;
+    inline const float page_nav_button_attributes[entity_config::attributes::size] = {
+        page_nav_button_art_size, page_nav_button_art_size, 1.0f, 1.0f};
+    inline const float page_nav_button_scale = page_nav_button_size / page_nav_button_art_size;
+    inline const float recipe_nav_button_scale = 0.5f;
+    inline const float recipe_nav_button_size = page_nav_button_art_size * recipe_nav_button_scale;
     inline const float page_nav_button_buffer = level_config::edge_weight * 0.25f;
     inline const float inventory_category_button_size = 40.0f;
     inline const float inventory_category_button_buffer = page_nav_button_buffer;
@@ -109,11 +120,30 @@ namespace hud_config{
     inline const float reicpe_icon_width_buffer = entity_config::food_width * 0.2;
     inline const float recipe_icon_height_buffer = reicpe_icon_width_buffer;
 
-    inline const int recipe_rows = 2;
-    inline const int recipe_columns = 2;
     inline const Rectangle cook_station_hud_sprite = {0.0f, 0.0f,
-        recipe_columns * (recipe_icon_width + reicpe_icon_width_buffer),
-        recipe_rows * (recipe_icon_height + recipe_icon_height_buffer) };
+        2 * (recipe_icon_width + reicpe_icon_width_buffer),
+        2 * (recipe_icon_height + recipe_icon_height_buffer) };
+    inline const Color cook_station_hud_tint = Color{201, 176, 138, 255};
+    inline const std::vector<size_t> stove_hud_foods = {
+        entity_config::foods::cutlets, entity_config::foods::boiled_chicken,
+        entity_config::foods::risotto, entity_config::foods::carbonara,
+        entity_config::foods::escargot};
+    inline const std::vector<size_t> oven_hud_foods = {
+        entity_config::foods::lasagna, entity_config::foods::bone_biscuits,
+        entity_config::foods::mutton, entity_config::foods::tiger_pie};
+    inline const std::vector<size_t> espresso_station_hud_foods = {
+        entity_config::foods::espresso, entity_config::foods::pup_cup};
+    inline const std::vector<size_t> bush_hud_foods = {
+        entity_config::foods::bird, entity_config::foods::sausage_on_a_stick,
+        entity_config::foods::lemongrass, entity_config::foods::pork_knuckles};
+    inline const std::vector<size_t> chopping_board_hud_foods = {
+        entity_config::foods::charpoocherie_board, entity_config::foods::cheddar,
+        entity_config::foods::parmigiano, entity_config::foods::shishamo,
+        entity_config::foods::rabbit_foot};
+    inline const std::vector<size_t> mini_fridge_hud_foods = {
+        entity_config::foods::brisket_leftovers, entity_config::foods::steak_leftovers,
+        entity_config::foods::muttoff, entity_config::foods::prozac,
+        entity_config::foods::sandvich};
     inline const Vector2 cook_station_hud_offset = {entity_config::station_width - (entity_config::station_width / 4), entity_config::station_height  * -0.5f};
 
     inline const float decoration_hud_height_ratio = 0.6f;

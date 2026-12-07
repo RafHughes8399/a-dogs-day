@@ -368,3 +368,22 @@ SCENARIO("add_items_to_counter stocks a counter through the item system", "[coun
         }
     }
 }
+
+SCENARIO("a counter shows the sprite of whichever food it holds", "[counter][storage][push]"){
+    GIVEN("an empty counter"){
+        testing::ecs_test_game game;
+        auto counter_id = game.create_wooden_food_counter(counter_spot);
+
+        THEN("every food has a sprite of its own to show"){
+            REQUIRE(sprite_builders::build_food_sprites().size() == entity_config::foods_size);
+        }
+        THEN("each food pushed on is the food the slot renders"){
+            for(size_t food = 0; food < entity_config::foods_size; ++food){
+                push(counter_id, food);
+                CAPTURE(food);
+                REQUIRE(food_slot(counter_id) != nullptr);
+                REQUIRE(food_slot(counter_id)->get_active_index() == food);
+            }
+        }
+    }
+}

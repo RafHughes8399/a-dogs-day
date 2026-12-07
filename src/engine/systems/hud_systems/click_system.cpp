@@ -32,13 +32,25 @@ bool hud_systems::click_system::click(Vector2 position){
     defined_clicks_[clickable->get_action()](hud_id, clickable->get_payload());
     return true;
 }
+components::hidden_component* hud_systems::click_system::hidden_of(std::optional<size_t> button){
+    if(not button){ return nullptr; }
+    return component_managers::hud_hidden_manager_.get_component(*button);
+}
 void hud_systems::click_system::select_recipe(size_t button, const components::click_payload& payload){
+    (void) button;
+    (void) payload;
+}
+void hud_systems::click_system::change_recipe(size_t button, const components::click_payload& payload){
     auto* owner = component_managers::hud_owner_manager_.get_component(button);
-    auto* choice = std::get_if<components::recipe_choice>(&payload);
-    if(owner == nullptr or choice == nullptr){ return; }
+    auto* navigation = std::get_if<components::page_turn>(&payload);
+    if(owner == nullptr or navigation == nullptr){ return; }
     auto* recipes = component_managers::entity_recipes_manager_.get_component(owner->get_owner());
-    if(recipes == nullptr){ return; }
-    recipes->select_recipe(choice->get_recipe_id());
+    if(recipes == nullptr or recipes->get_selected_recipes().empty()){ return; }
+    if(auto* hidden = hidden_of(recipes->get_selected_recipe().get_button())){ hidden->hide(); }
+    if(navigation->get_direction() < 0){ recipes->previous_recipe(); }
+    else{ recipes->next_recipe(); }
+    if(auto* hidden = hidden_of(recipes->get_selected_recipe().get_button())){ hidden->show(); }
+    hud_spatial_system::get_instance().refresh_hover();
 }
 void hud_systems::click_system::change_page(size_t button, const components::click_payload& payload){
     (void) button;

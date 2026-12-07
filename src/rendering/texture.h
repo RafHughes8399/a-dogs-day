@@ -92,6 +92,8 @@ namespace textures{
         muttoff,
         prozac,
         escargot,
+        tiger_pie,
+        sandvich,
         background,
         nine_sprite_corner,
         nine_sprite_centre,

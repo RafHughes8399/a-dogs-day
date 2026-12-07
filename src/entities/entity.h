@@ -106,8 +106,30 @@ namespace ecs_entities {
 
     void build_food(size_t id, Vector2 position, sprite::sprite food_sprite);
         void build_lasagna(size_t id, Vector2 position);
+        void build_bone_biscuits(size_t id, Vector2 position);
         void build_espresso(size_t id, Vector2 position);
+        void build_pup_cup(size_t id, Vector2 position);
         void build_cutlets(size_t id, Vector2 position);
+        void build_boiled_chicken(size_t id, Vector2 position);
+        void build_risotto(size_t id, Vector2 position);
+        void build_carbonara(size_t id, Vector2 position);
+        void build_bird(size_t id, Vector2 position);
+        void build_sausage_on_a_stick(size_t id, Vector2 position);
+        void build_pork_knuckles(size_t id, Vector2 position);
+        void build_lemongrass(size_t id, Vector2 position);
+        void build_mutton(size_t id, Vector2 position);
+        void build_muttoff(size_t id, Vector2 position);
+        void build_prozac(size_t id, Vector2 position);
+        void build_charpoocherie_board(size_t id, Vector2 position);
+        void build_cheddar(size_t id, Vector2 position);
+        void build_parmigiano(size_t id, Vector2 position);
+        void build_shishamo(size_t id, Vector2 position);
+        void build_rabbit_foot(size_t id, Vector2 position);
+        void build_brisket_leftovers(size_t id, Vector2 position);
+        void build_steak_leftovers(size_t id, Vector2 position);
+        void build_escargot(size_t id, Vector2 position);
+        void build_tiger_pie(size_t id, Vector2 position);
+        void build_sandvich(size_t id, Vector2 position);
 
     // the level backdrop - renderable only, no hitbox, no collision
     void build_background(size_t id);

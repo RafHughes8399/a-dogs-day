@@ -17,6 +17,12 @@ void recipe::recipe::materialise(){
 
     count_ = 0;
 }
+void recipe::recipe::set_button(size_t button){
+    button_ = button;
+}
+std::optional<size_t> recipe::recipe::get_button() const{
+    return button_;
+}
 
 std::vector<recipe::recipe> recipe_builders::build_recipes(std::vector<int>& food_ids){
     std::vector<recipe::recipe> recipes;

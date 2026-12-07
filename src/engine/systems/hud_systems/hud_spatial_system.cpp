@@ -90,6 +90,8 @@ bool hud_systems::hud_spatial_system::is_hoverable_element(size_t element_id){
         and is_hud_element_active(element_id);
 }
 bool hud_systems::hud_spatial_system::is_hud_element_active(size_t element_id){
+    auto* hidden = component_managers::hud_hidden_manager_.get_component(element_id);
+    if(hidden != nullptr and hidden->is_hidden()){ return false; }
     auto hud_owner = component_managers::hud_owner_manager_.get_component(element_id);
     if(not hud_owner) {return false;}
     auto hud = component_managers::hud_manager_.get_component(hud_owner->get_owner());

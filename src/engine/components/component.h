@@ -78,11 +78,11 @@ private:
 };
 class recipe_choice{
     public:
-        explicit recipe_choice(size_t recipe_id)
-        : recipe_id_(recipe_id){}
-        size_t get_recipe_id() const;
+        explicit recipe_choice(size_t food_id)
+        : food_id_(food_id){}
+        size_t get_food_id() const;
     private:
-        size_t recipe_id_;
+        size_t food_id_;
 };
 class page_turn{
     public:
@@ -140,6 +140,23 @@ class hoverable_component{
         Vector2 get_scale() const;
     private:
         Vector2 scale_;
+};
+class hidden_component{
+    public:
+        ~hidden_component() = default;
+        hidden_component(bool hidden = false)
+        : hidden_(hidden){}
+        hidden_component(const hidden_component& other) = default;
+        hidden_component(hidden_component&& other) = default;
+
+        hidden_component& operator=(const hidden_component& other) = default;
+        hidden_component& operator=(hidden_component&& other) = default;
+
+        bool is_hidden() const;
+        void show();
+        void hide();
+    private:
+        bool hidden_;
 };
 class collision_component {
 public:
@@ -444,6 +461,9 @@ class recipes_component{
         recipes_component& operator=(recipes_component&& other) = default;
 
         void select_recipe(size_t index);
+        void next_recipe();
+        void previous_recipe();
+        recipe::recipe* find_recipe(size_t food);
         std::vector<recipe::recipe>& get_selected_recipes();
         recipe::recipe& get_selected_recipe();
     private:
@@ -665,6 +685,7 @@ namespace component_builders{
     components::clickable_component build_hud_clickable_component(size_t action, components::click_payload payload = {});
     components::owner_component build_hud_owner_component(size_t owner);
     components::hoverable_component build_hud_hoverable_component(Vector2 scale);
+    components::hidden_component build_hud_hidden_component(bool hidden);
 }
 
 #endif

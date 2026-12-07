@@ -21,7 +21,9 @@ void hud_systems::hud_rendering_system::render(int frame){
         for(auto element : hud_component.get_elements()){
             auto* element_position = component_managers::hud_positional_manager_.get_component(element);
             auto* element_renderable = component_managers::hud_renderable_manager_.get_component(element);
+            auto* element_hidden = component_managers::hud_hidden_manager_.get_component(element);
             if(element_position == nullptr or element_renderable == nullptr){ continue; }
+            if(element_hidden != nullptr and element_hidden->is_hidden()){ continue; }
             auto element_screen = GetWorldToScreen2D(element_position->get_position(),
                 systems::rendering_system::get_instance().get_camera());
             for(auto& body : element_renderable->get_layers()){
