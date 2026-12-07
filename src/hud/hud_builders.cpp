@@ -45,9 +45,9 @@ void hud_builders::build_cooking_station_hud(size_t owner, const std::vector<siz
     }
     auto navigation_y = origin.y + (panel.height - navigation_size) / 2.0f;
     lifespan.request_button(owner, hud_config::button_kinds::previous_recipe_button,
-        Vector2{origin.x, navigation_y});
+        Vector2{origin.x + 4, navigation_y});
     lifespan.request_button(owner, hud_config::button_kinds::next_recipe_button,
-        Vector2{origin.x + panel.width - navigation_size, navigation_y});
+        Vector2{origin.x + panel.width - navigation_size - 4, navigation_y});
 }
 void hud_builders::build_stove_hud(size_t owner){
     build_cooking_station_hud(owner, hud_config::stove_hud_foods);

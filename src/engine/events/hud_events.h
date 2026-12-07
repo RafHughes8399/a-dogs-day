@@ -7,8 +7,9 @@ namespace events{
 
     class hover_hud_entity : public event{
         public:
-            hover_hud_entity(int prev_hovered, int current_hovered)
-            :event(ids::hover_hud_entity_id), prev_hovered_(prev_hovered), current_hovered_(current_hovered){}
+            hover_hud_entity(int prev_hovered, int current_hovered, Vector2 prev_hovered_position)
+            :event(ids::hover_hud_entity_id), prev_hovered_(prev_hovered), current_hovered_(current_hovered),
+            prev_hovered_position_(prev_hovered_position){}
 
             static int get_static_type(){
                 return ids::hover_hud_entity_id;
@@ -19,8 +20,12 @@ namespace events{
             int get_current_hovered() const{
                 return current_hovered_;
             }
+            Vector2 get_previous_hovered_position() const{
+                return prev_hovered_position_;
+            }
         private:
             const int prev_hovered_;
+            const Vector2 prev_hovered_position_;
             const int current_hovered_;
     };
     class item_from_inventory : public event{

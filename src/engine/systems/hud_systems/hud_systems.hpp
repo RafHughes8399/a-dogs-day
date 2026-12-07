@@ -29,6 +29,7 @@ namespace hud_systems{
             event_interface::unsubscribe<events::move_entity>(move_entity_handler_);
             event_interface::unsubscribe<events::camera_moved>(camera_moved_handler_);
             event_interface::unsubscribe<events::cursor_moved>(cursor_moved_handler_);
+            event_interface::unsubscribe<events::hover_hud_entity>(hover_hud_entity_handler_);
         }
         hud_spatial_system(const hud_spatial_system& other) = delete;
         hud_spatial_system(hud_spatial_system&& other) = delete;
@@ -41,6 +42,7 @@ namespace hud_systems{
         void on_moved_entity(const events::move_entity& event);
         void on_camera_moved(const events::camera_moved& event);
         void on_cursor_moved(const events::cursor_moved& event);
+        void on_hover_hud_entity(const events::hover_hud_entity& event);
         void refresh_hover();
         void track(size_t hud_id);
         void untrack(size_t hud_id);
@@ -59,12 +61,14 @@ namespace hud_systems{
           move_entity_handler_([this](const events::move_entity& event) -> void {on_moved_entity(event);}),
           camera_moved_handler_([this](const events::camera_moved& event) -> void {on_camera_moved(event);}),
           cursor_moved_handler_([this](const events::cursor_moved& event) -> void {on_cursor_moved(event);}),
+          hover_hud_entity_handler_([this](const events::hover_hud_entity& event) -> void {on_hover_hud_entity(event);}),
           elements_(world_bounds, MAX_DEPTH, component_managers::hud_collision_manager_){
             event_interface::subscribe<events::create_hud_element>(create_hud_element_handler_);
             event_interface::subscribe<events::remove_hud_element>(remove_hud_element_handler_);
             event_interface::subscribe<events::move_entity>(move_entity_handler_);
             event_interface::subscribe<events::camera_moved>(camera_moved_handler_);
             event_interface::subscribe<events::cursor_moved>(cursor_moved_handler_);
+            event_interface::subscribe<events::hover_hud_entity>(hover_hud_entity_handler_);
         }
         void move_hud(components::hud_component& hud, Vector2 delta);
         bool is_hud_element_active(size_t element_id);
@@ -75,6 +79,7 @@ namespace hud_systems{
         events::event_handler<events::move_entity> move_entity_handler_;
         events::event_handler<events::camera_moved> camera_moved_handler_;
         events::event_handler<events::cursor_moved> cursor_moved_handler_;
+        events::event_handler<events::hover_hud_entity> hover_hud_entity_handler_;
         tree::ecs_quadtree elements_;
         int cursor_id_ = game_config::empty_entity;
     };
@@ -203,6 +208,7 @@ namespace hud_systems{
             }
             events::event_handler<events::remove_hud_element> remove_hud_element_handler_;
             int hovered_element_id_ = game_config::empty_entity;
+            Vector2 pre_hover_position = game_config::dead_vector;
     };
     class hud {
     public:

@@ -34,14 +34,14 @@ namespace hud_config{
     };
     inline const Rectangle inventory_item_slot_dimensions = Rectangle {0.0, 0.0, level_config::edge_weight * 2.5f, level_config::edge_weight * 2.5f};
     inline const float inventory_item_fit = level_config::edge_weight * 3.0f;
-    inline const Vector2 button_hover_scale = Vector2 {1.25f, 1.25f};
+    inline const Vector2 button_hover_scale = Vector2 {1.15f, 1.15f};
     inline const Rectangle menu_frame = Rectangle{400.0f, 400.0f, 200.0f, 200.0f};
     inline const float page_nav_button_size = 20;
     inline const float page_nav_button_art_size = 32.0f;
     inline const float page_nav_button_attributes[entity_config::attributes::size] = {
         page_nav_button_art_size, page_nav_button_art_size, 1.0f, 1.0f};
     inline const float page_nav_button_scale = page_nav_button_size / page_nav_button_art_size;
-    inline const float recipe_nav_button_scale = 0.5f;
+    inline const float recipe_nav_button_scale = 0.35f;
     inline const float recipe_nav_button_size = page_nav_button_art_size * recipe_nav_button_scale;
     inline const float page_nav_button_buffer = level_config::edge_weight * 0.25f;
     inline const float inventory_category_button_size = 40.0f;
@@ -144,7 +144,7 @@ namespace hud_config{
         entity_config::foods::brisket_leftovers, entity_config::foods::steak_leftovers,
         entity_config::foods::muttoff, entity_config::foods::prozac,
         entity_config::foods::sandvich};
-    inline const Vector2 cook_station_hud_offset = {entity_config::station_width - (entity_config::station_width / 4), entity_config::station_height  * -0.5f};
+    inline const Vector2 cook_station_hud_offset = {entity_config::station_width - (entity_config::station_width / 6), entity_config::station_height  * 0.1f};
 
     inline const float decoration_hud_height_ratio = 0.6f;
     inline const float decoration_hud_corner_scale = 0.5f;

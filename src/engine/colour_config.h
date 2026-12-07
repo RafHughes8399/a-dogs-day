@@ -32,5 +32,13 @@ namespace colour_config{
     inline const std::vector<Color> lionel_base_colours = {
         GetColor(0x481b0affu), GetColor(0x53210fffu), GetColor(0x4f1905ffu), GetColor(0x5a2b1affu), GetColor(0x642a15ffu), GetColor(0x60240effu),
         GetColor(0x121413ffu), GetColor(0x4f2312ffu)};
+
+
+    inline const Color hud_base_green = GetColor(0x003300ffu);
+    inline const Color hud_darker_green = GetColor(0x022902ffu);
+    inline const Color hud_lighter_green = GetColor(0x023c02ffu);
+    inline const Color hud_base_brown = GetColor(0x592506ffu);
+    inline const Color hud_darker_brown = GetColor(0x4e2905ffu);
+    inline const Color hud_lighter_brown = GetColor(0x5f3307ffu);
 }
 #endif

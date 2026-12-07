@@ -276,29 +276,14 @@ sprite::sprite sprite_builders::build_nine_horizontal_piece(){
     return build_sprite(textures::textures_.get_texture(textures::nine_sprite_horizontal, hud_config::nine_sprite_horizontal_path), hud_config::nine_sprite_centre_width, hud_config::nine_sprite_corner_height, hud_config::nine_sprite_frames, hud_config::nine_sprite_animations);
 }
 sprite::nine_sprite sprite_builders::build_decoration_nine_sprite(Rectangle frame){
-    return sprite::nine_sprite(frame, WHITE, hud_config::decoration_hud_corner_scale);
+    return sprite::nine_sprite(frame, colour_config::hud_base_brown, hud_config::decoration_hud_corner_scale);
 }
 sprite::nine_sprite sprite_builders::build_menu_page_nine_sprite(Rectangle frame){
     return sprite::nine_sprite(frame, WHITE, hud_config::decoration_hud_corner_scale);
 }
 
-sprite::nine_sprite sprite_builders::build_stove_nine_sprite(){
-    return sprite::nine_sprite(hud_config::cook_station_hud_sprite, hud_config::cook_station_hud_tint);
-}
-sprite::nine_sprite sprite_builders::build_oven_nine_sprite(){
-    return sprite::nine_sprite(hud_config::cook_station_hud_sprite, hud_config::cook_station_hud_tint);
-}
-sprite::nine_sprite sprite_builders::build_espresso_station_nine_sprite(){
-    return sprite::nine_sprite(hud_config::cook_station_hud_sprite, hud_config::cook_station_hud_tint);
-}
-sprite::nine_sprite sprite_builders::build_mini_fridge_nine_sprite(){
-    return sprite::nine_sprite(hud_config::cook_station_hud_sprite, hud_config::cook_station_hud_tint);
-}
-sprite::nine_sprite sprite_builders::build_bush_nine_sprite(){
-    return sprite::nine_sprite(hud_config::cook_station_hud_sprite, hud_config::cook_station_hud_tint);
-}
-sprite::nine_sprite sprite_builders::build_chopping_board_nine_sprite(){
-    return sprite::nine_sprite(hud_config::cook_station_hud_sprite, hud_config::cook_station_hud_tint);
+sprite::nine_sprite sprite_builders::build_cooking_station_nine_sprite(){
+    return sprite::nine_sprite(hud_config::cook_station_hud_sprite, colour_config::hud_base_brown);
 }
 sprite::sprite sprite_builders::build_background_sprite(){
     // TODO * load all the images, then patch them to add everything 

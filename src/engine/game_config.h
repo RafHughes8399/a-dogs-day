@@ -82,6 +82,8 @@ namespace game_config {
     inline const int empty_entity = -1;
 
     inline const int cook_speed = 2;
+
+    inline const Vector2 dead_vector = {-1, -1};
 }
 
 #endif

@@ -112,9 +112,18 @@ that is better. so to summarise what we need for the hud stuff only
 -> the list of buttons to build would be defined in the hug config for each station based on the entity config enum that defines the fod 
 
 before we wrpa this up. when hovering, slightly adjust hte postion so it doesnt step on the toes of others. slightlt increase the station recipe hud size and bring it down a little bit 
+
+
+### and some more todo:
+- curve the nine sprite [done]
+- establish a concrete colour palette for the hud elements and adjust the hues of the elements x 
+- frames for inventory items. i gues so they look more like contained slots [JUST THIS ONE]
+- capping the scaale so that it fits within the bounds of the slot.  or maybe the 0.25 hover scale is just too much. go to 18. and a positional offset when hovered to pull it back slightly x 
+- shrink the nav buttons in the recipe element x 
+- when dog is interacting with decoration / station, hide the left hud element
 amongst some art pieces including:
--> hud elements for recipes
--> page navigation buttons
+-> hud elements for recipes x 
+-> page navigation buttons x 
 -> inventory category icons 
 -> more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 -> daft pug

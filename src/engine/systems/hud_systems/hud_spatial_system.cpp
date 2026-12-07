@@ -27,6 +27,26 @@ void hud_systems::hud_spatial_system::on_cursor_moved(const events::cursor_moved
     cursor_id_ = static_cast<int>(event.get_id());
     refresh_hover();
 }
+
+void hud_systems::hud_spatial_system::on_hover_hud_entity(const events::hover_hud_entity& event){
+    // update the position of the new entity
+    // reset the position of the old entity
+    auto prev_entity_position = component_managers::hud_positional_manager_.get_component(event.get_previous_hovered());
+    if(prev_entity_position){
+        prev_entity_position->set_position(event.get_previous_hovered_position());
+    }
+
+    auto new_entity_position_cmp = component_managers::hud_positional_manager_.get_component(event.get_current_hovered());
+    auto hitbox_cmp = component_managers::hud_collision_manager_.get_component(event.get_current_hovered());
+    if(not new_entity_position_cmp or not hitbox_cmp){
+        return;
+    }
+    auto position = new_entity_position_cmp->get_position();
+    // get the scale diff and then adjust the position as so
+    auto hitbox = Rectangle{hitbox_cmp->get_hitbox_component().get_hitbox().get_box()};
+    Vector2 delta = {(hitbox.width * hud_config::button_hover_scale.x) - hitbox.width, (hitbox.height * hud_config::button_hover_scale.y) - hitbox.height};
+    new_entity_position_cmp->set_position(Vector2Subtract(position, delta));
+}
 void hud_systems::hud_spatial_system::refresh_hover(){
     if(cursor_id_ == game_config::empty_entity){ return; }
     auto cursor = static_cast<size_t>(cursor_id_);
