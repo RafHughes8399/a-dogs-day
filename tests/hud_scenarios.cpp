@@ -230,9 +230,14 @@ namespace {
         return component_managers::hud_manager_.get_component(owner)->get_elements();
     }
 
-    std::vector<size_t> recipe_buttons_of(size_t owner){
-        const auto& elements = elements_of(owner);
-        return std::vector<size_t>(elements.begin() + hud_config::decoration_hud_button_count, elements.end());
+    size_t next_recipe_button_of(size_t owner){
+        return elements_of(owner).back();
+    }
+
+    Vector2 centre_of(size_t hud_id){
+        auto box = component_managers::hud_collision_manager_.get_component(hud_id)
+            ->get_hitbox_component().get_hitbox().get_box();
+        return Vector2{box.x + box.width * 0.5f, box.y + box.height * 0.5f};
     }
 }
 
@@ -334,88 +339,6 @@ SCENARIO("destroying an owner destroys its hud elements", "[hud][lifespan]"){
     }
 }
 
-SCENARIO("a cooking station is built with a recipe button per recipe", "[hud][button]"){
-    GIVEN("a stove, which has four recipes"){
-        testing::ecs_test_game game;
-        auto& lifespan = systems::entity_lifespan_system::get_instance();
-        auto& hud_spatial = hud_systems::hud_spatial_system::get_instance();
-        const Vector2 position{level_config::graph_x + 64.0f, level_config::graph_y + 64.0f};
-        auto stove = lifespan.create_stove(position);
-        const auto buttons = recipe_buttons_of(stove);
-
-        THEN("it owns four recipe buttons on top of its three decoration buttons, all in the hud tree"){
-            REQUIRE(buttons.size() == 4);
-            REQUIRE(elements_of(stove).size() == 7);
-            REQUIRE(hud_spatial.tracked_count() == 7);
-        }
-        THEN("each button selects the recipe at its own index"){
-            for(size_t index = 0; index < buttons.size(); ++index){
-                auto* clickable = component_managers::hud_clickable_manager_.get_component(buttons[index]);
-                CAPTURE(index);
-                REQUIRE(clickable != nullptr);
-                REQUIRE(clickable->get_action() == hud_config::click_actions::select_recipe);
-                auto* choice = std::get_if<components::recipe_choice>(&clickable->get_payload());
-                REQUIRE(choice != nullptr);
-                REQUIRE(choice->get_recipe_id() == index);
-            }
-        }
-        THEN("each button has a position, a renderable and a hud box"){
-            for(auto button : buttons){
-                REQUIRE(component_managers::hud_positional_manager_.get_component(button) != nullptr);
-                REQUIRE(component_managers::hud_renderable_manager_.get_component(button) != nullptr);
-                REQUIRE(component_managers::hud_collision_manager_.get_component(button) != nullptr);
-            }
-        }
-        THEN("the buttons fill a two by two grid from the hud's top left"){
-            auto origin = Vector2Add(position, hud_config::cook_station_hud_offset);
-            auto step_x = hud_config::recipe_icon_width + hud_config::reicpe_icon_width_buffer;
-            auto step_y = hud_config::recipe_icon_height + hud_config::recipe_icon_height_buffer;
-            auto first = Vector2Add(origin, Vector2{hud_config::reicpe_icon_width_buffer * 0.5f,
-                hud_config::recipe_icon_height_buffer * 0.5f});
-            std::vector<Vector2> expected{
-                first,
-                Vector2Add(first, Vector2{step_x, 0.0f}),
-                Vector2Add(first, Vector2{0.0f, step_y}),
-                Vector2Add(first, Vector2{step_x, step_y})};
-            for(size_t index = 0; index < buttons.size(); ++index){
-                auto actual = component_managers::hud_positional_manager_.get_component(buttons[index])->get_position();
-                CAPTURE(index);
-                REQUIRE(Vector2Equals(actual, expected[index]));
-            }
-        }
-        THEN("a button is only hit once its stove is selected"){
-            auto box = component_managers::hud_collision_manager_.get_component(buttons[3])
-                ->get_hitbox_component().get_hitbox().get_box();
-            auto centre = Vector2{box.x + box.width * 0.5f, box.y + box.height * 0.5f};
-            REQUIRE(hud_spatial.check_collision_with(centre) == game_config::empty_entity);
-            systems::selection_system::get_instance().select(stove);
-            REQUIRE(hud_spatial.check_collision_with(centre) == static_cast<int>(buttons[3]));
-        }
-
-        WHEN("the stove is destroyed"){
-            lifespan.destroy_cooking_station(stove);
-
-            THEN("its buttons go with it"){
-                REQUIRE(hud_spatial.tracked_count() == 0);
-                REQUIRE(component_managers::hud_owner_manager_.size() == 0);
-                REQUIRE(component_managers::hud_clickable_manager_.size() == 0);
-            }
-        }
-    }
-
-    GIVEN("a chopping board, which has more recipes than one page holds"){
-        testing::ecs_test_game game;
-        auto& lifespan = systems::entity_lifespan_system::get_instance();
-        auto board = lifespan.create_chopping_board(
-            Vector2{level_config::graph_x + 64.0f, level_config::graph_y + 64.0f});
-
-        THEN("only the first page of buttons is built"){
-            REQUIRE(recipe_config::chopping_board_recipes.size() > 4);
-            REQUIRE(recipe_buttons_of(board).size() == 4);
-        }
-    }
-}
-
 SCENARIO("selecting an owner activates its hud", "[hud][selection]"){
     GIVEN("two stoves, neither selected"){
         testing::ecs_test_game game;
@@ -462,16 +385,8 @@ SCENARIO("selecting an owner activates its hud", "[hud][selection]"){
     }
 }
 
-namespace {
-    Vector2 centre_of(size_t hud_id){
-        auto box = component_managers::hud_collision_manager_.get_component(hud_id)
-            ->get_hitbox_component().get_hitbox().get_box();
-        return Vector2{box.x + box.width * 0.5f, box.y + box.height * 0.5f};
-    }
-}
-
 SCENARIO("clicking a hud button runs its action and keeps the selection", "[hud][click]"){
-    GIVEN("a selected stove and the cursor over its third recipe button"){
+    GIVEN("a selected stove and the cursor over its next recipe button"){
         testing::ecs_test_game game;
         auto& lifespan = systems::entity_lifespan_system::get_instance();
         auto& selection = systems::selection_system::get_instance();
@@ -479,17 +394,16 @@ SCENARIO("clicking a hud button runs its action and keeps the selection", "[hud]
         auto stove = lifespan.create_stove(Vector2{level_config::graph_x + 64.0f, level_config::graph_y + 64.0f});
         auto cursor = game.create_cursor();
         selection.select(stove);
-        auto button = recipe_buttons_of(stove)[2];
-        game.move_entity(cursor, centre_of(button));
+        game.move_entity(cursor, centre_of(next_recipe_button_of(stove)));
         auto* recipes = component_managers::entity_recipes_manager_.get_component(stove);
-        auto third_food = recipes->get_selected_recipes()[2].get_food_id();
-        REQUIRE(recipes->get_selected_recipe().get_food_id() != third_food);
+        auto second_food = recipes->get_recipes()[1].get_food_id();
+        REQUIRE(recipes->get_selected_recipe().get_food_id() != second_food);
 
         WHEN("the left button is pressed"){
             controls.simulate_input(game_config::input{MOUSE_BUTTON_LEFT, game_config::mouse_press}, cursor);
 
-            THEN("the stove's selected recipe becomes the third one"){
-                REQUIRE(recipes->get_selected_recipe().get_food_id() == third_food);
+            THEN("the stove's selected recipe becomes the second one"){
+                REQUIRE(recipes->get_selected_recipe().get_food_id() == second_food);
             }
             THEN("the stove stays selected and its hud stays open"){
                 REQUIRE(selection.selected() == static_cast<int>(stove));
@@ -501,26 +415,8 @@ SCENARIO("clicking a hud button runs its action and keeps the selection", "[hud]
             controls.simulate_input(game_config::input{MOUSE_BUTTON_RIGHT, game_config::mouse_press}, cursor);
 
             THEN("the click is consumed by the hud"){
-                REQUIRE(recipes->get_selected_recipe().get_food_id() == third_food);
+                REQUIRE(recipes->get_selected_recipe().get_food_id() == second_food);
                 REQUIRE(selection.selected() == static_cast<int>(stove));
-            }
-        }
-    }
-
-    GIVEN("a stove whose hud is closed"){
-        testing::ecs_test_game game;
-        auto& lifespan = systems::entity_lifespan_system::get_instance();
-        auto stove = lifespan.create_stove(Vector2{level_config::graph_x + 64.0f, level_config::graph_y + 64.0f});
-        auto button = recipe_buttons_of(stove)[2];
-        auto* recipes = component_managers::entity_recipes_manager_.get_component(stove);
-        auto first_food = recipes->get_selected_recipe().get_food_id();
-
-        WHEN("a click lands where a button would be"){
-            auto consumed = hud_systems::click_system::get_instance().click(centre_of(button));
-
-            THEN("the hud does not consume it and nothing changes"){
-                REQUIRE_FALSE(consumed);
-                REQUIRE(recipes->get_selected_recipe().get_food_id() == first_food);
             }
         }
     }
@@ -554,8 +450,9 @@ SCENARIO("a hud follows its owner when the owner moves", "[hud][move]"){
             }
             THEN("each button's box moves with it"){
                 for(auto button : buttons){
-                    auto box = component_managers::hud_collision_manager_.get_component(button)
-                        ->get_hitbox_component().get_hitbox().get_box();
+                    auto* collision = component_managers::hud_collision_manager_.get_component(button);
+                    if(collision == nullptr){ continue; }
+                    auto box = collision->get_hitbox_component().get_hitbox().get_box();
                     auto position = component_managers::hud_positional_manager_.get_component(button)->get_position();
                     REQUIRE(Vector2Equals(Vector2{box.x, box.y}, position));
                 }
@@ -574,17 +471,17 @@ SCENARIO("every food has its own recipe button builder", "[hud][button]"){
         const Vector2 position{level_config::graph_x + 32.0f, level_config::graph_y + 32.0f};
         const size_t food_count = static_cast<size_t>(entity_config::foods::foods_size);
 
-        THEN("each one is a select-recipe button carrying its recipe index"){
+        THEN("each one is a select-recipe button carrying its food"){
             for(size_t food = 0; food < food_count; ++food){
                 auto id = 100 + food;
-                button_builders::build_recipe_button(food, id, position, food);
+                button_builders::build_recipe_button(food, id, position);
                 auto* clickable = component_managers::hud_clickable_manager_.get_component(id);
                 CAPTURE(food);
                 REQUIRE(clickable != nullptr);
                 REQUIRE(clickable->get_action() == hud_config::click_actions::select_recipe);
                 auto* choice = std::get_if<components::recipe_choice>(&clickable->get_payload());
                 REQUIRE(choice != nullptr);
-                REQUIRE(choice->get_recipe_id() == food);
+                REQUIRE(choice->get_food_id() == food);
                 REQUIRE(component_managers::hud_renderable_manager_.get_component(id) != nullptr);
                 REQUIRE(component_managers::hud_collision_manager_.get_component(id) != nullptr);
             }
@@ -596,7 +493,7 @@ SCENARIO("every food has its own recipe button builder", "[hud][button]"){
         const size_t unknown = static_cast<size_t>(entity_config::foods::foods_size);
 
         WHEN("a recipe button is built for it"){
-            button_builders::build_recipe_button(unknown, 200, Vector2Zero(), 0);
+            button_builders::build_recipe_button(unknown, 200, Vector2Zero());
 
             THEN("nothing is built"){
                 REQUIRE(component_helpers::num_registered_hud_components(200) == 0);
@@ -753,17 +650,22 @@ SCENARIO("a cooking station keeps both its decoration panel and its recipe panel
         THEN("its hud has two panels"){
             REQUIRE(component_managers::hud_manager_.get_component(stove)->get_panels().size() == 2);
         }
-        THEN("the decoration buttons come first and the recipe buttons after"){
+        THEN("the decoration buttons come first, then the recipe icon, then the two navigation buttons"){
             auto& elements = elements_of(stove);
-            for(size_t index = 0; index < elements.size(); ++index){
-                auto action = component_managers::hud_clickable_manager_.get_component(elements[index])->get_action();
+            const auto decoration_end = static_cast<size_t>(hud_config::decoration_hud_button_count);
+            const auto icon_index = decoration_end;
+            REQUIRE(elements.size() == decoration_end + 3);
+            for(size_t index = 0; index < decoration_end; ++index){
                 CAPTURE(index);
-                if(index < static_cast<size_t>(hud_config::decoration_hud_button_count)){
-                    REQUIRE(action != hud_config::click_actions::select_recipe);
-                }
-                else{
-                    REQUIRE(action == hud_config::click_actions::select_recipe);
-                }
+                auto action = component_managers::hud_clickable_manager_.get_component(elements[index])->get_action();
+                REQUIRE(action != hud_config::click_actions::change_recipe);
+            }
+            REQUIRE(component_managers::hud_clickable_manager_.get_component(elements[icon_index]) == nullptr);
+            REQUIRE(component_managers::hud_recipe_icon_manager_.get_component(elements[icon_index]) != nullptr);
+            for(size_t index = icon_index + 1; index < elements.size(); ++index){
+                CAPTURE(index);
+                auto action = component_managers::hud_clickable_manager_.get_component(elements[index])->get_action();
+                REQUIRE(action == hud_config::click_actions::change_recipe);
             }
         }
     }
@@ -833,7 +735,7 @@ SCENARIO("a nine sprite can shrink its corners to fit a narrower frame", "[hud][
     }
 }
 
-SCENARIO("a decoration under the scale threshold keeps its size and gains the border", "[hud][inventory][layout]"){
+SCENARIO("a decoration under the scale threshold keeps its size", "[hud][inventory][layout]"){
     GIVEN("the test decoration, whose largest side is under the threshold"){
         auto size = items::item_encyclopedia::get_instance().definition_of(items::item_ref{entity_config::decoration_category, entity_config::decorations::test_decoration}).get_size();
         auto layout = items::inventory_layout_of(items::item_ref{entity_config::decoration_category, entity_config::decorations::test_decoration});
@@ -842,10 +744,6 @@ SCENARIO("a decoration under the scale threshold keeps its size and gains the bo
             REQUIRE(layout.get_scale() == 1.0f);
             REQUIRE(layout.get_size().x == size.x);
             REQUIRE(layout.get_size().y == size.y);
-        }
-        THEN("its footprint is the size plus the border on each axis"){
-            REQUIRE(layout.get_footprint().x == size.x + hud_config::inventory_item_border);
-            REQUIRE(layout.get_footprint().y == size.y + hud_config::inventory_item_border);
         }
     }
 }
@@ -882,8 +780,8 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
         auto size = items::item_encyclopedia::get_instance().definition_of(gargoyle).get_size();
         auto scale = hud_config::inventory_item_fit / std::max(size.x, size.y);
         auto centred = Vector2{(slot.width - size.x * scale) * 0.5f, (slot.height - size.y * scale) * 0.5f};
-        auto columns = static_cast<int>((hud_config::inventory_slots_column_end - hud_config::inventory_slots_column_start) / slot.width);
-        auto rows = static_cast<int>((hud_config::inventory_slots_row_end - hud_config::inventory_slots_row_start) / slot.height);
+        auto columns = static_cast<int>((hud_config::inventory_slots_column_end - hud_config::inventory_slots_column_start) / (slot.width + hud_config::inventory_item_border));
+        auto rows = static_cast<int>((hud_config::inventory_slots_row_end - hud_config::inventory_slots_row_start) / (slot.height + hud_config::inventory_item_border));
 
         THEN("it starts empty with room for every slot"){
             REQUIRE(storage.size() == 0);
@@ -898,7 +796,7 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
             THEN("the first is centred in the top left slot and the second in the slot beside it"){
                 REQUIRE(first.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x));
                 REQUIRE(first.y == Catch::Approx(hud_config::inventory_slots_row_start + centred.y));
-                REQUIRE(second.x == Catch::Approx(first.x + slot.width));
+                REQUIRE(second.x == Catch::Approx(first.x + slot.width + hud_config::inventory_item_border));
                 REQUIRE(second.y == Catch::Approx(first.y));
                 REQUIRE(storage.size() == 2);
             }
@@ -912,7 +810,7 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
                     REQUIRE(reused.x == Catch::Approx(first.x));
                     REQUIRE(reused.y == Catch::Approx(first.y));
                     auto next = storage.place_at(gargoyle);
-                    REQUIRE(next.x == Catch::Approx(second.x + slot.width));
+                    REQUIRE(next.x == Catch::Approx(second.x + slot.width + hud_config::inventory_item_border));
                 }
             }
         }
@@ -935,8 +833,8 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
 
             THEN("the next item starts the second row at the first column"){
                 REQUIRE(wrapped.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x));
-                REQUIRE(wrapped.y == Catch::Approx(hud_config::inventory_slots_row_start + centred.y + slot.height));
-                REQUIRE(last_in_row.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x + static_cast<float>(columns - 1) * slot.width));
+                REQUIRE(wrapped.y == Catch::Approx(hud_config::inventory_slots_row_start + centred.y + slot.height + hud_config::inventory_item_border));
+                REQUIRE(last_in_row.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x + static_cast<float>(columns - 1) * (slot.width + hud_config::inventory_item_border)));
             }
         }
         WHEN("every slot is filled"){

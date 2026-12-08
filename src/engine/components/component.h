@@ -78,11 +78,11 @@ private:
 };
 class recipe_choice{
     public:
-        explicit recipe_choice(size_t recipe_id)
-        : recipe_id_(recipe_id){}
-        size_t get_recipe_id() const;
+        explicit recipe_choice(size_t food_id)
+        : food_id_(food_id){}
+        size_t get_food_id() const;
     private:
-        size_t recipe_id_;
+        size_t food_id_;
 };
 class page_turn{
     public:
@@ -140,6 +140,23 @@ class hoverable_component{
         Vector2 get_scale() const;
     private:
         Vector2 scale_;
+};
+class hidden_component{
+    public:
+        ~hidden_component() = default;
+        hidden_component(bool hidden = false)
+        : hidden_(hidden){}
+        hidden_component(const hidden_component& other) = default;
+        hidden_component(hidden_component&& other) = default;
+
+        hidden_component& operator=(const hidden_component& other) = default;
+        hidden_component& operator=(hidden_component&& other) = default;
+
+        bool is_hidden() const;
+        void show();
+        void hide();
+    private:
+        bool hidden_;
 };
 class collision_component {
 public:
@@ -444,11 +461,30 @@ class recipes_component{
         recipes_component& operator=(recipes_component&& other) = default;
 
         void select_recipe(size_t index);
-        std::vector<recipe::recipe>& get_selected_recipes();
+        void next_recipe();
+        void previous_recipe();
+        recipe::recipe* find_recipe(size_t food);
+        std::vector<recipe::recipe>& get_recipes();
         recipe::recipe& get_selected_recipe();
+
     private:
         std::vector<recipe::recipe> recipes_;
         size_t selected_recipe_;
+};
+class recipe_icon_component{
+    public:
+        ~recipe_icon_component() = default;
+        recipe_icon_component(recipes_component* recipes)
+        : recipes_(recipes){}
+        recipe_icon_component(const recipe_icon_component& other) = default;
+        recipe_icon_component(recipe_icon_component&& other) = default;
+
+        recipe_icon_component& operator=(const recipe_icon_component& other) = default;
+        recipe_icon_component& operator=(recipe_icon_component&& other) = default;
+
+        sprite::sprite& get_sprite(){ return recipes_->get_selected_recipe().get_sprite(); }
+    private:
+        recipes_component* recipes_;
 };
 
 class renderable_component {
@@ -576,18 +612,21 @@ class inventory_storage_component{
         void attach_button(size_t button);
         bool take_item(size_t button);
         void init_empty_slots(float row_start, float row_end, float column_start, float column_end);
+        void render_frames(Vector2 page_position, int frame);
     private:
         class placement{
             public:
                 placement(size_t definition_id, Rectangle box)
-                : definition_id_(definition_id), box_(box), button_(game_config::empty_entity){}
+                : definition_id_(definition_id), box_(box), button_(game_config::empty_entity), item_frame_(sprite_builders::build_inventory_item_frame(box)){}
                 size_t get_button() const{ return button_; }
                 void set_button(size_t button){ button_ = button; }
                 Vector2 get_position() {return {box_.x, box_.y};}
+                sprite::nine_sprite& get_frame(){ return item_frame_; }
             private:
                 int definition_id_;
                 Rectangle box_;
                 int button_;
+                sprite::nine_sprite item_frame_;
         };
         std::vector<std::vector<placement>> slots_;
         std::queue<Vector2> freed_slots_;
@@ -665,6 +704,7 @@ namespace component_builders{
     components::clickable_component build_hud_clickable_component(size_t action, components::click_payload payload = {});
     components::owner_component build_hud_owner_component(size_t owner);
     components::hoverable_component build_hud_hoverable_component(Vector2 scale);
+    components::hidden_component build_hud_hidden_component(bool hidden);
 }
 
 #endif

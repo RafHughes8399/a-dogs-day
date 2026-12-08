@@ -4,8 +4,8 @@
  * hears about an entity has to see it in the same frame it was created, not the
  * next one.
  */
-#ifndef EVENTS_SYSTEM_EVENTS_H
-#define EVENTS_SYSTEM_EVENTS_H
+#ifndef SYSTEM_EVENTS_H
+#define SYSTEM_EVENTS_H
 
 #include <optional>
 #include <vector>
@@ -34,6 +34,79 @@ namespace events{
 			const size_t id_;
 			const size_t layer_;
 	};
+	// fact: a cooking station exists and its components are registered
+	class cook_station_created : public event{
+		public:
+			cook_station_created(size_t id)
+			: event(ids::cook_station_created_id), id_(id){}
+
+			static int get_static_type(){
+				return ids::cook_station_created_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private:
+			const size_t id_;
+	};
+	// fact: a cooking station is about to be removed, its components still registered
+	class cook_station_destroyed : public event{
+		public:
+			cook_station_destroyed(size_t id)
+			: event(ids::cook_station_destroyed_id), id_(id){}
+
+			static int get_static_type(){
+				return ids::cook_station_destroyed_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private:
+			const size_t id_;
+	};
+	class counter_created : public event{
+		public:
+			counter_created(size_t id)
+			: event(ids::counter_created_id), id_(id){}
+
+			static int get_static_type(){
+				return ids::counter_created_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private:
+			const size_t id_;
+	};
+	// fact: a cooking station is about to be removed, its components still registered
+	class counter_destroyed : public event{
+		public:
+			counter_destroyed(size_t id)
+			: event(ids::counter_destroyed_id), id_(id){}
+
+			static int get_static_type(){
+				return ids::counter_destroyed_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private:
+			const size_t id_;
+	};
+    class recipe_completed : public event{
+        public:
+			recipe_completed(size_t recipe)
+			: event(ids::recipe_completed_id), recipe_(recipe){}
+
+			static int get_static_type(){
+				return ids::recipe_completed_id;
+			}
+			size_t get_recipe() const{
+				return recipe_;
+			}
+		private:
+			const size_t recipe_;
+    };
 	class create_path_to : public event{
 		public:
 			// * checkpoints become legs of their own - src, dst, [c1, c2] queues

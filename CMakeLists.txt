@@ -153,6 +153,7 @@ add_library(components
   src/engine/components/hud_components/hud_component.cpp
   src/engine/components/hud_components/clickable_component.cpp
   src/engine/components/hud_components/hoverable_component.cpp
+  src/engine/components/hud_components/hidden_component.cpp
   src/engine/components/hud_components/owner_component.cpp
   src/engine/components/hud_components/inventory_storage_component.cpp)
 link_libraries(components)
@@ -169,6 +170,7 @@ add_library(systems
   src/engine/systems/dog_systems/npc_system.cpp
   src/engine/systems/dog_systems/customer_table_system.cpp
   src/engine/systems/dog_systems/waiter_idling_system.cpp
+  src/engine/systems/dog_systems/cooking_system.cpp
   src/engine/systems/entity_systems/selection_system.cpp
   src/engine/systems/shared_systems/animation_system.cpp
   src/engine/systems/shared_systems/state_machine_system.cpp
@@ -208,7 +210,7 @@ link_libraries(hitbox)
 add_library(texture src/rendering/texture.cpp)
 link_libraries(texture)
 
-add_library(entities src/entities/ecs_builders.cpp src/hud/button_builders.cpp src/hud/page_builders.cpp)
+add_library(entities src/entities/ecs_builders.cpp src/hud/button_builders.cpp src/hud/page_builders.cpp src/hud/hud_builders.cpp src/hud/icon_builders.cpp)
 link_libraries(entities)
 
 add_library(render_layer src/engine/structures/render_layer.cpp)

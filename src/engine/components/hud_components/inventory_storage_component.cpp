@@ -30,15 +30,24 @@ bool components::inventory_storage_component::empty() const{
 }
 void components::inventory_storage_component::init_empty_slots(float row_start, float row_end, float column_start, float column_end){
     auto slot = hud_config::inventory_item_slot_dimensions;
-    auto rows = static_cast<int>((row_end - row_start) / slot.height);
-    auto columns = static_cast<int>((column_end - column_start) / slot.width);
+    auto row_step = slot.height + hud_config::inventory_item_border;
+    auto column_step = slot.width + hud_config::inventory_item_border;
+    auto rows = static_cast<int>((row_end - row_start) / row_step);
+    auto columns = static_cast<int>((column_end - column_start) / column_step);
     for(int row = 0; row < rows; ++row){
         slots_.emplace_back();
         for(int column = 0; column < columns; ++column){
-            slots_[row].emplace_back(game_config::empty_entity, Rectangle{column_start + column * slot.width, row_start + row * slot.height, slot.width, slot.height});
+            slots_[row].emplace_back(game_config::empty_entity, Rectangle{column_start + column * column_step, row_start + row * row_step, slot.width, slot.height});
         }
     }
     next_free_slot_ = {0,0};
+}
+void components::inventory_storage_component::render_frames(Vector2 page_position, int frame){
+    for(auto& row : slots_){
+        for(auto& slot : row){
+            slot.get_frame().render(Vector2Add(page_position, slot.get_position()), frame);
+        }
+    }
 }
 bool components::inventory_storage_component::can_place(){
     // check the free slots

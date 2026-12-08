@@ -13,22 +13,22 @@
 namespace events{
 	class player_work_station : public event{
 		public:
-			player_work_station(size_t interactor_id, size_t interactee_id)
-			: event(ids::player_work_station_id), interactor_id_(interactor_id),
-			interactee_id_(interactee_id){}
+			player_work_station(size_t player_dog_id_, size_t station_id)
+			: event(ids::player_work_station_id), player_dog_id_(player_dog_id_),
+			station_id_(station_id){}
 
 			static int get_static_type(){
 				return ids::player_work_station_id;
 			}
-			size_t get_interactor_id() const{
-				return interactor_id_;
+			size_t get_player_dog_id() const{
+				return player_dog_id_;
 			}
-			size_t get_interactee_id() const{
-				return interactee_id_;
+			size_t get_station_id() const{
+				return station_id_;
 			}
 		private:
-			const size_t interactor_id_;
-			const size_t interactee_id_;
+			const size_t player_dog_id_;
+			const size_t station_id_;
 	};
 
 	class interaction_finished : public event{

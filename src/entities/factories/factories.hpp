@@ -12,7 +12,19 @@ namespace factories{
 
     class dog_factory{
         public:
+            static dog_factory& get_instance(){
+                static dog_factory instance;
+                return instance;
+            }
             ~dog_factory() = default;
+            dog_factory(const dog_factory& other) = delete;
+            dog_factory(dog_factory&& other) = delete;
+            dog_factory& operator=(const dog_factory& other) = delete;
+            dog_factory& operator=(dog_factory&& other) = delete;
+            
+            void build_customer_dog(size_t id);
+            void build_waiter_dog(size_t waiter, size_t entity_id, Vector2 position);
+        private:
             dog_factory()
             :customer_dogs_({}), customer_builders_({
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_tex(id, position);},
@@ -34,14 +46,7 @@ namespace factories{
             }){
                 refresh_dogs();
             }
-            dog_factory(const dog_factory& other) = default;
-            dog_factory(dog_factory&& other) = default;
-            dog_factory& operator=(const dog_factory& other) = default;
-            dog_factory& operator=(dog_factory&& other) = default;
-            
-            void build_customer_dog(size_t id);
-            void build_waiter_dog(size_t waiter, size_t entity_id, Vector2 position);
-        private:
+
             // define the customer marble bag as per that video
             size_t pick_dog();
             size_t pick_route();
@@ -76,7 +81,18 @@ namespace factories{
     // * similar logic to the ecustomer dogs, but just not randomised
     class station_factory{
         public:
+            static station_factory& get_instance(){
+                static station_factory instance;
+                return instance;
+            }
             ~station_factory() = default;
+            station_factory(const station_factory& other) = delete;
+            station_factory(station_factory&& other) = delete;
+            station_factory& operator=(const station_factory& other) = delete;
+            station_factory& operator=(station_factory&& other) = delete;
+
+            void build_station(size_t station, size_t entity_id, Vector2 position);
+        private:
             station_factory()
             :station_builders_({
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_dining_table(id, position);},
@@ -96,40 +112,107 @@ namespace factories{
             }){
 
             }
-            station_factory(const station_factory& other) = default;
-            station_factory(station_factory&& other) = default;
-            station_factory& operator=(const station_factory& other) = default;
-            station_factory& operator=(station_factory&& other) = default;
 
-            void build_station(size_t station, size_t entity_id, Vector2 position);
-        private:
             std::array<std::function<void(size_t, Vector2)>, entity_config::stations_size> station_builders_;
     };
     class food_factory {
     public:
+        static food_factory& get_instance(){
+            static food_factory instance;
+            return instance;
+        }
         ~food_factory() = default;
+        food_factory(const food_factory& other) = delete;
+        food_factory(food_factory&& other) = delete;
+    
+        food_factory& operator=(const food_factory& other) = delete;
+        food_factory& operator=(food_factory&& other) = delete;
+
+        void build_food(size_t food, size_t entity_id, Vector2 position);
+        sprite::sprite build_food_sprite(size_t food_id);
+        
+    private:
         food_factory()
         :food_builders_({
             [](size_t id, Vector2 position) -> void {ecs_entities::build_lasagna(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_bone_biscuits(id, position);},
             [](size_t id, Vector2 position) -> void {ecs_entities::build_espresso(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_cutlets(id, position);}
-        }){
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_pup_cup(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_cutlets(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_boiled_chicken(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_risotto(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_carbonara(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_bird(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_sausage_on_a_stick(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_pork_knuckles(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_lemongrass(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_mutton(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_muttoff(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_prozac(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_charpoocherie_board(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_cheddar(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_parmigiano(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_shishamo(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_rabbit_foot(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_brisket_leftovers(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_steak_leftovers(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_escargot(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_tiger_pie(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_sandvich(id, position);}
+        }),
+        // * The food sprite builders take a an offset that defaults to the station offset. this is poor for multiple reasons
+        /**
+            * 1. the offset is wrong and bad and stinky 
+            * 2. the default offset should be zero, and it should be the counter that specifies the offset
+            AND TODO: REPLCAE THE LASAGNA CALLS WITH THE ACTUAL CALLS WHEN THE FOOD IS DRAWN
+        */
+        food_sprite_builders_({
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_espresso_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_cutlets_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_mutton_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_muttoff_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_prozac_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_escargot_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_tiger_pie_sprite(Vector2Zero());},
+            []() -> sprite::sprite {return sprite_builders::build_sandvich_sprite(Vector2Zero());}  
+        }){}
 
-        }
-        food_factory(const food_factory& other) = default;
-        food_factory(food_factory&& other) = default;
-    
-        food_factory& operator=(const food_factory& other) = default;
-        food_factory& operator=(food_factory&& other) = default;
-
-        void build_food(size_t food, size_t entity_id, Vector2 position);
-    private:
         std::array<std::function<void(size_t, Vector2)>, entity_config::foods_size> food_builders_;
+        std::array<std::function<sprite::sprite(void)>, entity_config::foods_size> food_sprite_builders_;
     };
 
     class decoration_factory {
     public:
+        static decoration_factory& get_instance(){
+            static decoration_factory instance;
+            return instance;
+        }
         ~decoration_factory() = default;
+        decoration_factory(const decoration_factory& other) = delete;
+        decoration_factory(decoration_factory&& other) = delete;
+
+        decoration_factory& operator=(const decoration_factory& other) = delete;
+        decoration_factory& operator=(decoration_factory&& other) = delete;
+
+        void build_decoration(size_t decoration, size_t entity_id, Vector2 position);
+    private:
         decoration_factory()
         :decoration_builders_({
             [](size_t id, Vector2 position) -> void {ecs_entities::build_test_decoration(id, position);},
@@ -140,18 +223,12 @@ namespace factories{
             [](size_t id, Vector2 position) -> void {ecs_entities::build_poker_table(id, position);},
             [](size_t id, Vector2 position) -> void {ecs_entities::build_dog_painting(id, position);},
             [](size_t id, Vector2 position) -> void {ecs_entities::build_ficus_lytra(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_frangipani(id, position);}
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_frangipani(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_daft_pug(id, position);},
         }){
 
         }
-        decoration_factory(const decoration_factory& other) = default;
-        decoration_factory(decoration_factory&& other) = default;
 
-        decoration_factory& operator=(const decoration_factory& other) = default;
-        decoration_factory& operator=(decoration_factory&& other) = default;
-
-        void build_decoration(size_t decoration, size_t entity_id, Vector2 position);
-    private:
         std::array<std::function<void(size_t, Vector2)>, entity_config::decorations_size> decoration_builders_;
     };
 }

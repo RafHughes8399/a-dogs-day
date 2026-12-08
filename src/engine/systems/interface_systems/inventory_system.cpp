@@ -16,7 +16,6 @@ void systems::inventory_system::on_item_from_inventory(const events::item_from_i
 }
 bool systems::inventory_system::store_item(const items::item_ref& ref){
     auto definition_id = ref.get_id();
-    auto footprint = items::inventory_layout_of(ref).get_footprint();
     auto category = ref.get_category();
     auto pages = menu_navigation_system::get_instance().pages_of(menus::menu_ids::inventory, category);
     if(pages.empty()){

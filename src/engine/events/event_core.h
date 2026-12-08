@@ -66,6 +66,11 @@ namespace events{
 		hover_hud_entity_id,
 		cursor_created_id,
 		item_from_inventory_id,
+		cook_station_created_id,
+		cook_station_destroyed_id,
+        counter_created_id,
+        counter_destroyed_id,
+        recipe_completed_id,
 		size
 	};
 	class event{

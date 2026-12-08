@@ -117,7 +117,7 @@ namespace testing{
 
     size_t ecs_test_game::create_cooking_station(size_t cooking_station, Vector2 position, size_t layer){
         return lifespan_.create([cooking_station, position](size_t id){
-            factories::station_factory().build_station(cooking_station, id, position);
+            factories::station_factory::get_instance().build_station(cooking_station, id, position);
         }, layer);
     }
 
@@ -401,6 +401,7 @@ namespace testing{
              + component_managers::hud_state_machine_manager_.size()
              + component_managers::hud_clickable_manager_.size()
              + component_managers::hud_hoverable_manager_.size()
+             + component_managers::hud_hidden_manager_.size()
              + component_managers::hud_owner_manager_.size()
              + component_managers::hud_inventory_storage_manager_.size();
     }

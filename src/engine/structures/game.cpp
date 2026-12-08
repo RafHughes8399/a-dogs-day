@@ -103,16 +103,17 @@ void game::game::init(){
         Vector2{level_config::edge_weight * 18,level_config::edge_weight * 28});
     lifespan_.create_decoration(entity_config::decorations::conversation_pit,
         Vector2{level_config::edge_weight * 22,level_config::edge_weight * 26});
+    lifespan_.create_decoration(entity_config::daft_pug, {level_config::edge_weight * 30, level_config::edge_weight * 10});
     const std::array<size_t, 8> stock_decorations = {
         entity_config::decorations::gargoyle, entity_config::decorations::poker_table,
         entity_config::decorations::dog_painting, entity_config::decorations::frangipani,
         entity_config::decorations::pavlov, entity_config::decorations::ficus_lytra,
         entity_config::decorations::polish_cow, entity_config::decorations::conversation_pit};
-    const size_t stock_copies = 5;
+    const size_t stock_copies = 8;
     const float stock_gap = level_config::edge_weight * 0.5f;
     const float stock_left = level_config::edge_weight * 6;
-    const float stock_right = level_config::edge_weight * 47;
-    const float stock_bottom = level_config::edge_weight * 47;
+    const float stock_right = level_config::edge_weight * 54;
+    const float stock_bottom = level_config::edge_weight * 54;
     float stock_x = stock_left;
     float stock_y = level_config::edge_weight * 33;
     float stock_row_height = 0.0f;

@@ -1,27 +1,33 @@
 #include "recipe.hpp"
 #include <algorithm>
 #include "config.h"
+#include "debug_log_interface.h"
+#include "factories.hpp"
+#include "food_config.h"
+#include <string>
 void recipe::recipe::cook(float delta){
     elapsed_ += game_config::cook_speed * delta;
-        count_++;
-        elapsed_ = 0;
+    if(elapsed_ >= duration_){complete();}
 }
 size_t recipe::recipe::get_food_id() const{
     return food_id_;
 }
-size_t recipe::recipe::get_count(){
-    return count_;
-}
-void recipe::recipe::materialise(){
+void recipe::recipe::complete(){
     // ! need to emit some form of build event / call
-
-    count_ = 0;
+    debug::log("[recipe::complete] food: " + std::to_string(food_id_) + " - cooking finished, queuing recipe_completed");
+    elapsed_ = 0;
+    std::unique_ptr<events::event> recipe_complete = std::make_unique<events::recipe_completed>(food_id_);
+    event_interface::queue_event(recipe_complete);
+    debug::log("[recipe::complete] food: " + std::to_string(food_id_) + " - recipe_completed queued");
 }
-
-std::vector<recipe::recipe> recipe_builders::build_recipes(std::vector<int>& food_ids){
-    std::vector<recipe::recipe> recipes;
-    std::for_each(food_ids.begin(), food_ids.end(), [&recipes](const int& id) -> void {
-        recipes.emplace_back(id, food_config::cook_duration);
-    });
+sprite::sprite& recipe::recipe::get_sprite(){
+    return sprite_;
+}
+std::vector<recipe::recipe> recipe_builders::build_recipes(const std::vector<size_t>& recipe_ids){
+    auto recipes = std::vector<recipe::recipe>{};
+    for(auto recipe : recipe_ids){
+        auto sprite = factories::food_factory::get_instance().build_food_sprite(recipe);
+        recipes.emplace_back(recipe, food_config::cook_duration, sprite);
+    }
     return recipes;
 }

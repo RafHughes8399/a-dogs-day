@@ -3,8 +3,6 @@
 #include <string>
 #include "component_helpers.hpp"
 #include "hud_element_builders.hpp"
-#include "hud_layout.hpp"
-#include <algorithm>
 
 // ---------------- id allocation ----------------
 size_t systems::entity_lifespan_system::next_id(){
@@ -43,7 +41,7 @@ void systems::entity_lifespan_system::update(float delta){
     return;
 }
 size_t systems::entity_lifespan_system::create_customer_dog(){
-    auto id = create([this](size_t id) -> void { dog_factory_.build_customer_dog(id); },
+    auto id = create([](size_t id) -> void { factories::dog_factory::get_instance().build_customer_dog(id); },
         level_config::draw_layers::dogs);
     npc_system::get_instance().register_customer(id);
     return id;
@@ -58,7 +56,7 @@ size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2
     auto id = create([this](size_t waiter_type, size_t entity_id, Vector2 position) -> void {
         std::cout << "[entity_lifespan_system::create_waiter_dog] build lambda"
             << " waiter_type=" << waiter_type << " entity_id=" << entity_id << std::endl;
-        dog_factory_.build_waiter_dog(waiter_type, entity_id, position); },
+        factories::dog_factory::get_instance().build_waiter_dog(waiter_type, entity_id, position); },
         waiter, position, level_config::draw_layers::dogs);
     std::cout << "[entity_lifespan_system::create_waiter_dog] create_entity announced id="
         << id << std::endl;
@@ -72,7 +70,7 @@ size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2
         npc_system::get_instance().unregister_waiter(entity_id);
 }
 size_t systems::entity_lifespan_system::create_table(size_t entity, Vector2 position){
-    auto id = create([this](size_t id, size_t entity, Vector2 position) -> void { station_factory_.build_station(id, entity, position); },
+    auto id = create([](size_t id, size_t entity, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, entity, position); },
         entity, position, level_config::draw_layers::stations);
     npc_system::get_instance().register_table(id);
     return id;
@@ -83,19 +81,28 @@ void systems::entity_lifespan_system::destroy_table(size_t id){
 }
 
 size_t systems::entity_lifespan_system::create_counter(size_t counter, Vector2 position){
-    auto id = create([this](size_t id, size_t counter, Vector2 position) -> void { station_factory_.build_station(id, counter, position); },
+    auto id = create([](size_t id, size_t counter, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, counter, position); },
         counter, position, level_config::draw_layers::stations);
+    // executed, never queued - dbs::cooking_system must see the counter this frame
+    events::counter_created created{id};
+    event_interface::execute_event(created);
     return id;
 }
 void systems::entity_lifespan_system::destroy_counter(size_t id){
+    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
+    events::counter_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
     destroy(id);
 }
 
 size_t systems::entity_lifespan_system::create_cooking_station(size_t cooking_station, Vector2 position){
-    auto id = create([this](size_t cooking_station, size_t entity_id, Vector2 position) -> void {
-        station_factory_.build_station(cooking_station, entity_id, position); },
+    auto id = create([](size_t cooking_station, size_t entity_id, Vector2 position) -> void {
+        factories::station_factory::get_instance().build_station(cooking_station, entity_id, position); },
         cooking_station, position, level_config::draw_layers::stations);
-    create_cooking_station_hud(id);
+    hud_builders::build_cooking_station_hud(id);
+    // executed, never queued - dbs::cooking_system must see the station this frame
+    events::cook_station_created created{id};
+    event_interface::execute_event(created);
     debug::log("[entity_lifespan_system::create_cooking_station] built cooking station: "
         + std::to_string(cooking_station)
         + ", id: " + std::to_string(id)
@@ -151,51 +158,10 @@ void systems::entity_lifespan_system::destroy_station(size_t id){
 void systems::entity_lifespan_system::destroy_cooking_station(size_t id){
     debug::log("[entity_lifespan_system::destroy_cooking_station] removing cooking station id: "
         + std::to_string(id));
+    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
+    events::cook_station_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
     destroy(id);
-}
-void systems::entity_lifespan_system::create_decoration_hud(size_t owner){
-    auto* selectable = component_managers::entity_selectable_manager_.get_component(owner);
-    auto* collision = component_managers::entity_collision_manager_.get_component(owner);
-    if(component_managers::hud_manager_.get_component(owner) == nullptr
-        or selectable == nullptr or collision == nullptr){ return; }
-    if(selectable->get_kind() != entity_config::selectable_kinds::decoration_kind
-        and selectable->get_kind() != entity_config::selectable_kinds::station_kind){ return; }
-
-    using button_builder = void (*)(size_t, Vector2);
-    const std::array<button_builder, hud_config::decoration_hud_button_count> builders{
-        &button_builders::build_move_decoration_button,
-        &button_builders::build_sell_decoration_button,
-        &button_builders::build_to_storage_decoration_button};
-    auto panel = hud_layout::decoration_panel(collision->get_hitbox_component().get_hitbox().get_box());
-    for(size_t index = 0; index < builders.size(); ++index){
-        auto position = hud_layout::decoration_button_position(panel, index);
-        auto builder = builders[index];
-        hud_systems::hud_lifespan_system::get_instance().create_element(owner,
-            [builder, position](size_t id){ builder(id, position); });
-    }
-}
-void systems::entity_lifespan_system::create_cooking_station_hud(size_t owner){
-    auto* recipes = component_managers::entity_recipes_manager_.get_component(owner);
-    auto* position = component_managers::entity_positional_manager_.get_component(owner);
-    if(recipes == nullptr or position == nullptr){ return; }
-
-    auto origin = Vector2Add(position->get_position(), hud_config::cook_station_hud_offset);
-    auto page_size = static_cast<size_t>(hud_config::recipe_rows * hud_config::recipe_columns);
-    auto count = std::min(recipes->get_selected_recipes().size(), page_size);
-    for(size_t recipe = 0; recipe < count; ++recipe){
-        auto column = static_cast<float>(recipe % static_cast<size_t>(hud_config::recipe_columns));
-        auto row = static_cast<float>(recipe / static_cast<size_t>(hud_config::recipe_columns));
-        Vector2 button_position{
-            origin.x + hud_config::reicpe_icon_width_buffer * 0.5f
-                + column * (hud_config::recipe_icon_width + hud_config::reicpe_icon_width_buffer),
-            origin.y + hud_config::recipe_icon_height_buffer * 0.5f
-                + row * (hud_config::recipe_icon_height + hud_config::recipe_icon_height_buffer)};
-        auto food = recipes->get_selected_recipes()[recipe].get_food_id();
-        hud_systems::hud_lifespan_system::get_instance().create_element(owner,
-            [food, button_position, recipe](size_t id){
-                button_builders::build_recipe_button(food, id, button_position, recipe);
-            });
-    }
 }
 size_t systems::entity_lifespan_system::create_stove(Vector2 position){
     return create_cooking_station(entity_config::stations::stove, position);
@@ -218,8 +184,8 @@ size_t systems::entity_lifespan_system::create_chopping_board(Vector2 position){
 
 size_t systems::entity_lifespan_system::create_food(size_t food, Vector2 position){
     debug::log("[entity_lifespan_system, create food]: create food: " + std::to_string(food) + " at posiiton " + std::to_string(position.x) + ", " + std::to_string(position.y));
-    auto id = create([this](size_t food, size_t entity_id, Vector2 position) -> void {
-        food_factory_.build_food(food, entity_id, position); },
+    auto id = create([](size_t food, size_t entity_id, Vector2 position) -> void {
+        factories::food_factory::get_instance().build_food(food, entity_id, position); },
         food, position, level_config::draw_layers::dogs);
     return id;
 }
@@ -228,8 +194,8 @@ void systems::entity_lifespan_system::destroy_food(size_t id){
 }
 
 size_t systems::entity_lifespan_system::create_decoration(size_t decoration, Vector2 position){
-    auto id = create([this](size_t decoration, size_t entity_id, Vector2 position) -> void {
-        decoration_factory_.build_decoration(decoration, entity_id, position); },
+    auto id = create([](size_t decoration, size_t entity_id, Vector2 position) -> void {
+        factories::decoration_factory::get_instance().build_decoration(decoration, entity_id, position); },
         decoration, position, level_config::draw_layers::decoration);
     return id;
 }

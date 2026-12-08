@@ -167,7 +167,8 @@ namespace sprite_builders{
     sprite::sprite build_gargoyle();
     sprite::sprite build_sam_and_max();
     sprite::sprite build_javier_ceo();
-    sprite::sprite build_gromit_knitting();
+    sprite::sprite build_gromit_plane();
+    sprite::sprite build_daft_pug();
     // *-------------------- station sprites --------------------* //
     sprite::sprite build_table_sprite();
     sprite::sprite build_dining_table_sprite();
@@ -186,20 +187,25 @@ namespace sprite_builders{
     sprite::sprite build_bush_sprite();
     sprite::sprite build_chopping_board_sprite();
     sprite::sprite build_food_sprite();
-    sprite::sprite build_lasagna_sprite();
-    sprite::sprite build_espresso_sprite();
-    sprite::sprite build_cutlets_sprite();
-    sprite::sprite build_mutton_sprite();
-    sprite::sprite build_muttoff_sprite();
-    sprite::sprite build_prozac_sprite();
-    sprite::sprite build_escargot_sprite();
+    sprite::sprite build_lasagna_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_espresso_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_cutlets_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_mutton_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_muttoff_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_prozac_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_escargot_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_tiger_pie_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_sandvich_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_food_item_sprite(size_t food, Vector2 draw_position_offset = entity_config::food_draw_offset);
     std::vector<sprite::sprite> build_food_sprites();
 
     // * ------------------------------- button spirtes ------------------------- * //
-    sprite::sprite build_button_sprite(size_t texutre_id, const char* button_path);
+    sprite::sprite build_button_sprite(size_t texutre_id, const char* button_path, const float attributes[entity_config::attributes::size]);
     sprite::sprite build_move_decoration_button_sprite();
     sprite::sprite build_sell_decoration_button_sprite();
     sprite::sprite build_to_storage_decoration_button_sprite();
+    sprite::sprite build_next_page_button_sprite();
+    sprite::sprite build_previous_page_button_sprite();
     sprite::sprite build_item_sprite(size_t category, size_t id);
 
     sprite::sprite build_nine_corner_piece();
@@ -209,13 +215,8 @@ namespace sprite_builders{
 
     sprite::nine_sprite build_decoration_nine_sprite(Rectangle frame);
 
-    sprite::nine_sprite build_stove_nine_sprite();
-    sprite::nine_sprite build_oven_nine_sprite();
-    sprite::nine_sprite build_espresso_station_nine_sprite();
-    sprite::nine_sprite build_mini_fridge_nine_sprite();
-    sprite::nine_sprite build_bush_nine_sprite();
-    sprite::nine_sprite build_chopping_board_nine_sprite();
-
+    sprite::nine_sprite build_cooking_station_nine_sprite();
+    sprite::nine_sprite build_inventory_item_frame(Rectangle frame);
     sprite::nine_sprite build_menu_page_nine_sprite(Rectangle frame);
 
 

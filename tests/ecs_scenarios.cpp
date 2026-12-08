@@ -648,3 +648,20 @@ SCENARIO("a station's graph footprint and interaction offsets follow it when it 
         }
     }
 }
+
+SCENARIO("every food builds a food entity that knows which food it is", "[ecs][components][food]"){
+    GIVEN("a fresh ecs world"){
+        testing::ecs_test_game game;
+        auto& lifespan = systems::entity_lifespan_system::get_instance();
+        Vector2 spot{level_config::edge_weight * 12.0f, level_config::edge_weight * 12.0f};
+
+        THEN("each food id builds a food entity carrying that id"){
+            for(size_t food = 0; food < entity_config::foods_size; ++food){
+                auto food_id = lifespan.create_food(food, spot);
+                CAPTURE(food);
+                REQUIRE(game.has_food(food_id));
+                REQUIRE(game.food_item_of(food_id) == food);
+            }
+        }
+    }
+}

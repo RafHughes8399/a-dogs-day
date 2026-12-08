@@ -2,9 +2,9 @@
 
 void systems::menu_navigation_system::init(){
     for(size_t menu = 0; menu < static_cast<size_t>(menus::menu_ids_size); ++menu){
-        if(not factory_.has_root(menu)){ continue; }
+        if(not factories::menu_factory::get_instance().has_root(menu)){ continue; }
         auto root = hud_systems::hud_lifespan_system::get_instance().create_menu_page(
-            [this, menu](size_t id) -> void { factory_.build_menu(menu, id); });
+            [menu](size_t id) -> void { factories::menu_factory::get_instance().build_menu(menu, id); });
         menus_.add_root(menu, root);
     }
 }

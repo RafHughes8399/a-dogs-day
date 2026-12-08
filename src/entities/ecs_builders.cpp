@@ -324,7 +324,13 @@ void ecs_entities::build_decoration(size_t id, Vector2 position,
         component_helpers::add_entity_item_component(id, items::item_ref{entity_config::decoration_category, entity_config::decorations::frangipani});
         //systems::animation_system::get_instance().play(id, systems::animation_system::sprite_animation{0, 0, true});
     }
-
+    void ecs_entities::build_daft_pug(size_t id, Vector2 position){
+        build_decoration(id, position,
+        sprite_builders::build_daft_pug(),
+        hitbox_builders::build_daft_pug_hitbox(position));
+        component_helpers::add_entity_item_component(id, items::item_ref{entity_config::decoration_category, entity_config::decorations::daft_pug});
+        //systems::animation_system::get_instance().play(id, systems::animation_system::sprite_animation{0, 0, true});
+    }
 void ecs_entities::build_hud_root(size_t id, Vector2 position, sprite::nine_sprite& panel){
     component_helpers::add_entity_positional_component(id, position);
     component_helpers::add_hud_component(id, panel);
@@ -344,13 +350,13 @@ void ecs_entities::build_station(size_t id, Vector2 position,
 
 void ecs_entities::build_cooking_station(size_t id, Vector2 position,
     sprite::sprite station_sprite, hitbox::hitbox station_hitbox,
-    float station_reach, std::array<std::optional<Vector2>, DIRECTIONS> offsets, std::vector<recipe::recipe> recipes,
-    sprite::nine_sprite hud_sprite){
-        build_station(id, position, station_sprite, station_hitbox, station_reach, offsets, interaction_config::cooking_station_interactee);
+    float station_reach, std::array<std::optional<Vector2>, DIRECTIONS> offsets, std::vector<recipe::recipe> recipes){
+        build_station(id, position, station_sprite, station_hitbox, station_reach, offsets, interaction_config::cooking_station_interactee);        
+        auto hud_frame = sprite_builders::build_cooking_station_nine_sprite();
         component_helpers::add_entity_recipes_component(id, recipes);
         component_helpers::add_entity_state_machine_component(id,
             state_machine_builders::build_cooking_station_state_machine());
-        component_helpers::add_hud_panel(id, hud_sprite, hud_config::cook_station_hud_offset);
+        component_helpers::add_hud_panel(id, hud_frame, hud_config::cook_station_hud_offset);
     }
     void ecs_entities::build_counter(size_t id, Vector2 position, sprite::sprite sprite){
         build_station(id, position,
@@ -408,8 +414,7 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
             entity_config::station_reach,
             {entity_config::station_slot_left, entity_config::station_slot_right,
              std::nullopt, std::nullopt},
-            recipe_builders::build_recipes(recipe_config::stove_recipes),
-            sprite_builders::build_stove_nine_sprite());
+            recipe_builders::build_recipes(recipe_config::stove_recipes));
         }
         void ecs_entities::build_oven(size_t id, Vector2 position){
             build_cooking_station(id, position,
@@ -418,8 +423,7 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
                 entity_config::station_reach,
                 {entity_config::station_slot_left, entity_config::station_slot_right,
                     std::nullopt, std::nullopt},
-                    recipe_builders::build_recipes(recipe_config::oven_recipes),
-                    sprite_builders::build_oven_nine_sprite());
+                    recipe_builders::build_recipes(recipe_config::oven_recipes));
                 }
         void ecs_entities::build_espresso_station(size_t id, Vector2 position){
                     std::vector<recipe::recipe> recipes;
@@ -429,8 +433,7 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
                         entity_config::station_reach,
                         {entity_config::station_slot_left, entity_config::station_slot_right,
                         std::nullopt, std::nullopt},
-                        recipe_builders::build_recipes(recipe_config::espresso_station_recipes),
-                        sprite_builders::build_espresso_station_nine_sprite());
+                        recipe_builders::build_recipes(recipe_config::espresso_station_recipes));
         }
     void ecs_entities::build_mini_fridge(size_t id, Vector2 position){
         std::vector<recipe::recipe> recipes;
@@ -440,8 +443,7 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
             entity_config::station_reach,
             {entity_config::station_slot_left, entity_config::station_slot_right,
              std::nullopt, std::nullopt},
-            recipe_builders::build_recipes(recipe_config::fridge_recipes),
-            sprite_builders::build_mini_fridge_nine_sprite());
+            recipe_builders::build_recipes(recipe_config::fridge_recipes));
     }
     void ecs_entities::build_bush(size_t id, Vector2 position){
         std::vector<recipe::recipe> recipes;
@@ -451,8 +453,7 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
             entity_config::station_reach,
             {entity_config::station_slot_left, entity_config::station_slot_right,
              std::nullopt, std::nullopt},
-            recipe_builders::build_recipes(recipe_config::bush_recipes),
-            sprite_builders::build_bush_nine_sprite());
+            recipe_builders::build_recipes(recipe_config::bush_recipes));
     }
     void ecs_entities::build_chopping_board(size_t id, Vector2 position){
         std::vector<recipe::recipe> recipes;
@@ -462,8 +463,7 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
             entity_config::station_reach,
             {entity_config::station_slot_left, entity_config::station_slot_right,
              std::nullopt, std::nullopt},
-            recipe_builders::build_recipes(recipe_config::chopping_board_recipes),
-            sprite_builders::build_chopping_board_nine_sprite());
+            recipe_builders::build_recipes(recipe_config::chopping_board_recipes));
     }
     /**
         // void build_stove();
@@ -484,15 +484,103 @@ void ecs_entities::build_food(size_t id, Vector2 position, sprite::sprite food_s
 }
     void ecs_entities::build_lasagna(size_t id, Vector2 position){
         build_food(id, position, sprite_builders::build_lasagna_sprite());
-        component_helpers::add_entity_food_component(id, entity_config::lasagna);
+        component_helpers::add_entity_food_component(id, entity_config::foods::lasagna);
+    }
+    void ecs_entities::build_bone_biscuits(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::bone_biscuits);
     }
     void ecs_entities::build_espresso(size_t id, Vector2 position){
         build_food(id, position, sprite_builders::build_espresso_sprite());
-        component_helpers::add_entity_food_component(id, entity_config::espresso);
+        component_helpers::add_entity_food_component(id, entity_config::foods::espresso);
+    }
+    void ecs_entities::build_pup_cup(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::pup_cup);
     }
     void ecs_entities::build_cutlets(size_t id, Vector2 position){
         build_food(id, position, sprite_builders::build_cutlets_sprite());
-        component_helpers::add_entity_food_component(id, entity_config::cutlets);
+        component_helpers::add_entity_food_component(id, entity_config::foods::cutlets);
+    }
+    void ecs_entities::build_boiled_chicken(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::boiled_chicken);
+    }
+    void ecs_entities::build_risotto(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::risotto);
+    }
+    void ecs_entities::build_carbonara(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::carbonara);
+    }
+    void ecs_entities::build_bird(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::bird);
+    }
+    void ecs_entities::build_sausage_on_a_stick(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::sausage_on_a_stick);
+    }
+    void ecs_entities::build_pork_knuckles(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::pork_knuckles);
+    }
+    void ecs_entities::build_lemongrass(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::lemongrass);
+    }
+    void ecs_entities::build_mutton(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_mutton_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::mutton);
+    }
+    void ecs_entities::build_muttoff(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_muttoff_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::muttoff);
+    }
+    void ecs_entities::build_prozac(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_prozac_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::prozac);
+    }
+    void ecs_entities::build_charpoocherie_board(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::charpoocherie_board);
+    }
+    void ecs_entities::build_cheddar(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::cheddar);
+    }
+    void ecs_entities::build_parmigiano(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::parmigiano);
+    }
+    void ecs_entities::build_shishamo(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::shishamo);
+    }
+    void ecs_entities::build_rabbit_foot(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::rabbit_foot);
+    }
+    void ecs_entities::build_brisket_leftovers(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::brisket_leftovers);
+    }
+    void ecs_entities::build_steak_leftovers(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_food_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::steak_leftovers);
+    }
+    void ecs_entities::build_escargot(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_escargot_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::escargot);
+    }
+    void ecs_entities::build_tiger_pie(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_tiger_pie_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::tiger_pie);
+    }
+    void ecs_entities::build_sandvich(size_t id, Vector2 position){
+        build_food(id, position, sprite_builders::build_sandvich_sprite());
+        component_helpers::add_entity_food_component(id, entity_config::foods::sandvich);
     }
 
 // position and renderable only - no hitbox, so it is never in the spatial index

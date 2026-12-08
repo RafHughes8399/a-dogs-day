@@ -55,7 +55,10 @@ std::vector<items::item_definition> items::item_encyclopedia::build_decoration_d
             entity_config::ficus_lytra_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
         item_definition("Frangipani", 10, Vector2{
             entity_config::frangipani_attributes[entity_config::attributes::frame_width],
-            entity_config::frangipani_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category)
+            entity_config::frangipani_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
+        item_definition("Daft Pug", 10, Vector2{
+            entity_config::daft_pug_attributes[entity_config::attributes::frame_width],
+            entity_config::daft_pug_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category)
     };
 }
 std::vector<items::item_definition> items::item_encyclopedia::build_station_definitions(){
@@ -110,9 +113,6 @@ Vector2 items::inventory_layout::get_size() const{
 }
 float items::inventory_layout::get_scale() const{
     return scale_;
-}
-Vector2 items::inventory_layout::get_footprint() const{
-    return Vector2{size_.x + hud_config::inventory_item_border, size_.y + hud_config::inventory_item_border};
 }
 items::inventory_layout items::inventory_layout_of(const item_ref& ref){
     auto size = item_encyclopedia::get_instance().definition_of(ref).get_size();

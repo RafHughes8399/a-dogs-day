@@ -7,6 +7,7 @@
 #include "events.h"
 #include "dog_systems/dog_behavioural_systems.h"
 #include "factories.hpp"
+#include "hud_element_builders.hpp"
 #include "quadtree.h"
 #include "events_interface.h"
 #include "render_layer.h"
@@ -344,7 +345,7 @@ namespace systems{
                 // executed, never queued - listeners must see the entity this frame
                 events::create_entity created{id, layer};
                 event_interface::execute_event(created);
-                create_decoration_hud(id);
+                hud_builders::build_decoration_hud(id);
                 return id;
             }
             size_t create(std::function<void(size_t, Vector2)> build, Vector2 position, size_t layer){
@@ -353,7 +354,7 @@ namespace systems{
                 // executed, never queued - listeners must see the entity this frame
                 events::create_entity created{id, layer};
                 event_interface::execute_event(created);
-                create_decoration_hud(id);
+                hud_builders::build_decoration_hud(id);
                 return id;
             }
             size_t create(std::function<void(size_t, size_t, Vector2)> build, size_t entity, Vector2 position, size_t layer){
@@ -362,7 +363,7 @@ namespace systems{
                 // executed, never queued - listeners must see the entity this frame
                 events::create_entity created{id, layer};
                 event_interface::execute_event(created);
-                create_decoration_hud(id);
+                hud_builders::build_decoration_hud(id);
                 return id;
             }
             size_t create_customer_dog();
@@ -381,8 +382,6 @@ namespace systems{
             void destroy_cooking_station(size_t id);
             void destroy_station(size_t id);
             size_t create_station(size_t station, Vector2 position);
-            void create_decoration_hud(size_t owner);
-            void create_cooking_station_hud(size_t owner);
             size_t create_stove(Vector2 position);
             size_t create_oven(Vector2 position);
             size_t create_espresso_station(Vector2 position);
@@ -410,10 +409,6 @@ namespace systems{
             std::queue<size_t> recycled_ids_;
             size_t fresh_id_ = 0;
 
-            factories::dog_factory dog_factory_;
-            factories::station_factory station_factory_;
-            factories::food_factory food_factory_;
-            factories::decoration_factory decoration_factory_;
             events::event_handler<events::item_from_inventory> item_from_inventory_handler_;
     };
     class interaction_system{
@@ -731,11 +726,13 @@ namespace systems{
             void clear(){
                 customer_table_.clear();
                 waiter_idling_.clear();
+                cooking_.clear();
             }
         private:
             npc_system() = default;
             dbs::customer_table_system customer_table_;
             dbs::waiter_idling_system waiter_idling_;
+            dbs::cooking_system cooking_;
         public:
             void update(float delta, int frame);
     };

@@ -9,7 +9,20 @@
 namespace factories{
     class menu_factory {
     public:
+        static menu_factory& get_instance(){
+            static menu_factory instance;
+            return instance;
+        }
         ~menu_factory() = default;
+        menu_factory(const menu_factory& other) = delete;
+        menu_factory(menu_factory&& other) = delete;
+
+        menu_factory& operator=(const menu_factory& other) = delete;
+        menu_factory& operator=(menu_factory&& other) = delete;
+
+        bool has_root(size_t menu) const;
+        void build_menu(size_t menu, size_t root_id);
+    private:
         menu_factory()
         :builders_({
             nullptr,
@@ -22,15 +35,7 @@ namespace factories{
         }){
 
         }
-        menu_factory(const menu_factory& other) = default;
-        menu_factory(menu_factory&& other) = default;
 
-        menu_factory& operator=(const menu_factory& other) = default;
-        menu_factory& operator=(menu_factory&& other) = default;
-
-        bool has_root(size_t menu) const;
-        void build_menu(size_t menu, size_t root_id);
-    private:
         std::array<std::function<void(size_t)>, menus::menu_ids_size> builders_;
     };
 }

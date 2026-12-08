@@ -76,14 +76,13 @@ namespace systems{
             menu_navigation_system()
             : key_press_handler_([this](const events::key_press& event) -> void {on_key_press(event);}),
               item_from_inventory_handler_([this](const events::item_from_inventory& event) -> void {on_item_from_inventory(event);}),
-              menus_(), factory_(){
+              menus_(){
                 event_interface::subscribe<events::key_press>(key_press_handler_);
                 event_interface::subscribe<events::item_from_inventory>(item_from_inventory_handler_);
             }
             events::event_handler<events::key_press> key_press_handler_;
             events::event_handler<events::item_from_inventory> item_from_inventory_handler_;
             menus::menu_graph menus_;
-            factories::menu_factory factory_;
     };
     class quest_system{
         public:

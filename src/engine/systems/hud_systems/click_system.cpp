@@ -9,9 +9,6 @@
 #include <string>
 #include <variant>
 
-// ! THESE FUNCTIONS SHOULD TRIGGER EVENTS ? I THINK MOST OF THEM SHOULD
-
-
 bool hud_systems::click_system::click(Vector2 position){
     debug::log("[click_system::click] position: " + std::to_string(position.x) + ", " + std::to_string(position.y));
     auto hit = hud_spatial_system::get_instance().check_collision_with(position);
@@ -33,12 +30,18 @@ bool hud_systems::click_system::click(Vector2 position){
     return true;
 }
 void hud_systems::click_system::select_recipe(size_t button, const components::click_payload& payload){
+    (void) button;
+    (void) payload;
+}
+void hud_systems::click_system::change_recipe(size_t button, const components::click_payload& payload){
     auto* owner = component_managers::hud_owner_manager_.get_component(button);
-    auto* choice = std::get_if<components::recipe_choice>(&payload);
-    if(owner == nullptr or choice == nullptr){ return; }
+    auto* navigation = std::get_if<components::page_turn>(&payload);
+    if(owner == nullptr or navigation == nullptr){ return; }
     auto* recipes = component_managers::entity_recipes_manager_.get_component(owner->get_owner());
-    if(recipes == nullptr){ return; }
-    recipes->select_recipe(choice->get_recipe_id());
+    if(recipes == nullptr or recipes->get_recipes().empty()){ return; }
+    if(navigation->get_direction() < 0){ recipes->previous_recipe(); }
+    else{ recipes->next_recipe(); }
+    hud_spatial_system::get_instance().refresh_hover();
 }
 void hud_systems::click_system::change_page(size_t button, const components::click_payload& payload){
     (void) button;

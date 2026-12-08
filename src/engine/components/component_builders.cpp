@@ -80,6 +80,9 @@ components::state_machine_component component_builders::build_hud_state_machine_
 components::hoverable_component component_builders::build_hud_hoverable_component(Vector2 scale){
     return components::hoverable_component(scale);
 }
+components::hidden_component component_builders::build_hud_hidden_component(bool hidden){
+    return components::hidden_component(hidden);
+}
 components::clickable_component component_builders::build_hud_clickable_component(size_t action, components::click_payload payload){
     return components::clickable_component(action, payload);
 }
