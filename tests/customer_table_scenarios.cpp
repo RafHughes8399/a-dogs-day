@@ -743,6 +743,7 @@ SCENARIO("a seated customer survives the departure sweep",
             return game.queued_path_count(customer_id) == 0;
         }, 8000));
         game.tick(0.016f);
+        game.tick(0.016f);
 
         THEN("arriving took the physical claim and sat it down"){
             REQUIRE(claimed_by(table_id, customer_id));

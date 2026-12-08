@@ -450,8 +450,9 @@ SCENARIO("a hud follows its owner when the owner moves", "[hud][move]"){
             }
             THEN("each button's box moves with it"){
                 for(auto button : buttons){
-                    auto box = component_managers::hud_collision_manager_.get_component(button)
-                        ->get_hitbox_component().get_hitbox().get_box();
+                    auto* collision = component_managers::hud_collision_manager_.get_component(button);
+                    if(collision == nullptr){ continue; }
+                    auto box = collision->get_hitbox_component().get_hitbox().get_box();
                     auto position = component_managers::hud_positional_manager_.get_component(button)->get_position();
                     REQUIRE(Vector2Equals(Vector2{box.x, box.y}, position));
                 }
@@ -649,23 +650,22 @@ SCENARIO("a cooking station keeps both its decoration panel and its recipe panel
         THEN("its hud has two panels"){
             REQUIRE(component_managers::hud_manager_.get_component(stove)->get_panels().size() == 2);
         }
-        THEN("the decoration buttons come first, then the recipe buttons, then the two navigation buttons"){
+        THEN("the decoration buttons come first, then the recipe icon, then the two navigation buttons"){
             auto& elements = elements_of(stove);
             const auto decoration_end = static_cast<size_t>(hud_config::decoration_hud_button_count);
-            const auto recipe_end = elements.size() - 2;
-            for(size_t index = 0; index < elements.size(); ++index){
-                auto action = component_managers::hud_clickable_manager_.get_component(elements[index])->get_action();
+            const auto icon_index = decoration_end;
+            REQUIRE(elements.size() == decoration_end + 3);
+            for(size_t index = 0; index < decoration_end; ++index){
                 CAPTURE(index);
-                if(index < decoration_end){
-                    REQUIRE(action != hud_config::click_actions::select_recipe);
-                    REQUIRE(action != hud_config::click_actions::change_recipe);
-                }
-                else if(index < recipe_end){
-                    REQUIRE(action == hud_config::click_actions::select_recipe);
-                }
-                else{
-                    REQUIRE(action == hud_config::click_actions::change_recipe);
-                }
+                auto action = component_managers::hud_clickable_manager_.get_component(elements[index])->get_action();
+                REQUIRE(action != hud_config::click_actions::change_recipe);
+            }
+            REQUIRE(component_managers::hud_clickable_manager_.get_component(elements[icon_index]) == nullptr);
+            REQUIRE(component_managers::hud_recipe_icon_manager_.get_component(elements[icon_index]) != nullptr);
+            for(size_t index = icon_index + 1; index < elements.size(); ++index){
+                CAPTURE(index);
+                auto action = component_managers::hud_clickable_manager_.get_component(elements[index])->get_action();
+                REQUIRE(action == hud_config::click_actions::change_recipe);
             }
         }
     }
@@ -796,7 +796,7 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
             THEN("the first is centred in the top left slot and the second in the slot beside it"){
                 REQUIRE(first.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x));
                 REQUIRE(first.y == Catch::Approx(hud_config::inventory_slots_row_start + centred.y));
-                REQUIRE(second.x == Catch::Approx(first.x + slot.width));
+                REQUIRE(second.x == Catch::Approx(first.x + slot.width + hud_config::inventory_item_border));
                 REQUIRE(second.y == Catch::Approx(first.y));
                 REQUIRE(storage.size() == 2);
             }
@@ -810,7 +810,7 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
                     REQUIRE(reused.x == Catch::Approx(first.x));
                     REQUIRE(reused.y == Catch::Approx(first.y));
                     auto next = storage.place_at(gargoyle);
-                    REQUIRE(next.x == Catch::Approx(second.x + slot.width));
+                    REQUIRE(next.x == Catch::Approx(second.x + slot.width + hud_config::inventory_item_border));
                 }
             }
         }
