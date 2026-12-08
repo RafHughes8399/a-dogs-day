@@ -2,7 +2,9 @@
 #include <cmath>
 #include <raylib.h>
 #include <string>
+#include "colour_config.h"
 #include "config.h"
+#include "hud_config.h"
 #include "sprite.h"
 #include "texture.h"
 #include "debug_log_interface.h"
@@ -279,11 +281,14 @@ sprite::nine_sprite sprite_builders::build_decoration_nine_sprite(Rectangle fram
     return sprite::nine_sprite(frame, colour_config::hud_base_brown, hud_config::decoration_hud_corner_scale);
 }
 sprite::nine_sprite sprite_builders::build_menu_page_nine_sprite(Rectangle frame){
-    return sprite::nine_sprite(frame, WHITE, hud_config::decoration_hud_corner_scale);
+    return sprite::nine_sprite(frame, colour_config::hud_darker_brown, hud_config::decoration_hud_corner_scale);
 }
 
 sprite::nine_sprite sprite_builders::build_cooking_station_nine_sprite(){
     return sprite::nine_sprite(hud_config::cook_station_hud_sprite, colour_config::hud_base_brown);
+}
+sprite::nine_sprite sprite_builders::build_inventory_item_frame(Rectangle frame){
+    return sprite::nine_sprite(frame, colour_config::hud_lighter_brown);
 }
 sprite::sprite sprite_builders::build_background_sprite(){
     // TODO * load all the images, then patch them to add everything 

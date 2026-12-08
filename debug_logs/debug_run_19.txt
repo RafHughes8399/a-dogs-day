@@ -1,0 +1,983 @@
+[15:36:14.270 f000000] [game::init, start] building the starting world
+[15:36:14.603 f000000] [build background]: load tile 1 draw onto image at 0.000000,  0.000000, 768.000000, 768.000000
+[15:36:14.622 f000000] [build background]: load tile 2 draw onto image at 768.000000,  0.000000, 1536.000000, 768.000000
+[15:36:14.642 f000000] [build background]: load tile 3 draw onto image at 1536.000000,  0.000000, 2304.000000, 768.000000
+[15:36:14.662 f000000] [build background]: load tile 4 draw onto image at 2304.000000,  0.000000, 3072.000000, 768.000000
+[15:36:14.690 f000000] [build background]: load tile 5 draw onto image at 0.000000,  768.000000, 768.000000, 1536.000000
+[15:36:14.710 f000000] [build background]: load tile 6 draw onto image at 768.000000,  768.000000, 1536.000000, 1536.000000
+[15:36:14.732 f000000] [build background]: load tile 7 draw onto image at 1536.000000,  768.000000, 2304.000000, 1536.000000
+[15:36:14.753 f000000] [build background]: load tile 8 draw onto image at 2304.000000,  768.000000, 3072.000000, 1536.000000
+[15:36:14.777 f000000] [build background]: load tile 9 draw onto image at 0.000000,  1536.000000, 768.000000, 2304.000000
+[15:36:14.801 f000000] [build background]: load tile 10 draw onto image at 768.000000,  1536.000000, 1536.000000, 2304.000000
+[15:36:14.827 f000000] [build background]: load tile 11 draw onto image at 1536.000000,  1536.000000, 2304.000000, 2304.000000
+[15:36:14.852 f000000] [build background]: load tile 12 draw onto image at 2304.000000,  1536.000000, 3072.000000, 2304.000000
+[15:36:14.875 f000000] [build background]: load tile 13 draw onto image at 0.000000,  2304.000000, 768.000000, 3072.000000
+[15:36:14.899 f000000] [build background]: load tile 14 draw onto image at 768.000000,  2304.000000, 1536.000000, 3072.000000
+[15:36:14.923 f000000] [build background]: load tile 15 draw onto image at 1536.000000,  2304.000000, 2304.000000, 3072.000000
+[15:36:14.945 f000000] [build background]: load tile 16 draw onto image at 2304.000000,  2304.000000, 3072.000000, 3072.000000
+[15:36:14.988 f000000] [game::init, built background] id 0
+[15:36:14.989 f000000] [control_input_system::on_cursor_created] cursor id: 1
+[15:36:14.989 f000000] [game::init, built cursor] id 1
+[15:36:14.990 f000000] [control_input_system::on_cursor_created] cursor id: 1
+[15:36:14.990 f000000] [game::init, built player] id 2 holding cursor 1
+[15:36:14.993 f000000] [game::init, built khiri] id 3
+[15:36:14.996 f000000] [game::init, built mack] id 4
+[15:36:15.005 f000000] [game::init, build counter]: id 5 with food items:  3
+[15:36:15.012 f000000] [entity_lifespan_system::create_cooking_station] built cooking station: 8, id: 41, position: {896.000000, 512.000000}
+[15:36:15.029 f000000] [game::init, done] built 7 components on khiri
+[15:36:15.029 f000000] [game::init, done] built 7 components on mack
+[15:36:15.039 f000000] [game::init, stock decorations] created 64
+[15:36:25.170 f000598] [control_input_system::left_click, clicked] asked by: 1, position: {958.000000, 550.000000}
+[15:36:25.170 f000598] [click_system::click] position: 958.000000, 550.000000
+[15:36:25.170 f000598] [hud_spatial_system::check_collision_with] position: 958.000000, 550.000000, tracked elements: 263
+[15:36:25.170 f000598] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, -192.000000} -> {1536.000000, 672.000000}, entities here: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {768.000000, 240.000000} -> {1152.000000, 672.000000}, entities here: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {768.000000, 456.000000} -> {960.000000, 672.000000}, entities here: 3
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 44 skipped, filter rejected it
+[15:36:25.171 f000598] [click_system::click] collision check hit: -1
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {958.000000, 550.000000} hit: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {958.000000, 550.000000} hit: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {958.000000, 550.000000} hit: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {958.000000, 550.000000} hit: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {958.000000, 550.000000} hit: 0
+[15:36:25.171 f000598] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:25.172 f000598] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {958.000000, 550.000000} hit: 0
+[15:36:25.172 f000598] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {958.000000, 550.000000} hit: 0
+[15:36:25.172 f000598] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, -192.000000} -> {1536.000000, 672.000000}, entities here: 0
+[15:36:25.172 f000598] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {768.000000, 240.000000} -> {1152.000000, 672.000000}, entities here: 3
+[15:36:25.172 f000598] [ecs_quadtree::is_there_collision, entity] 41 bounds: {896.000000, 512.000000, 96.000000, 96.000000} vs position: {958.000000, 550.000000} hit: 1
+[15:36:25.172 f000598] [control_input_system::left_click, hit entity] selecting: 41
+[15:36:25.172 f000598] [control_input_system::left_click, selection settled] selected: 41
+[15:36:25.203 f000600] [movement_system::create_path_to] dog: 52, source: {832.000000, 384.000000}, destination: {832.000000, 192.000000}, checkpoints: 2
+[15:36:25.204 f000600] [movement_system::commit_route] dog: 52, mode: replace, paths before: 0, cleared: yes, legs committed: 3, paths after: 3
+[15:36:25.204 f000600] [waiter_idling_system::build_paths] waiter: 52, points: 3, destination: {832.000000, 192.000000}, attempt: 1
+[15:36:25.220 f000601] [state_machine_system::transition] entity: 52, transition: 21, state: 0 -> 1
+[15:36:25.987 f000647] [control_input_system::left_click, clicked] asked by: 1, position: {871.000000, 594.000000}
+[15:36:25.987 f000647] [click_system::click] position: 871.000000, 594.000000
+[15:36:25.987 f000647] [hud_spatial_system::check_collision_with] position: 871.000000, 594.000000, tracked elements: 263
+[15:36:25.987 f000647] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:25.987 f000647] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:25.987 f000647] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:25.987 f000647] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, -192.000000} -> {1536.000000, 672.000000}, entities here: 0
+[15:36:25.987 f000647] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {768.000000, 240.000000} -> {1152.000000, 672.000000}, entities here: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {768.000000, 456.000000} -> {960.000000, 672.000000}, entities here: 3
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 42 bounds: {866.000000, 526.000000, 20.000000, 20.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 43 bounds: {866.000000, 550.000000, 20.000000, 20.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 44 bounds: {866.000000, 574.000000, 20.000000, 20.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [click_system::click] collision check hit: -1
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.988 f000647] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.989 f000647] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, -192.000000} -> {1536.000000, 672.000000}, entities here: 0
+[15:36:25.989 f000647] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {768.000000, 240.000000} -> {1152.000000, 672.000000}, entities here: 2
+[15:36:25.989 f000647] [ecs_quadtree::is_there_collision, entity] 41 bounds: {896.000000, 512.000000, 96.000000, 96.000000} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.989 f000647] [ecs_quadtree::is_there_collision, entity] 52 bounds: {832.000000, 434.145142, 144.000000, 58.240002} vs position: {871.000000, 594.000000} hit: 0
+[15:36:25.989 f000647] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {768.000000, 456.000000} -> {960.000000, 672.000000}, entities here: 1
+[15:36:25.989 f000647] [ecs_quadtree::is_there_collision, entity] 1 skipped, is the querying id
+[15:36:25.989 f000647] [control_input_system::left_click, hit nothing] deselecting, was: 41
+[15:36:26.203 f000660] [movement_system::create_path_to] dog: 53, source: {1280.000000, 576.000000}, destination: {1088.000000, 384.000000}, checkpoints: 1
+[15:36:26.204 f000660] [movement_system::commit_route] dog: 53, mode: replace, paths before: 0, cleared: yes, legs committed: 2, paths after: 2
+[15:36:26.204 f000660] [waiter_idling_system::build_paths] waiter: 53, points: 2, destination: {1088.000000, 384.000000}, attempt: 1
+[15:36:26.220 f000661] [state_machine_system::transition] entity: 53, transition: 21, state: 0 -> 1
+[15:36:26.604 f000684] [control_input_system::left_click, clicked] asked by: 1, position: {910.000000, 579.000000}
+[15:36:26.604 f000684] [click_system::click] position: 910.000000, 579.000000
+[15:36:26.604 f000684] [hud_spatial_system::check_collision_with] position: 910.000000, 579.000000, tracked elements: 263
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, -192.000000} -> {1536.000000, 672.000000}, entities here: 0
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {768.000000, 240.000000} -> {1152.000000, 672.000000}, entities here: 0
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {768.000000, 456.000000} -> {960.000000, 672.000000}, entities here: 3
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, entity] 44 skipped, filter rejected it
+[15:36:26.604 f000684] [click_system::click] collision check hit: -1
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {910.000000, 579.000000} hit: 0
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {910.000000, 579.000000} hit: 0
+[15:36:26.604 f000684] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {910.000000, 579.000000} hit: 0
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {910.000000, 579.000000} hit: 0
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {910.000000, 579.000000} hit: 0
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {910.000000, 579.000000} hit: 0
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {910.000000, 579.000000} hit: 0
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, -192.000000} -> {1536.000000, 672.000000}, entities here: 0
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {768.000000, 240.000000} -> {1152.000000, 672.000000}, entities here: 2
+[15:36:26.605 f000684] [ecs_quadtree::is_there_collision, entity] 41 bounds: {896.000000, 512.000000, 96.000000, 96.000000} vs position: {910.000000, 579.000000} hit: 1
+[15:36:26.605 f000684] [control_input_system::left_click, hit entity] selecting: 41
+[15:36:26.605 f000684] [control_input_system::left_click, selection settled] selected: 41
+[15:36:27.488 f000737] [control_input_system::left_click, clicked] asked by: 1, position: {879.000000, 587.000000}
+[15:36:27.488 f000737] [click_system::click] position: 879.000000, 587.000000
+[15:36:27.488 f000737] [hud_spatial_system::check_collision_with] position: 879.000000, 587.000000, tracked elements: 263
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, -192.000000} -> {1536.000000, 672.000000}, entities here: 0
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {768.000000, 240.000000} -> {1152.000000, 672.000000}, entities here: 0
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {768.000000, 456.000000} -> {960.000000, 672.000000}, entities here: 3
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, entity] 42 bounds: {866.000000, 526.000000, 20.000000, 20.000000} vs position: {879.000000, 587.000000} hit: 0
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, entity] 43 bounds: {866.000000, 550.000000, 20.000000, 20.000000} vs position: {879.000000, 587.000000} hit: 0
+[15:36:27.488 f000737] [ecs_quadtree::is_there_collision, entity] 44 bounds: {866.000000, 574.000000, 20.000000, 20.000000} vs position: {879.000000, 587.000000} hit: 1
+[15:36:27.488 f000737] [click_system::click] collision check hit: 44
+[15:36:27.488 f000737] [click_system::click] clickable component action: 5
+[15:36:27.488 f000737] [click_system::click] invoking defined click behaviour, action: 5 hud_id: 44
+[15:36:27.488 f000737] [entity_lifespan_system::destroy_cooking_station] removing cooking station id: 41
+[15:36:27.488 f000737] [entity_lifespan_system::destroy, before] entity_id: 41
+[15:36:27.490 f000737] [entity_lifespan_system::destroy, after] entity_id: 41 components unregistered, id recycled
+[15:36:28.039 f000770] [control_input_system::left_click, clicked] asked by: 1, position: {722.000000, 574.000000}
+[15:36:28.039 f000770] [click_system::click] position: 722.000000, 574.000000
+[15:36:28.039 f000770] [hud_spatial_system::check_collision_with] position: 722.000000, 574.000000, tracked elements: 254
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 0
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {384.000000, 240.000000} -> {768.000000, 672.000000}, entities here: 0
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {576.000000, 456.000000} -> {768.000000, 672.000000}, entities here: 3
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, entity] 18 skipped, filter rejected it
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, entity] 19 skipped, filter rejected it
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, entity] 20 skipped, filter rejected it
+[15:36:28.039 f000770] [click_system::click] collision check hit: -1
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.039 f000770] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 3 bounds: {256.000000, 224.000000, 128.000000, 48.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {384.000000, 240.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 13 bounds: {384.000000, 384.000000, 96.000000, 96.000000} vs position: {722.000000, 574.000000} hit: 0
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {576.000000, 456.000000} -> {768.000000, 672.000000}, entities here: 2
+[15:36:28.040 f000770] [ecs_quadtree::is_there_collision, entity] 17 bounds: {640.000000, 512.000000, 96.000000, 96.000000} vs position: {722.000000, 574.000000} hit: 1
+[15:36:28.040 f000770] [control_input_system::left_click, hit entity] selecting: 17
+[15:36:28.040 f000770] [control_input_system::left_click, selection settled] selected: 17
+[15:36:28.805 f000816] [control_input_system::left_click, clicked] asked by: 1, position: {620.000000, 586.000000}
+[15:36:28.805 f000816] [click_system::click] position: 620.000000, 586.000000
+[15:36:28.806 f000816] [hud_spatial_system::check_collision_with] position: 620.000000, 586.000000, tracked elements: 254
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 0
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {384.000000, 240.000000} -> {768.000000, 672.000000}, entities here: 0
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {576.000000, 456.000000} -> {768.000000, 672.000000}, entities here: 3
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, entity] 18 bounds: {610.000000, 526.000000, 20.000000, 20.000000} vs position: {620.000000, 586.000000} hit: 0
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, entity] 19 bounds: {610.000000, 550.000000, 20.000000, 20.000000} vs position: {620.000000, 586.000000} hit: 0
+[15:36:28.806 f000816] [ecs_quadtree::is_there_collision, entity] 20 bounds: {610.000000, 574.000000, 20.000000, 20.000000} vs position: {620.000000, 586.000000} hit: 1
+[15:36:28.806 f000816] [click_system::click] collision check hit: 20
+[15:36:28.806 f000816] [click_system::click] clickable component action: 5
+[15:36:28.806 f000816] [click_system::click] invoking defined click behaviour, action: 5 hud_id: 20
+[15:36:28.806 f000816] [entity_lifespan_system::destroy, before] entity_id: 17
+[15:36:28.807 f000816] [entity_lifespan_system::destroy, after] entity_id: 17 components unregistered, id recycled
+[15:36:29.622 f000865] [control_input_system::left_click, clicked] asked by: 1, position: {1567.000000, 930.000000}
+[15:36:29.622 f000865] [click_system::click] position: 1567.000000, 930.000000
+[15:36:29.622 f000865] [hud_spatial_system::check_collision_with] position: 1567.000000, 930.000000, tracked elements: 252
+[15:36:29.622 f000865] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:29.622 f000865] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {1536.000000, -192.000000} -> {3072.000000, 1536.000000}, entities here: 0
+[15:36:29.622 f000865] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {1536.000000, 672.000000} -> {2304.000000, 1536.000000}, entities here: 0
+[15:36:29.622 f000865] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {1536.000000, 672.000000} -> {1920.000000, 1104.000000}, entities here: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {1536.000000, 888.000000} -> {1728.000000, 1104.000000}, entities here: 0
+[15:36:29.623 f000865] [click_system::click] collision check hit: -1
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {1567.000000, 930.000000} hit: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {1567.000000, 930.000000} hit: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {1567.000000, 930.000000} hit: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {1567.000000, 930.000000} hit: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {1567.000000, 930.000000} hit: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {1536.000000, -192.000000} -> {3072.000000, 1536.000000}, entities here: 1
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, entity] 86 bounds: {1920.000000, 640.000000, 244.000000, 190.000000} vs position: {1567.000000, 930.000000} hit: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {1536.000000, 672.000000} -> {2304.000000, 1536.000000}, entities here: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {1536.000000, 672.000000} -> {1920.000000, 1104.000000}, entities here: 0
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {1536.000000, 888.000000} -> {1728.000000, 1104.000000}, entities here: 2
+[15:36:29.623 f000865] [ecs_quadtree::is_there_collision, entity] 66 bounds: {1536.000000, 896.000000, 126.000000, 168.000000} vs position: {1567.000000, 930.000000} hit: 1
+[15:36:29.623 f000865] [control_input_system::left_click, hit entity] selecting: 66
+[15:36:29.623 f000865] [control_input_system::left_click, selection settled] selected: 66
+[15:36:30.389 f000911] [control_input_system::left_click, clicked] asked by: 1, position: {1515.000000, 1009.000000}
+[15:36:30.389 f000911] [click_system::click] position: 1515.000000, 1009.000000
+[15:36:30.389 f000911] [hud_spatial_system::check_collision_with] position: 1515.000000, 1009.000000, tracked elements: 252
+[15:36:30.389 f000911] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:30.389 f000911] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:30.389 f000911] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:30.389 f000911] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, 672.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:30.390 f000911] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {1152.000000, 672.000000} -> {1536.000000, 1104.000000}, entities here: 0
+[15:36:30.390 f000911] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {1344.000000, 888.000000} -> {1536.000000, 1104.000000}, entities here: 3
+[15:36:30.390 f000911] [ecs_quadtree::is_there_collision, entity] 67 bounds: {1506.000000, 939.799988, 20.000000, 20.000000} vs position: {1515.000000, 1009.000000} hit: 0
+[15:36:30.390 f000911] [ecs_quadtree::is_there_collision, entity] 68 bounds: {1506.000000, 970.000000, 20.000000, 20.000000} vs position: {1515.000000, 1009.000000} hit: 0
+[15:36:30.390 f000911] [ecs_quadtree::is_there_collision, entity] 69 bounds: {1506.000000, 1000.200012, 20.000000, 20.000000} vs position: {1515.000000, 1009.000000} hit: 1
+[15:36:30.390 f000911] [click_system::click] collision check hit: 69
+[15:36:30.390 f000911] [click_system::click] clickable component action: 5
+[15:36:30.390 f000911] [click_system::click] invoking defined click behaviour, action: 5 hud_id: 69
+[15:36:30.390 f000911] [entity_lifespan_system::destroy_decoration] id: 66
+[15:36:30.390 f000911] [entity_lifespan_system::destroy, before] entity_id: 66
+[15:36:30.391 f000911] [entity_lifespan_system::destroy, after] entity_id: 66 components unregistered, id recycled
+[15:36:34.209 f001140] [dog_factory::build_customer_dog, built customer] id: 45
+[15:36:34.209 f001140] [movement_system::create_path_to] dog: 45, source: {64.000000, -128.000000}, destination: {64.000000, 3200.000000}, checkpoints: 0
+[15:36:34.209 f001140] [movement_system::commit_route] dog: 45, mode: replace, paths before: 0, cleared: yes, legs committed: 1, paths after: 1
+[15:36:34.209 f001140] [customer_table_system::create_customer_dog, built customer] id: 45, spawn: {64.000000, -128.000000}, tracked customers: 1
+[15:36:34.210 f001140] [customer_table_system::send_customer_to_table] customer: 45, table: 13, via entrance: {256.000000, 1536.000000}
+[15:36:34.210 f001140] [interactable_component::get_interaction_offset] direction: left, position: {320.000000, 432.000000}, node_id: 265, distance_from_source: 615.740234
+[15:36:34.210 f001140] [interactable_component::get_interaction_offset] direction: right, position: {512.000000, 432.000000}, node_id: 268, distance_from_source: 717.149902
+[15:36:34.210 f001140] [interactable_component::get_interaction_offset] chosen offset: {-64.000000, 48.000000}
+[15:36:34.210 f001140] [movement_system::create_path_to_entity] dog: 45, source: {64.000000, -128.000000}, destination entity: 13, resolved destination: {320.000000, 384.000000}, checkpoints: 1
+[15:36:34.211 f001140] [movement_system::commit_route] dog: 45, mode: replace, paths before: 1, cleared: yes, legs committed: 2, paths after: 2
+[15:36:34.225 f001141] [state_machine_system::transition] entity: 45, transition: 21 - NO EDGE out of state: 0, state unchanged
+[15:36:34.225 f001141] [state_machine_system::transition] entity: 45, transition: 21 - NO EDGE out of state: 0, state unchanged
+[15:36:34.642 f001166] [interaction_system::on_path_finished] dog: 52 arrived with no destination entity and no interactor target - no interaction
+[15:36:34.642 f001166] [state_machine_system::transition] entity: 52, transition: 15, state: 1 -> 0
+[15:36:34.675 f001168] [interaction_system::on_path_finished] dog: 53 arrived with no destination entity and no interactor target - no interaction
+[15:36:34.675 f001168] [state_machine_system::transition] entity: 53, transition: 15, state: 1 -> 0
+[15:36:37.209 f001320] [movement_system::create_path_to] dog: 53, source: {1088.000000, 384.000000}, destination: {1216.000000, 448.000000}, checkpoints: 1
+[15:36:37.210 f001320] [movement_system::commit_route] dog: 53, mode: replace, paths before: 0, cleared: yes, legs committed: 2, paths after: 2
+[15:36:37.210 f001320] [waiter_idling_system::build_paths] waiter: 53, points: 2, destination: {1216.000000, 448.000000}, attempt: 1
+[15:36:37.225 f001321] [state_machine_system::transition] entity: 53, transition: 21, state: 0 -> 1
+[15:36:38.092 f001373] [control_input_system::left_click, clicked] asked by: 1, position: {24.000000, 97.000000}
+[15:36:38.093 f001373] [click_system::click] position: 24.000000, 97.000000
+[15:36:38.093 f001373] [hud_spatial_system::check_collision_with] position: 24.000000, 97.000000, tracked elements: 250
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {24.000000, 97.000000} hit: 0
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:38.093 f001373] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {24.000000, 97.000000} hit: 1
+[15:36:38.093 f001373] [click_system::click] collision check hit: 350
+[15:36:38.093 f001373] [click_system::click] clickable component action: 1
+[15:36:38.093 f001373] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:38.492 f001397] [control_input_system::left_click, clicked] asked by: 1, position: {18.000000, 137.000000}
+[15:36:38.493 f001397] [click_system::click] position: 18.000000, 137.000000
+[15:36:38.493 f001397] [hud_spatial_system::check_collision_with] position: 18.000000, 137.000000, tracked elements: 250
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {18.000000, 137.000000} hit: 0
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {18.000000, 137.000000} hit: 0
+[15:36:38.493 f001397] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {18.000000, 137.000000} hit: 1
+[15:36:38.493 f001397] [click_system::click] collision check hit: 351
+[15:36:38.493 f001397] [click_system::click] clickable component action: 1
+[15:36:38.493 f001397] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:38.959 f001425] [control_input_system::left_click, clicked] asked by: 1, position: {13.000000, 187.000000}
+[15:36:38.959 f001425] [click_system::click] position: 13.000000, 187.000000
+[15:36:38.959 f001425] [hud_spatial_system::check_collision_with] position: 13.000000, 187.000000, tracked elements: 250
+[15:36:38.959 f001425] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:38.959 f001425] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:38.959 f001425] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:38.959 f001425] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 355 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 356 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 357 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 360 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 361 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 362 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 365 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 366 skipped, filter rejected it
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 367 skipped, filter rejected it
+[15:36:38.960 f001425] [click_system::click] collision check hit: -1
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 3 bounds: {256.000000, 224.000000, 128.000000, 48.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 0
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 2
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 1 skipped, is the querying id
+[15:36:38.960 f001425] [ecs_quadtree::is_there_collision, entity] 45 bounds: {64.000000, 188.808182, 128.000000, 48.000000} vs position: {13.000000, 187.000000} hit: 0
+[15:36:38.960 f001425] [control_input_system::left_click, hit nothing] deselecting, was: -1
+[15:36:39.376 f001450] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 255.000000}
+[15:36:39.388 f001450] [click_system::click] position: 15.000000, 255.000000
+[15:36:39.388 f001450] [hud_spatial_system::check_collision_with] position: 15.000000, 255.000000, tracked elements: 250
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:39.388 f001450] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {15.000000, 255.000000} hit: 1
+[15:36:39.388 f001450] [click_system::click] collision check hit: 353
+[15:36:39.388 f001450] [click_system::click] clickable component action: 1
+[15:36:39.388 f001450] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:39.776 f001474] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 255.000000}
+[15:36:39.776 f001474] [click_system::click] position: 15.000000, 255.000000
+[15:36:39.776 f001474] [hud_spatial_system::check_collision_with] position: 15.000000, 255.000000, tracked elements: 250
+[15:36:39.776 f001474] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:39.776 f001474] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:39.776 f001474] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:39.776 f001474] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:39.777 f001474] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:39.777 f001474] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:39.777 f001474] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:39.777 f001474] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:39.777 f001474] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {15.000000, 255.000000} hit: 1
+[15:36:39.777 f001474] [click_system::click] collision check hit: 353
+[15:36:39.777 f001474] [click_system::click] clickable component action: 1
+[15:36:39.777 f001474] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:40.326 f001507] [control_input_system::left_click, clicked] asked by: 1, position: {17.000000, 205.000000}
+[15:36:40.326 f001507] [click_system::click] position: 17.000000, 205.000000
+[15:36:40.326 f001507] [hud_spatial_system::check_collision_with] position: 17.000000, 205.000000, tracked elements: 250
+[15:36:40.326 f001507] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:40.326 f001507] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:40.326 f001507] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:40.326 f001507] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:40.326 f001507] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:40.327 f001507] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:40.327 f001507] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:40.327 f001507] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {17.000000, 205.000000} hit: 0
+[15:36:40.327 f001507] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:40.327 f001507] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {17.000000, 205.000000} hit: 0
+[15:36:40.327 f001507] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {17.000000, 205.000000} hit: 0
+[15:36:40.327 f001507] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {17.000000, 205.000000} hit: 1
+[15:36:40.327 f001507] [click_system::click] collision check hit: 352
+[15:36:40.327 f001507] [click_system::click] clickable component action: 1
+[15:36:40.327 f001507] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 352
+[15:36:41.043 f001550] [control_input_system::left_click, clicked] asked by: 1, position: {21.000000, 149.000000}
+[15:36:41.043 f001550] [click_system::click] position: 21.000000, 149.000000
+[15:36:41.043 f001550] [hud_spatial_system::check_collision_with] position: 21.000000, 149.000000, tracked elements: 250
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {21.000000, 149.000000} hit: 0
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {21.000000, 149.000000} hit: 0
+[15:36:41.043 f001550] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {21.000000, 149.000000} hit: 1
+[15:36:41.043 f001550] [click_system::click] collision check hit: 351
+[15:36:41.043 f001550] [click_system::click] clickable component action: 1
+[15:36:41.044 f001550] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:41.209 f001560] [movement_system::create_path_to] dog: 52, source: {832.000000, 192.000000}, destination: {960.000000, 64.000000}, checkpoints: 1
+[15:36:41.210 f001560] [movement_system::commit_route] dog: 52, mode: replace, paths before: 0, cleared: yes, legs committed: 2, paths after: 2
+[15:36:41.210 f001560] [waiter_idling_system::build_paths] waiter: 52, points: 2, destination: {960.000000, 64.000000}, attempt: 1
+[15:36:41.226 f001561] [state_machine_system::transition] entity: 52, transition: 21, state: 0 -> 1
+[15:36:41.476 f001576] [interaction_system::on_path_finished] dog: 53 arrived with no destination entity and no interactor target - no interaction
+[15:36:41.476 f001576] [state_machine_system::transition] entity: 53, transition: 15, state: 1 -> 0
+[15:36:41.593 f001583] [control_input_system::left_click, clicked] asked by: 1, position: {20.000000, 91.000000}
+[15:36:41.593 f001583] [click_system::click] position: 20.000000, 91.000000
+[15:36:41.593 f001583] [hud_spatial_system::check_collision_with] position: 20.000000, 91.000000, tracked elements: 250
+[15:36:41.593 f001583] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:41.593 f001583] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:41.593 f001583] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:41.593 f001583] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:41.593 f001583] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:41.593 f001583] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:41.593 f001583] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:41.594 f001583] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {20.000000, 91.000000} hit: 0
+[15:36:41.594 f001583] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:41.594 f001583] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {20.000000, 91.000000} hit: 1
+[15:36:41.594 f001583] [click_system::click] collision check hit: 350
+[15:36:41.594 f001583] [click_system::click] clickable component action: 1
+[15:36:41.594 f001583] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:41.760 f001593] [control_input_system::left_click, clicked] asked by: 1, position: {20.000000, 91.000000}
+[15:36:41.760 f001593] [click_system::click] position: 20.000000, 91.000000
+[15:36:41.760 f001593] [hud_spatial_system::check_collision_with] position: 20.000000, 91.000000, tracked elements: 250
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {20.000000, 91.000000} hit: 0
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:41.760 f001593] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {20.000000, 91.000000} hit: 1
+[15:36:41.760 f001593] [click_system::click] collision check hit: 350
+[15:36:41.760 f001593] [click_system::click] clickable component action: 1
+[15:36:41.760 f001593] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:41.910 f001602] [control_input_system::left_click, clicked] asked by: 1, position: {20.000000, 91.000000}
+[15:36:41.910 f001602] [click_system::click] position: 20.000000, 91.000000
+[15:36:41.910 f001602] [hud_spatial_system::check_collision_with] position: 20.000000, 91.000000, tracked elements: 250
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {20.000000, 91.000000} hit: 0
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:41.910 f001602] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {20.000000, 91.000000} hit: 1
+[15:36:41.910 f001602] [click_system::click] collision check hit: 350
+[15:36:41.910 f001602] [click_system::click] clickable component action: 1
+[15:36:41.910 f001602] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:42.026 f001609] [control_input_system::left_click, clicked] asked by: 1, position: {20.000000, 91.000000}
+[15:36:42.026 f001609] [click_system::click] position: 20.000000, 91.000000
+[15:36:42.027 f001609] [hud_spatial_system::check_collision_with] position: 20.000000, 91.000000, tracked elements: 250
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {20.000000, 91.000000} hit: 0
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:42.027 f001609] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {20.000000, 91.000000} hit: 1
+[15:36:42.027 f001609] [click_system::click] collision check hit: 350
+[15:36:42.027 f001609] [click_system::click] clickable component action: 1
+[15:36:42.027 f001609] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:42.394 f001631] [control_input_system::left_click, clicked] asked by: 1, position: {8.000000, 144.000000}
+[15:36:42.394 f001631] [click_system::click] position: 8.000000, 144.000000
+[15:36:42.394 f001631] [hud_spatial_system::check_collision_with] position: 8.000000, 144.000000, tracked elements: 250
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {8.000000, 144.000000} hit: 0
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {8.000000, 144.000000} hit: 0
+[15:36:42.395 f001631] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {8.000000, 144.000000} hit: 1
+[15:36:42.395 f001631] [click_system::click] collision check hit: 351
+[15:36:42.395 f001631] [click_system::click] clickable component action: 1
+[15:36:42.395 f001631] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:42.711 f001650] [control_input_system::left_click, clicked] asked by: 1, position: {10.000000, 145.000000}
+[15:36:42.711 f001650] [click_system::click] position: 10.000000, 145.000000
+[15:36:42.711 f001650] [hud_spatial_system::check_collision_with] position: 10.000000, 145.000000, tracked elements: 250
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:42.711 f001650] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {10.000000, 145.000000} hit: 0
+[15:36:42.712 f001650] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:42.712 f001650] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {10.000000, 145.000000} hit: 0
+[15:36:42.712 f001650] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {10.000000, 145.000000} hit: 1
+[15:36:42.712 f001650] [click_system::click] collision check hit: 351
+[15:36:42.712 f001650] [click_system::click] clickable component action: 1
+[15:36:42.712 f001650] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:42.861 f001659] [control_input_system::left_click, clicked] asked by: 1, position: {10.000000, 145.000000}
+[15:36:42.861 f001659] [click_system::click] position: 10.000000, 145.000000
+[15:36:42.861 f001659] [hud_spatial_system::check_collision_with] position: 10.000000, 145.000000, tracked elements: 250
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {10.000000, 145.000000} hit: 0
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {10.000000, 145.000000} hit: 0
+[15:36:42.861 f001659] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {10.000000, 145.000000} hit: 1
+[15:36:42.861 f001659] [click_system::click] collision check hit: 351
+[15:36:42.861 f001659] [click_system::click] clickable component action: 1
+[15:36:42.861 f001659] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:43.228 f001681] [control_input_system::left_click, clicked] asked by: 1, position: {14.000000, 186.000000}
+[15:36:43.228 f001681] [click_system::click] position: 14.000000, 186.000000
+[15:36:43.228 f001681] [hud_spatial_system::check_collision_with] position: 14.000000, 186.000000, tracked elements: 250
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 355 skipped, filter rejected it
+[15:36:43.228 f001681] [ecs_quadtree::is_there_collision, entity] 356 skipped, filter rejected it
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 357 skipped, filter rejected it
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 360 skipped, filter rejected it
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 361 skipped, filter rejected it
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 362 skipped, filter rejected it
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 365 skipped, filter rejected it
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 366 skipped, filter rejected it
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 367 skipped, filter rejected it
+[15:36:43.229 f001681] [click_system::click] collision check hit: -1
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 3 bounds: {256.000000, 224.000000, 128.000000, 48.000000} vs position: {14.000000, 186.000000} hit: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 0
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 1
+[15:36:43.229 f001681] [ecs_quadtree::is_there_collision, entity] 1 skipped, is the querying id
+[15:36:43.229 f001681] [control_input_system::left_click, hit nothing] deselecting, was: -1
+[15:36:43.394 f001691] [control_input_system::left_click, clicked] asked by: 1, position: {13.000000, 188.000000}
+[15:36:43.394 f001691] [click_system::click] position: 13.000000, 188.000000
+[15:36:43.394 f001691] [hud_spatial_system::check_collision_with] position: 13.000000, 188.000000, tracked elements: 250
+[15:36:43.394 f001691] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:43.394 f001691] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:43.394 f001691] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 355 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 356 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 357 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 360 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 361 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 362 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 365 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 366 skipped, filter rejected it
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 367 skipped, filter rejected it
+[15:36:43.395 f001691] [click_system::click] collision check hit: -1
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.395 f001691] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, entity] 3 bounds: {256.000000, 224.000000, 128.000000, 48.000000} vs position: {13.000000, 188.000000} hit: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 0
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 1
+[15:36:43.396 f001691] [ecs_quadtree::is_there_collision, entity] 1 skipped, is the querying id
+[15:36:43.396 f001691] [control_input_system::left_click, hit nothing] deselecting, was: -1
+[15:36:43.761 f001713] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 249.000000}
+[15:36:43.761 f001713] [click_system::click] position: 15.000000, 249.000000
+[15:36:43.761 f001713] [hud_spatial_system::check_collision_with] position: 15.000000, 249.000000, tracked elements: 250
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:43.761 f001713] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {15.000000, 249.000000} hit: 1
+[15:36:43.762 f001713] [click_system::click] collision check hit: 353
+[15:36:43.762 f001713] [click_system::click] clickable component action: 1
+[15:36:43.762 f001713] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:43.927 f001723] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 249.000000}
+[15:36:43.928 f001723] [click_system::click] position: 15.000000, 249.000000
+[15:36:43.928 f001723] [hud_spatial_system::check_collision_with] position: 15.000000, 249.000000, tracked elements: 250
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:43.928 f001723] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {15.000000, 249.000000} hit: 1
+[15:36:43.928 f001723] [click_system::click] collision check hit: 353
+[15:36:43.928 f001723] [click_system::click] clickable component action: 1
+[15:36:43.928 f001723] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:44.077 f001732] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 249.000000}
+[15:36:44.078 f001732] [click_system::click] position: 15.000000, 249.000000
+[15:36:44.078 f001732] [hud_spatial_system::check_collision_with] position: 15.000000, 249.000000, tracked elements: 250
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:44.078 f001732] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {15.000000, 249.000000} hit: 1
+[15:36:44.078 f001732] [click_system::click] collision check hit: 353
+[15:36:44.078 f001732] [click_system::click] clickable component action: 1
+[15:36:44.078 f001732] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:44.344 f001748] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 198.000000}
+[15:36:44.344 f001748] [click_system::click] position: 15.000000, 198.000000
+[15:36:44.344 f001748] [hud_spatial_system::check_collision_with] position: 15.000000, 198.000000, tracked elements: 250
+[15:36:44.344 f001748] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:44.344 f001748] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:44.344 f001748] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {15.000000, 198.000000} hit: 0
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {15.000000, 198.000000} hit: 0
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {15.000000, 198.000000} hit: 0
+[15:36:44.345 f001748] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {15.000000, 198.000000} hit: 1
+[15:36:44.345 f001748] [click_system::click] collision check hit: 352
+[15:36:44.345 f001748] [click_system::click] clickable component action: 1
+[15:36:44.345 f001748] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 352
+[15:36:44.494 f001757] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 198.000000}
+[15:36:44.494 f001757] [click_system::click] position: 15.000000, 198.000000
+[15:36:44.495 f001757] [hud_spatial_system::check_collision_with] position: 15.000000, 198.000000, tracked elements: 250
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {15.000000, 198.000000} hit: 0
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {15.000000, 198.000000} hit: 0
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {15.000000, 198.000000} hit: 0
+[15:36:44.495 f001757] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {15.000000, 198.000000} hit: 1
+[15:36:44.495 f001757] [click_system::click] collision check hit: 352
+[15:36:44.495 f001757] [click_system::click] clickable component action: 1
+[15:36:44.495 f001757] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 352
+[15:36:44.727 f001771] [control_input_system::left_click, clicked] asked by: 1, position: {18.000000, 152.000000}
+[15:36:44.728 f001771] [click_system::click] position: 18.000000, 152.000000
+[15:36:44.728 f001771] [hud_spatial_system::check_collision_with] position: 18.000000, 152.000000, tracked elements: 250
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {18.000000, 152.000000} hit: 0
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {18.000000, 152.000000} hit: 0
+[15:36:44.728 f001771] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {18.000000, 152.000000} hit: 1
+[15:36:44.728 f001771] [click_system::click] collision check hit: 351
+[15:36:44.728 f001771] [click_system::click] clickable component action: 1
+[15:36:44.728 f001771] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:44.877 f001780] [control_input_system::left_click, clicked] asked by: 1, position: {18.000000, 152.000000}
+[15:36:44.878 f001780] [click_system::click] position: 18.000000, 152.000000
+[15:36:44.878 f001780] [hud_spatial_system::check_collision_with] position: 18.000000, 152.000000, tracked elements: 250
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {18.000000, 152.000000} hit: 0
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {18.000000, 152.000000} hit: 0
+[15:36:44.878 f001780] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {18.000000, 152.000000} hit: 1
+[15:36:44.878 f001780] [click_system::click] collision check hit: 351
+[15:36:44.878 f001780] [click_system::click] clickable component action: 1
+[15:36:44.878 f001780] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:45.162 f001797] [control_input_system::left_click, clicked] asked by: 1, position: {26.000000, 88.000000}
+[15:36:45.162 f001797] [click_system::click] position: 26.000000, 88.000000
+[15:36:45.162 f001797] [hud_spatial_system::check_collision_with] position: 26.000000, 88.000000, tracked elements: 250
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {26.000000, 88.000000} hit: 0
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:45.162 f001797] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {26.000000, 88.000000} hit: 1
+[15:36:45.162 f001797] [click_system::click] collision check hit: 350
+[15:36:45.162 f001797] [click_system::click] clickable component action: 1
+[15:36:45.162 f001797] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:45.461 f001815] [control_input_system::left_click, clicked] asked by: 1, position: {26.000000, 87.000000}
+[15:36:45.461 f001815] [click_system::click] position: 26.000000, 87.000000
+[15:36:45.462 f001815] [hud_spatial_system::check_collision_with] position: 26.000000, 87.000000, tracked elements: 250
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {26.000000, 87.000000} hit: 0
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:45.462 f001815] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {26.000000, 87.000000} hit: 1
+[15:36:45.462 f001815] [click_system::click] collision check hit: 350
+[15:36:45.462 f001815] [click_system::click] clickable component action: 1
+[15:36:45.462 f001815] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:45.611 f001824] [control_input_system::left_click, clicked] asked by: 1, position: {26.000000, 87.000000}
+[15:36:45.611 f001824] [click_system::click] position: 26.000000, 87.000000
+[15:36:45.612 f001824] [hud_spatial_system::check_collision_with] position: 26.000000, 87.000000, tracked elements: 250
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {26.000000, 87.000000} hit: 0
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:45.612 f001824] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {26.000000, 87.000000} hit: 1
+[15:36:45.612 f001824] [click_system::click] collision check hit: 350
+[15:36:45.612 f001824] [click_system::click] clickable component action: 1
+[15:36:45.612 f001824] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:45.995 f001847] [control_input_system::left_click, clicked] asked by: 1, position: {765.000000, 405.000000}
+[15:36:45.995 f001847] [click_system::click] position: 765.000000, 405.000000
+[15:36:45.995 f001847] [hud_spatial_system::check_collision_with] position: 765.000000, 405.000000, tracked elements: 250
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {384.000000, 240.000000} -> {768.000000, 672.000000}, entities here: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {576.000000, 240.000000} -> {768.000000, 456.000000}, entities here: 0
+[15:36:45.996 f001847] [click_system::click] collision check hit: -1
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 4
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 45 bounds: {64.000000, 664.556824, 128.000000, 48.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 1 skipped, is the querying id
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:45.996 f001847] [ecs_quadtree::is_there_collision, entity] 3 bounds: {256.000000, 224.000000, 128.000000, 48.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.997 f001847] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {384.000000, 240.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:45.997 f001847] [ecs_quadtree::is_there_collision, entity] 13 bounds: {384.000000, 384.000000, 96.000000, 96.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.997 f001847] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {576.000000, 240.000000} -> {768.000000, 456.000000}, entities here: 1
+[15:36:45.997 f001847] [ecs_quadtree::is_there_collision, entity] 62 bounds: {576.000000, 256.000000, 128.000000, 144.000000} vs position: {765.000000, 405.000000} hit: 0
+[15:36:45.997 f001847] [control_input_system::left_click, hit nothing] deselecting, was: -1
+[15:36:47.849 f001958] [control_input_system::left_click, clicked] asked by: 1, position: {1353.000000, 714.000000}
+[15:36:47.849 f001958] [click_system::click] position: 1353.000000, 714.000000
+[15:36:47.849 f001958] [hud_spatial_system::check_collision_with] position: 1353.000000, 714.000000, tracked elements: 250
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, entity] 10 skipped, filter rejected it
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, 672.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {1152.000000, 672.000000} -> {1536.000000, 1104.000000}, entities here: 0
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {1344.000000, 672.000000} -> {1536.000000, 888.000000}, entities here: 0
+[15:36:47.849 f001958] [click_system::click] collision check hit: -1
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:47.849 f001958] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {1353.000000, 714.000000} hit: 0
+[15:36:47.850 f001958] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {1353.000000, 714.000000} hit: 0
+[15:36:47.850 f001958] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {1353.000000, 714.000000} hit: 0
+[15:36:47.850 f001958] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {1353.000000, 714.000000} hit: 0
+[15:36:47.850 f001958] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {1353.000000, 714.000000} hit: 0
+[15:36:47.850 f001958] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 2
+[15:36:47.850 f001958] [ecs_quadtree::is_there_collision, entity] 9 bounds: {1280.000000, 640.000000, 96.000000, 96.000000} vs position: {1353.000000, 714.000000} hit: 1
+[15:36:47.850 f001958] [control_input_system::left_click, hit entity] selecting: 9
+[15:36:47.850 f001958] [control_input_system::left_click, selection settled] selected: 9
+[15:36:48.533 f001999] [control_input_system::left_click, clicked] asked by: 1, position: {1256.000000, 721.000000}
+[15:36:48.533 f001999] [click_system::click] position: 1256.000000, 721.000000
+[15:36:48.533 f001999] [hud_spatial_system::check_collision_with] position: 1256.000000, 721.000000, tracked elements: 250
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, entity] 10 bounds: {1250.000000, 654.000000, 20.000000, 20.000000} vs position: {1256.000000, 721.000000} hit: 0
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {768.000000, 672.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {1152.000000, 672.000000} -> {1536.000000, 1104.000000}, entities here: 0
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {1152.000000, 672.000000} -> {1344.000000, 888.000000}, entities here: 2
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, entity] 11 bounds: {1250.000000, 678.000000, 20.000000, 20.000000} vs position: {1256.000000, 721.000000} hit: 0
+[15:36:48.533 f001999] [ecs_quadtree::is_there_collision, entity] 12 bounds: {1250.000000, 702.000000, 20.000000, 20.000000} vs position: {1256.000000, 721.000000} hit: 1
+[15:36:48.533 f001999] [click_system::click] collision check hit: 12
+[15:36:48.533 f001999] [click_system::click] clickable component action: 5
+[15:36:48.533 f001999] [click_system::click] invoking defined click behaviour, action: 5 hud_id: 12
+[15:36:48.533 f001999] [entity_lifespan_system::destroy, before] entity_id: 9
+[15:36:48.534 f001999] [entity_lifespan_system::destroy, after] entity_id: 9 components unregistered, id recycled
+[15:36:49.684 f002068] [interaction_system::on_path_finished] dog: 52 arrived with no destination entity and no interactor target - no interaction
+[15:36:49.684 f002068] [state_machine_system::transition] entity: 52, transition: 15, state: 1 -> 0
+[15:36:50.217 f002100] [movement_system::create_path_to] dog: 52, source: {960.000000, 64.000000}, destination: {768.000000, 128.000000}, checkpoints: 1
+[15:36:50.217 f002100] [movement_system::commit_route] dog: 52, mode: replace, paths before: 0, cleared: yes, legs committed: 2, paths after: 2
+[15:36:50.217 f002100] [waiter_idling_system::build_paths] waiter: 52, points: 2, destination: {768.000000, 128.000000}, attempt: 1
+[15:36:50.234 f002101] [state_machine_system::transition] entity: 52, transition: 21, state: 0 -> 1
+[15:36:50.234 f002101] [control_input_system::left_click, clicked] asked by: 1, position: {13.000000, 93.000000}
+[15:36:50.234 f002101] [click_system::click] position: 13.000000, 93.000000
+[15:36:50.234 f002101] [hud_spatial_system::check_collision_with] position: 13.000000, 93.000000, tracked elements: 248
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {13.000000, 93.000000} hit: 0
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:50.234 f002101] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {13.000000, 93.000000} hit: 1
+[15:36:50.234 f002101] [click_system::click] collision check hit: 350
+[15:36:50.234 f002101] [click_system::click] clickable component action: 1
+[15:36:50.234 f002101] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 350
+[15:36:50.617 f002124] [control_input_system::left_click, clicked] asked by: 1, position: {15.000000, 146.000000}
+[15:36:50.617 f002124] [click_system::click] position: 15.000000, 146.000000
+[15:36:50.617 f002124] [hud_spatial_system::check_collision_with] position: 15.000000, 146.000000, tracked elements: 248
+[15:36:50.617 f002124] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:50.617 f002124] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {15.000000, 146.000000} hit: 0
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {15.000000, 146.000000} hit: 0
+[15:36:50.618 f002124] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {15.000000, 146.000000} hit: 1
+[15:36:50.618 f002124] [click_system::click] collision check hit: 351
+[15:36:50.618 f002124] [click_system::click] clickable component action: 1
+[15:36:50.618 f002124] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 351
+[15:36:51.234 f002161] [control_input_system::left_click, clicked] asked by: 1, position: {24.000000, 186.000000}
+[15:36:51.234 f002161] [click_system::click] position: 24.000000, 186.000000
+[15:36:51.234 f002161] [hud_spatial_system::check_collision_with] position: 24.000000, 186.000000, tracked elements: 248
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.234 f002161] [ecs_quadtree::is_there_collision, entity] 355 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 356 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 357 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 360 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 361 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 362 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 365 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 366 skipped, filter rejected it
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 367 skipped, filter rejected it
+[15:36:51.235 f002161] [click_system::click] collision check hit: -1
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 3 bounds: {256.000000, 224.000000, 128.000000, 48.000000} vs position: {24.000000, 186.000000} hit: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 0
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 1
+[15:36:51.235 f002161] [ecs_quadtree::is_there_collision, entity] 1 skipped, is the querying id
+[15:36:51.235 f002161] [control_input_system::left_click, hit nothing] deselecting, was: -1
+[15:36:51.434 f002173] [control_input_system::left_click, clicked] asked by: 1, position: {24.000000, 187.000000}
+[15:36:51.434 f002173] [click_system::click] position: 24.000000, 187.000000
+[15:36:51.434 f002173] [hud_spatial_system::check_collision_with] position: 24.000000, 187.000000, tracked elements: 248
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 2
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 42 skipped, filter rejected it
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 44 bounds: {100.000000, 80.000000, 120.000000, 160.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 12
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 350 bounds: {8.000000, 80.000000, 20.000000, 20.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 351 bounds: {8.000000, 136.000000, 20.000000, 20.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 352 bounds: {8.000000, 192.000000, 20.000000, 20.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 355 skipped, filter rejected it
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 356 skipped, filter rejected it
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 357 skipped, filter rejected it
+[15:36:51.434 f002173] [ecs_quadtree::is_there_collision, entity] 360 skipped, filter rejected it
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 361 skipped, filter rejected it
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 362 skipped, filter rejected it
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 365 skipped, filter rejected it
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 366 skipped, filter rejected it
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 367 skipped, filter rejected it
+[15:36:51.435 f002173] [click_system::click] collision check hit: -1
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 5
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 82 bounds: {1408.000000, 1664.000000, 232.000000, 246.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 118 bounds: {1520.000000, 2112.000000, 232.000000, 246.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 182 bounds: {1448.000000, 2390.000000, 232.000000, 246.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 246 bounds: {1448.000000, 2668.000000, 232.000000, 246.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 310 bounds: {1448.000000, 2946.000000, 232.000000, 246.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 1
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 58 bounds: {640.000000, 1280.000000, 320.000000, 192.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 3 bounds: {256.000000, 224.000000, 128.000000, 48.000000} vs position: {24.000000, 187.000000} hit: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, -192.000000} -> {384.000000, 240.000000}, entities here: 0
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 24.000000} -> {192.000000, 240.000000}, entities here: 1
+[15:36:51.435 f002173] [ecs_quadtree::is_there_collision, entity] 1 skipped, is the querying id
+[15:36:51.435 f002173] [control_input_system::left_click, hit nothing] deselecting, was: -1
+[15:36:51.801 f002195] [control_input_system::left_click, clicked] asked by: 1, position: {18.000000, 259.000000}
+[15:36:51.801 f002195] [click_system::click] position: 18.000000, 259.000000
+[15:36:51.801 f002195] [hud_spatial_system::check_collision_with] position: 18.000000, 259.000000, tracked elements: 248
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:51.801 f002195] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {18.000000, 259.000000} hit: 1
+[15:36:51.801 f002195] [click_system::click] collision check hit: 353
+[15:36:51.801 f002195] [click_system::click] clickable component action: 1
+[15:36:51.801 f002195] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:51.984 f002206] [control_input_system::left_click, clicked] asked by: 1, position: {20.000000, 260.000000}
+[15:36:51.984 f002206] [click_system::click] position: 20.000000, 260.000000
+[15:36:51.984 f002206] [hud_spatial_system::check_collision_with] position: 20.000000, 260.000000, tracked elements: 248
+[15:36:51.984 f002206] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:51.984 f002206] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:51.984 f002206] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:51.984 f002206] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:51.984 f002206] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:51.985 f002206] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:51.985 f002206] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:51.985 f002206] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {20.000000, 260.000000} hit: 1
+[15:36:51.985 f002206] [click_system::click] collision check hit: 353
+[15:36:51.985 f002206] [click_system::click] clickable component action: 1
+[15:36:51.985 f002206] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:52.134 f002215] [control_input_system::left_click, clicked] asked by: 1, position: {20.000000, 260.000000}
+[15:36:52.134 f002215] [click_system::click] position: 20.000000, 260.000000
+[15:36:52.134 f002215] [hud_spatial_system::check_collision_with] position: 20.000000, 260.000000, tracked elements: 248
+[15:36:52.134 f002215] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:52.134 f002215] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:52.134 f002215] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:52.135 f002215] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:52.135 f002215] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:52.135 f002215] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:52.135 f002215] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:52.135 f002215] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {20.000000, 260.000000} hit: 1
+[15:36:52.135 f002215] [click_system::click] collision check hit: 353
+[15:36:52.135 f002215] [click_system::click] clickable component action: 1
+[15:36:52.135 f002215] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353
+[15:36:52.267 f002223] [control_input_system::left_click, clicked] asked by: 1, position: {20.000000, 260.000000}
+[15:36:52.268 f002223] [click_system::click] position: 20.000000, 260.000000
+[15:36:52.268 f002223] [hud_spatial_system::check_collision_with] position: 20.000000, 260.000000, tracked elements: 248
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, node] depth: 0, bounds: {0.000000, -192.000000} -> {3072.000000, 3264.000000}, entities here: 0
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, node] depth: 1, bounds: {0.000000, -192.000000} -> {1536.000000, 1536.000000}, entities here: 0
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, node] depth: 2, bounds: {0.000000, -192.000000} -> {768.000000, 672.000000}, entities here: 1
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, entity] 43 skipped, filter rejected it
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, node] depth: 3, bounds: {0.000000, 240.000000} -> {384.000000, 672.000000}, entities here: 1
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, entity] 16 skipped, filter rejected it
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, node] depth: 4, bounds: {0.000000, 240.000000} -> {192.000000, 456.000000}, entities here: 4
+[15:36:52.268 f002223] [ecs_quadtree::is_there_collision, entity] 353 bounds: {8.000000, 248.000000, 20.000000, 20.000000} vs position: {20.000000, 260.000000} hit: 1
+[15:36:52.268 f002223] [click_system::click] collision check hit: 353
+[15:36:52.268 f002223] [click_system::click] clickable component action: 1
+[15:36:52.268 f002223] [click_system::click] invoking defined click behaviour, action: 1 hud_id: 353

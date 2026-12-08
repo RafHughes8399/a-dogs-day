@@ -216,6 +216,7 @@ namespace sprite_builders{
     sprite::nine_sprite build_decoration_nine_sprite(Rectangle frame);
 
     sprite::nine_sprite build_cooking_station_nine_sprite();
+    sprite::nine_sprite build_inventory_item_frame(Rectangle frame);
     sprite::nine_sprite build_menu_page_nine_sprite(Rectangle frame);
 
 

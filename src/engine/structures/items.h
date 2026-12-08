@@ -132,7 +132,6 @@ namespace items{
 
             Vector2 get_size() const;
             float get_scale() const;
-            Vector2 get_footprint() const;
         private:
             Vector2 size_;
             float scale_;

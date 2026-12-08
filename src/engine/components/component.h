@@ -596,18 +596,21 @@ class inventory_storage_component{
         void attach_button(size_t button);
         bool take_item(size_t button);
         void init_empty_slots(float row_start, float row_end, float column_start, float column_end);
+        void render_frames(Vector2 page_position, int frame);
     private:
         class placement{
             public:
                 placement(size_t definition_id, Rectangle box)
-                : definition_id_(definition_id), box_(box), button_(game_config::empty_entity){}
+                : definition_id_(definition_id), box_(box), button_(game_config::empty_entity), item_frame_(sprite_builders::build_inventory_item_frame(box)){}
                 size_t get_button() const{ return button_; }
                 void set_button(size_t button){ button_ = button; }
                 Vector2 get_position() {return {box_.x, box_.y};}
+                sprite::nine_sprite& get_frame(){ return item_frame_; }
             private:
                 int definition_id_;
                 Rectangle box_;
                 int button_;
+                sprite::nine_sprite item_frame_;
         };
         std::vector<std::vector<placement>> slots_;
         std::queue<Vector2> freed_slots_;

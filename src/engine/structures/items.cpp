@@ -111,9 +111,6 @@ Vector2 items::inventory_layout::get_size() const{
 float items::inventory_layout::get_scale() const{
     return scale_;
 }
-Vector2 items::inventory_layout::get_footprint() const{
-    return Vector2{size_.x + hud_config::inventory_item_border, size_.y + hud_config::inventory_item_border};
-}
 items::inventory_layout items::inventory_layout_of(const item_ref& ref){
     auto size = item_encyclopedia::get_instance().definition_of(ref).get_size();
     auto dominant = std::max(size.x, size.y);

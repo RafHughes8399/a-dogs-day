@@ -18,6 +18,10 @@ void hud_systems::hud_rendering_system::render(int frame){
                 systems::rendering_system::get_instance().get_camera());
             panel.get_base().render(position, frame);
         }
+        if(auto* storage = component_managers::hud_inventory_storage_manager_.get_component(id)){
+            storage->render_frames(GetWorldToScreen2D(position_component->get_position(),
+                systems::rendering_system::get_instance().get_camera()), frame);
+        }
         for(auto element : hud_component.get_elements()){
             auto* element_position = component_managers::hud_positional_manager_.get_component(element);
             auto* element_renderable = component_managers::hud_renderable_manager_.get_component(element);

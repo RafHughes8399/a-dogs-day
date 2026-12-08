@@ -993,7 +993,7 @@ SCENARIO("a nine sprite can shrink its corners to fit a narrower frame", "[hud][
     }
 }
 
-SCENARIO("a decoration under the scale threshold keeps its size and gains the border", "[hud][inventory][layout]"){
+SCENARIO("a decoration under the scale threshold keeps its size", "[hud][inventory][layout]"){
     GIVEN("the test decoration, whose largest side is under the threshold"){
         auto size = items::item_encyclopedia::get_instance().definition_of(items::item_ref{entity_config::decoration_category, entity_config::decorations::test_decoration}).get_size();
         auto layout = items::inventory_layout_of(items::item_ref{entity_config::decoration_category, entity_config::decorations::test_decoration});
@@ -1002,10 +1002,6 @@ SCENARIO("a decoration under the scale threshold keeps its size and gains the bo
             REQUIRE(layout.get_scale() == 1.0f);
             REQUIRE(layout.get_size().x == size.x);
             REQUIRE(layout.get_size().y == size.y);
-        }
-        THEN("its footprint is the size plus the border on each axis"){
-            REQUIRE(layout.get_footprint().x == size.x + hud_config::inventory_item_border);
-            REQUIRE(layout.get_footprint().y == size.y + hud_config::inventory_item_border);
         }
     }
 }
@@ -1042,8 +1038,8 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
         auto size = items::item_encyclopedia::get_instance().definition_of(gargoyle).get_size();
         auto scale = hud_config::inventory_item_fit / std::max(size.x, size.y);
         auto centred = Vector2{(slot.width - size.x * scale) * 0.5f, (slot.height - size.y * scale) * 0.5f};
-        auto columns = static_cast<int>((hud_config::inventory_slots_column_end - hud_config::inventory_slots_column_start) / slot.width);
-        auto rows = static_cast<int>((hud_config::inventory_slots_row_end - hud_config::inventory_slots_row_start) / slot.height);
+        auto columns = static_cast<int>((hud_config::inventory_slots_column_end - hud_config::inventory_slots_column_start) / (slot.width + hud_config::inventory_item_border));
+        auto rows = static_cast<int>((hud_config::inventory_slots_row_end - hud_config::inventory_slots_row_start) / (slot.height + hud_config::inventory_item_border));
 
         THEN("it starts empty with room for every slot"){
             REQUIRE(storage.size() == 0);
@@ -1095,8 +1091,8 @@ SCENARIO("inventory items fill the slot grid row by row and reuse freed slots", 
 
             THEN("the next item starts the second row at the first column"){
                 REQUIRE(wrapped.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x));
-                REQUIRE(wrapped.y == Catch::Approx(hud_config::inventory_slots_row_start + centred.y + slot.height));
-                REQUIRE(last_in_row.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x + static_cast<float>(columns - 1) * slot.width));
+                REQUIRE(wrapped.y == Catch::Approx(hud_config::inventory_slots_row_start + centred.y + slot.height + hud_config::inventory_item_border));
+                REQUIRE(last_in_row.x == Catch::Approx(hud_config::inventory_slots_column_start + centred.x + static_cast<float>(columns - 1) * (slot.width + hud_config::inventory_item_border)));
             }
         }
         WHEN("every slot is filled"){
