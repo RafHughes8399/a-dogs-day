@@ -726,11 +726,13 @@ namespace systems{
             void clear(){
                 customer_table_.clear();
                 waiter_idling_.clear();
+                cooking_.clear();
             }
         private:
             npc_system() = default;
             dbs::customer_table_system customer_table_;
             dbs::waiter_idling_system waiter_idling_;
+            dbs::cooking_system cooking_;
         public:
             void update(float delta, int frame);
     };

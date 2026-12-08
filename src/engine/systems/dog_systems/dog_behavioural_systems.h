@@ -7,6 +7,11 @@
 #include "events_interface.h"
 #include "raylib.h"
 #include "raglib.h"
+#include "system_events.h"
+#include "component.h"
+#include "component_helpers.hpp"
+#include "component_managers.hpp"
+#include <algorithm>
 #include <optional>
 #include <random>
 namespace dbs {
@@ -165,6 +170,60 @@ namespace dbs {
 
             std::vector<idle_waiter> waiters_;
             std::mt19937 rng_;
+    };
+    class cooking_system {
+        public:
+            ~cooking_system(){
+                event_interface::unsubscribe<events::cook_station_created>(cook_station_created_handler_);
+                event_interface::unsubscribe<events::cook_station_destroyed>(cook_station_destroyed_handler_);
+            }
+            cooking_system()
+            : cooking_stations_({}),
+            cook_station_created_handler_([this](const events::cook_station_created& event) -> void { on_cook_station_created(event); }),
+            cook_station_destroyed_handler_([this](const events::cook_station_destroyed& event) -> void { on_cook_station_destroyed(event); }),
+            counter_created_handler_([this](const events::counter_created& event) -> void { on_counter_created(event); }),
+            counter_destroyed_handler_([this](const events::counter_destroyed& event) -> void { on_counter_destroyed(event); }),
+            recipe_completed_handler_([this](const events::recipe_completed& event) -> void { on_recipe_completed(event); }){
+                event_interface::subscribe<events::cook_station_created>(cook_station_created_handler_);
+                event_interface::subscribe<events::cook_station_destroyed>(cook_station_destroyed_handler_);
+                event_interface::subscribe<events::counter_created>(counter_created_handler_);
+                event_interface::subscribe<events::counter_destroyed>(counter_destroyed_handler_);
+                event_interface::subscribe<events::recipe_completed>(recipe_completed_handler_);
+            }
+            cooking_system(const cooking_system& other) = delete;
+            cooking_system(cooking_system&& other) = delete;
+            cooking_system& operator=(const cooking_system& other) = delete;
+            cooking_system& operator=(cooking_system&& other) = delete;
+
+            void register_station(std::vector<size_t>&, size_t id);
+            void unregister_station(std::vector<size_t>&, size_t id);
+            void on_cook_station_created(const events::cook_station_created& event);
+            void on_cook_station_destroyed(const events::cook_station_destroyed& event);
+            void on_counter_created(const events::counter_created& event);
+            void on_counter_destroyed(const events::counter_destroyed& event);
+
+            void on_recipe_completed(const events::recipe_completed& event);
+            void update(float delta);
+
+            void clear(){
+                cooking_stations_.clear();
+            }
+#ifdef DOG_DAYS_TESTING
+            const std::vector<size_t>& get_cooking_stations() const{
+                return cooking_stations_;
+            }
+#endif
+        private:
+            // there's a choice to make these just store the active ones, could be worthwhile ? its more like adding and removing but less to iterate over ? they could be sets, that would solve the
+            // i mean there's not going to be that many so its not super important tbh and this is fine enough
+            std::vector<size_t> cooking_stations_;
+            std::vector<size_t> counters_;
+
+            events::event_handler<events::counter_created>  counter_created_handler_;
+            events::event_handler<events::counter_destroyed>  counter_destroyed_handler_;
+            events::event_handler<events::cook_station_created> cook_station_created_handler_;
+            events::event_handler<events::cook_station_destroyed> cook_station_destroyed_handler_;
+            events::event_handler<events::recipe_completed> recipe_completed_handler_;
     };
 }
 

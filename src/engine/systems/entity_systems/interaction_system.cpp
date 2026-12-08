@@ -247,6 +247,10 @@ void systems::interaction_system::player_station_cook(size_t player_dog, size_t 
         + ", station: " + std::to_string(cook_station)
         + " in state: " + std::to_string(cook_station_state->get_machine().current())
         + " (active is " + std::to_string(state_machine_config::station_active) + ")");
+    
+    // emit on player work station event
+    std::unique_ptr<events::event> work_station = std::make_unique<events::player_work_station>(player_dog, cook_station);
+    event_interface::queue_event(work_station);
 }
 // * ----------------------------------------------------- INTERACTIONS ------------------------------------------------------- * // 
 // TODO (25 / 8 / 26) stub - the loop calls this every frame, nothing to do yet
@@ -334,12 +338,8 @@ systems::interaction_system::interaction systems::interaction_system::create_int
     return interaction(interactor, interactee);
 }
 void systems::interaction_system::add_interaction(interaction& interaction){
-    // ! it is this that is fucking us up. this event being called at the wrong spot, all it does is call
     interactions_to_process_.push_back(std::move(interaction));
-    std::unique_ptr<events::event> started = std::make_unique<events::player_work_station>(
-        interaction.get_interactor(), interaction.get_interactee());
     debug::log("add interaction to process");
-    event_interface::queue_event(started);
 }
 void systems::interaction_system::remove_interaction(size_t entity_id){
     for(auto& interaction : interactions_to_process_){

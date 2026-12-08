@@ -59,10 +59,10 @@ void systems::state_machine_system::on_completed_path(const events::dog_complete
 }
 void systems::state_machine_system::on_player_work_station(const events::player_work_station& event){
     debug::log("[state_machine_system::on_player_work_station] START - interactor: "
-        + std::to_string(event.get_interactor_id())
-        + ", interactee: " + std::to_string(event.get_interactee_id()));
-    transition(event.get_interactor_id(), dog_config::player_work_station);
-    transition(event.get_interactee_id(), state_machine_config::player_engaged);
+        + std::to_string(event.get_player_dog_id())
+        + ", interactee: " + std::to_string(event.get_station_id()));
+    transition(event.get_player_dog_id(), dog_config::player_work_station);
+    transition(event.get_station_id(), state_machine_config::player_engaged);
 }
 void systems::state_machine_system::on_interaction_finished(const events::interaction_finished& event){
     debug::log("[state_machine_system::on_interaction_finished] CLEANUP - interactor: "

@@ -1,4 +1,5 @@
 #include "state.h"
+#include "component_managers.hpp"
 #include "debug_log_interface.h"
 #include "debug_logger.h"
 #include "config.h"
@@ -89,8 +90,12 @@ int state::eating_state::get_elapsed() const{
     return elapsed_;
 }
 void state::station_active_state::update(size_t entity, float delta){
-    (void) entity;
-    (void) delta;
+    auto* recipes = component_managers::entity_recipes_manager_.get_component(entity);
+    if(not recipes or recipes->get_recipes().empty()){
+        debug::log("[station_active_state::update] station: " + std::to_string(entity) + " - no recipes component, nothing to cook");
+        return;
+    }
+    recipes->get_selected_recipe().cook(delta);
 }
 void state::station_active_state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
     (void) entity;

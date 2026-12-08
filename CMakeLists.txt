@@ -170,6 +170,7 @@ add_library(systems
   src/engine/systems/dog_systems/npc_system.cpp
   src/engine/systems/dog_systems/customer_table_system.cpp
   src/engine/systems/dog_systems/waiter_idling_system.cpp
+  src/engine/systems/dog_systems/cooking_system.cpp
   src/engine/systems/entity_systems/selection_system.cpp
   src/engine/systems/shared_systems/animation_system.cpp
   src/engine/systems/shared_systems/state_machine_system.cpp

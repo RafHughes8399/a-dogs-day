@@ -20,11 +20,11 @@ namespace recipe{
             void cook(float delta);
             size_t get_food_id() const;
             sprite::sprite& get_sprite();
-            void materialise();
+            void complete();
         private:
             const size_t food_id_;
             uint8_t duration_;
-            uint8_t elapsed_;
+            float elapsed_;
             sprite::sprite sprite_;
     };
 }

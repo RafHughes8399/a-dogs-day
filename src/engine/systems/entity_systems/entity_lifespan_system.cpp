@@ -83,9 +83,15 @@ void systems::entity_lifespan_system::destroy_table(size_t id){
 size_t systems::entity_lifespan_system::create_counter(size_t counter, Vector2 position){
     auto id = create([](size_t id, size_t counter, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, counter, position); },
         counter, position, level_config::draw_layers::stations);
+    // executed, never queued - dbs::cooking_system must see the counter this frame
+    events::counter_created created{id};
+    event_interface::execute_event(created);
     return id;
 }
 void systems::entity_lifespan_system::destroy_counter(size_t id){
+    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
+    events::counter_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
     destroy(id);
 }
 
@@ -94,6 +100,9 @@ size_t systems::entity_lifespan_system::create_cooking_station(size_t cooking_st
         factories::station_factory::get_instance().build_station(cooking_station, entity_id, position); },
         cooking_station, position, level_config::draw_layers::stations);
     hud_builders::build_cooking_station_hud(id);
+    // executed, never queued - dbs::cooking_system must see the station this frame
+    events::cook_station_created created{id};
+    event_interface::execute_event(created);
     debug::log("[entity_lifespan_system::create_cooking_station] built cooking station: "
         + std::to_string(cooking_station)
         + ", id: " + std::to_string(id)
@@ -149,6 +158,9 @@ void systems::entity_lifespan_system::destroy_station(size_t id){
 void systems::entity_lifespan_system::destroy_cooking_station(size_t id){
     debug::log("[entity_lifespan_system::destroy_cooking_station] removing cooking station id: "
         + std::to_string(id));
+    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
+    events::cook_station_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
     destroy(id);
 }
 size_t systems::entity_lifespan_system::create_stove(Vector2 position){
