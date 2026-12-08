@@ -91,6 +91,10 @@ size_t hud_systems::hud_lifespan_system::create_element(size_t owner, std::funct
     event_interface::execute_event(created);
     return id;
 }
+size_t hud_systems::hud_lifespan_system::create_recipe_icon(size_t owner, Vector2 position, components::recipes_component* recipes){
+    return create_element(owner,
+        [position, recipes](size_t id){ icon_builders::build_recipe_icon(id, position, recipes); });
+}
 void hud_systems::hud_lifespan_system::destroy_element(size_t hud_id){
     auto* owner_component = component_managers::hud_owner_manager_.get_component(hud_id);
     if(owner_component == nullptr){ return; }

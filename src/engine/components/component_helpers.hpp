@@ -28,6 +28,7 @@ namespace component_helpers{
     void register_hud_clickable_component(size_t hud_id, components::clickable_component component);
     void register_hud_hoverable_component(size_t hud_id, components::hoverable_component component);
     void register_hud_hidden_component(size_t hud_id, components::hidden_component component);
+    void register_hud_recipe_icon_component(size_t hud_id, components::recipe_icon_component component);
     void register_hud_owner_component(size_t hud_id, components::owner_component component);
     void register_hud_inventory_storage_component(size_t hud_id, components::inventory_storage_component component);
 
@@ -48,6 +49,7 @@ namespace component_helpers{
     void add_hud_clickable_component(size_t hud_id, size_t action, components::click_payload payload = {});
     void add_hud_hoverable_component(size_t hud_id, Vector2 scale);
     void add_hud_hidden_component(size_t hud_id, bool hidden = false);
+    void add_hud_recipe_icon_component(size_t hud_id, components::recipes_component* recipes);
     void add_hud_owner_component(size_t hud_id, size_t owner);
     void add_hud_inventory_storage_component(size_t hud_id);
     void add_entity_renderable_component(size_t entity_id,
@@ -98,6 +100,7 @@ namespace component_helpers{
     void unregister_hud_clickable_component(size_t hud_id);
     void unregister_hud_hoverable_component(size_t hud_id);
     void unregister_hud_hidden_component(size_t hud_id);
+    void unregister_hud_recipe_icon_component(size_t hud_id);
     void unregister_hud_owner_component(size_t hud_id);
     void unregister_hud_inventory_storage_component(size_t hud_id);
     void unregister_all_entity_components(size_t entity_id);

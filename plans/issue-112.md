@@ -31,7 +31,7 @@ void systems::entity_lifespan_system::create_cooking_station_hud(size_t owner){
 
     auto origin = Vector2Add(position->get_position(), hud_config::cook_station_hud_offset);
     auto page_size = static_cast<size_t>(hud_config::recipe_rows * hud_config::recipe_columns);
-    auto count = std::min(recipes->get_selected_recipes().size(), page_size);
+    auto count = std::min(recipes->get_recipes().size(), page_size);
     for(size_t recipe = 0; recipe < count; ++recipe){
         auto column = static_cast<float>(recipe % static_cast<size_t>(hud_config::recipe_columns));
         auto row = static_cast<float>(recipe / static_cast<size_t>(hud_config::recipe_columns));
@@ -40,7 +40,7 @@ void systems::entity_lifespan_system::create_cooking_station_hud(size_t owner){
                 + column * (hud_config::recipe_icon_width + hud_config::reicpe_icon_width_buffer),
             origin.y + hud_config::recipe_icon_height_buffer * 0.5f
                 + row * (hud_config::recipe_icon_height + hud_config::recipe_icon_height_buffer)};
-        auto food = recipes->get_selected_recipes()[recipe].get_food_id();
+        auto food = recipes->get_recipes()[recipe].get_food_id();
         hud_systems::hud_lifespan_system::get_instance().create_element(owner,
             [food, button_position, recipe](size_t id){
                 button_builders::build_recipe_button(food, id, button_position, recipe);
@@ -121,6 +121,27 @@ before we wrpa this up. when hovering, slightly adjust hte postion so it doesnt 
 - capping the scaale so that it fits within the bounds of the slot.  or maybe the 0.25 hover scale is just too much. go to 18. and a positional offset when hovered to pull it back slightly x 
 - shrink the nav buttons in the recipe element x 
 - when dog is interacting with decoration / station, hide the left hud element
+
+
+
+### cooking recipes
+ok we need to get this going 
+
+i dont think the food item to cook needs to be a button, it can just be a sprite, because hte active ness  depends on the dog being there and the button just adds another unecessary layer 
+then it is the on on interaction that would start production and the on interaction end that would stop production. which would also have some animation change on the station to indicate 
+
+so its simple for now we can cross the animation road later.
+1. scrap the recipe item button. it can just be an item sprite, like the storage counter
+2. the on interaction start and on interaction end behaviours to start and stop production 
+3.i think it can just place the food n a counter that exists, the proximity thing is not really important. it doesn't add anything. for now just haev the cooking system trrack the counters and then pick the one with the least storage to amned to
+4. i suppose then the hud element is necessary for the food count is necessary to prove correctness 
+
+
+so we need to adjust recipes to know what sprite and then from recipes we can build the icon of the hud ellement 
+
+new hud element i guess is the icon which is essentially just a non-hoverable, non-clickable button.
+
+so we need the icon factory and the icon builders
 amongst some art pieces including:
 -> hud elements for recipes x 
 -> page navigation buttons x 

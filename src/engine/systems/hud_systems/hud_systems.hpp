@@ -138,7 +138,6 @@ namespace hud_systems{
         static void select_recipe(size_t button, const components::click_payload& payload);
         static void change_page(size_t button, const components::click_payload& payload);
         static void change_recipe(size_t button, const components::click_payload& payload);
-        static components::hidden_component* hidden_of(std::optional<size_t> button);
         static void move_decoration(size_t button, const components::click_payload& payload);
         static void sell_decoration(size_t button, const components::click_payload& payload);
         static void store_item(size_t button, const components::click_payload& payload);
@@ -169,6 +168,8 @@ namespace hud_systems{
         size_t create_shop_menu();
         size_t create_quest_menu();
         size_t create_element(size_t owner, std::function<void(size_t)> build);
+
+        size_t create_recipe_icon(size_t owner, Vector2 position, components::recipes_component* recipes);
         void destroy_element(size_t hud_id);
         void destroy_elements_of(size_t owner);
         std::optional<size_t> request_button(size_t owner, size_t kind, Vector2 position, size_t subject = 0);
@@ -240,7 +241,6 @@ namespace hud_systems{
           entity_deselected_handler_([this](const events::entity_deselected& event) -> void {on_entity_deselected(event);}),
           hud_rendering_(hud_rendering_system::get_instance()),
           clicks_(click_system::get_instance()),
-          buttons_(),
           create_hud_button_handler_([this](const queries::create_hud_button_query& query) -> queries::query_result {return on_create_hud_button(query);}){
             event_interface::subscribe<events::entity_selected>(entity_selected_handler_);
             event_interface::subscribe<events::entity_deselected>(entity_deselected_handler_);
@@ -251,7 +251,6 @@ namespace hud_systems{
         events::event_handler<events::entity_deselected> entity_deselected_handler_;
         hud_rendering_system& hud_rendering_;
         click_system& clicks_;
-        factories::button_factory buttons_;
         queries::query_handler<queries::create_hud_button_query> create_hud_button_handler_;
     };
 }

@@ -46,6 +46,7 @@ namespace button_builders {
     void build_steak_leftovers_button(size_t id, Vector2 position);
     void build_tiger_pie_button(size_t id, Vector2 position);
     void build_sandvich_button(size_t id, Vector2 position);
+
     void build_page_navigation_button(size_t id, Vector2 position, sprite::sprite& sprite, int direction);
     void build_previous_page_navigation_button(size_t id, Vector2 position);
     void build_next_page_navigation_button(size_t id, Vector2 position);
@@ -54,19 +55,13 @@ namespace button_builders {
     void build_previous_recipe_button(size_t id, Vector2 position);
     void build_next_recipe_button(size_t id, Vector2 position);
 
-    // decoration button builders
-
+}
+namespace icon_builders{
+    void build_recipe_icon(size_t id, Vector2 position, components::recipes_component* recipes);
 }
 namespace hud_builders {
     void build_decoration_hud(size_t owner);
-    void build_cooking_station_hud(size_t owner, const std::vector<size_t>& foods);
-    void build_stove_hud(size_t owner);
-    void build_oven_hud(size_t owner);
-    void build_espresso_station_hud(size_t owner);
-    void build_mini_fridge_hud(size_t owner);
-    void build_bush_hud(size_t owner);
-    void build_chopping_board_hud(size_t owner);
-    void build_station_hud(size_t station, size_t owner);
+    void build_cooking_station_hud(size_t station_id);
 }
 namespace page_builders {
     void build_menu_page(size_t id, Rectangle frame);

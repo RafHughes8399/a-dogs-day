@@ -464,11 +464,27 @@ class recipes_component{
         void next_recipe();
         void previous_recipe();
         recipe::recipe* find_recipe(size_t food);
-        std::vector<recipe::recipe>& get_selected_recipes();
+        std::vector<recipe::recipe>& get_recipes();
         recipe::recipe& get_selected_recipe();
+
     private:
         std::vector<recipe::recipe> recipes_;
         size_t selected_recipe_;
+};
+class recipe_icon_component{
+    public:
+        ~recipe_icon_component() = default;
+        recipe_icon_component(recipes_component* recipes)
+        : recipes_(recipes){}
+        recipe_icon_component(const recipe_icon_component& other) = default;
+        recipe_icon_component(recipe_icon_component&& other) = default;
+
+        recipe_icon_component& operator=(const recipe_icon_component& other) = default;
+        recipe_icon_component& operator=(recipe_icon_component&& other) = default;
+
+        sprite::sprite& get_sprite(){ return recipes_->get_selected_recipe().get_sprite(); }
+    private:
+        recipes_component* recipes_;
 };
 
 class renderable_component {

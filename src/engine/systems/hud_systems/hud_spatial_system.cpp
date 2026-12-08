@@ -78,12 +78,15 @@ void hud_systems::hud_spatial_system::on_moved_entity(const events::move_entity&
     move_hud(*hud, Vector2{post_move.x - pre_move.x, post_move.y - pre_move.y});
 }
 void hud_systems::hud_spatial_system::move_hud(components::hud_component& hud, Vector2 delta){
+    auto& hover = hud_systems::hover_system::get_instance();
     for(auto element : hud.get_elements()){
+        if(static_cast<int>(element) == hover.hovered()){ hover.unhover(); }
         auto* position = component_managers::hud_positional_manager_.get_component(element);
         auto* collision = component_managers::hud_collision_manager_.get_component(element);
-        if(position == nullptr or collision == nullptr){ continue; }
+        if(position == nullptr){ continue; }
         auto moved = Vector2Add(position->get_position(), delta);
         position->set_position(moved);
+        if(collision == nullptr){ continue; }
         for(auto& box : collision->get_hitbox_component().get_hitboxes()){
             box.update(moved);
         }

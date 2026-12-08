@@ -1,5 +1,6 @@
 #include "hud_element_builders.hpp"
 #include "hud_layout.hpp"
+#include "hud_systems/hud_systems.hpp"
 #include "system.h"
 
 void hud_builders::build_decoration_hud(size_t owner){
@@ -23,58 +24,23 @@ void hud_builders::build_decoration_hud(size_t owner){
             [builder, position](size_t id){ builder(id, position); });
     }
 }
-void hud_builders::build_cooking_station_hud(size_t owner, const std::vector<size_t>& foods){
-    auto* recipes = component_managers::entity_recipes_manager_.get_component(owner);
-    auto* position = component_managers::entity_positional_manager_.get_component(owner);
-    if(recipes == nullptr or position == nullptr){ return; }
-    auto origin = Vector2Add(position->get_position(), hud_config::cook_station_hud_offset);
+void hud_builders::build_cooking_station_hud(size_t station_id){
+    auto recipes_cmp = component_managers::entity_recipes_manager_.get_component(station_id);
+    auto* position_cmp = component_managers::entity_positional_manager_.get_component(station_id);
+    if(not recipes_cmp or not position_cmp){ return; }
+    auto origin = Vector2Add(position_cmp->get_position(), hud_config::cook_station_hud_offset);
     auto panel = hud_config::cook_station_hud_sprite;
     auto navigation_size = hud_config::recipe_nav_button_size;
     auto& lifespan = hud_systems::hud_lifespan_system::get_instance();
 
     Vector2 recipe_position{origin.x + (panel.width - hud_config::recipe_icon_width) / 2.0f,
         origin.y + (panel.height - hud_config::recipe_icon_height) / 2.0f};
-    for(auto food : foods){
-        auto* recipe = recipes->find_recipe(food);
-        auto button = lifespan.request_button(owner, hud_config::button_kinds::recipe_button, recipe_position, food);
-        if(recipe == nullptr or not button){ continue; }
-        recipe->set_button(*button);
-        if(recipe != &recipes->get_selected_recipe()){
-            component_managers::hud_hidden_manager_.get_component(*button)->hide();
-        }
+    if(not recipes_cmp->get_recipes().empty()){
+        lifespan.create_recipe_icon(station_id, recipe_position, recipes_cmp);
     }
     auto navigation_y = origin.y + (panel.height - navigation_size) / 2.0f;
-    lifespan.request_button(owner, hud_config::button_kinds::previous_recipe_button,
+    lifespan.request_button(station_id, hud_config::button_kinds::previous_recipe_button,
         Vector2{origin.x + 4, navigation_y});
-    lifespan.request_button(owner, hud_config::button_kinds::next_recipe_button,
+    lifespan.request_button(station_id, hud_config::button_kinds::next_recipe_button,
         Vector2{origin.x + panel.width - navigation_size - 4, navigation_y});
-}
-void hud_builders::build_stove_hud(size_t owner){
-    build_cooking_station_hud(owner, hud_config::stove_hud_foods);
-}
-void hud_builders::build_oven_hud(size_t owner){
-    build_cooking_station_hud(owner, hud_config::oven_hud_foods);
-}
-void hud_builders::build_espresso_station_hud(size_t owner){
-    build_cooking_station_hud(owner, hud_config::espresso_station_hud_foods);
-}
-void hud_builders::build_mini_fridge_hud(size_t owner){
-    build_cooking_station_hud(owner, hud_config::mini_fridge_hud_foods);
-}
-void hud_builders::build_bush_hud(size_t owner){
-    build_cooking_station_hud(owner, hud_config::bush_hud_foods);
-}
-void hud_builders::build_chopping_board_hud(size_t owner){
-    build_cooking_station_hud(owner, hud_config::chopping_board_hud_foods);
-}
-void hud_builders::build_station_hud(size_t station, size_t owner){
-    switch(station){
-        case entity_config::stations::stove: build_stove_hud(owner); return;
-        case entity_config::stations::oven: build_oven_hud(owner); return;
-        case entity_config::stations::espresso_station: build_espresso_station_hud(owner); return;
-        case entity_config::stations::mini_fridge: build_mini_fridge_hud(owner); return;
-        case entity_config::stations::bush: build_bush_hud(owner); return;
-        case entity_config::stations::chopping_board: build_chopping_board_hud(owner); return;
-        default: return;
-    }
 }

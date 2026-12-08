@@ -8,7 +8,19 @@
 namespace factories{
     class button_factory {
     public:
+        static button_factory& get_instance(){
+            static button_factory instance;
+            return instance;
+        }
         ~button_factory() = default;
+        button_factory(const button_factory& other) = delete;
+        button_factory(button_factory&& other) = delete;
+
+        button_factory& operator=(const button_factory& other) = delete;
+        button_factory& operator=(button_factory&& other) = delete;
+
+        void build_button(size_t kind, size_t id, Vector2 position, size_t subject);
+    private:
         button_factory()
         :builders_({
             [](size_t id, Vector2 position, size_t) -> void {button_builders::build_move_decoration_button(id, position);},
@@ -24,14 +36,7 @@ namespace factories{
         }){
 
         }
-        button_factory(const button_factory& other) = default;
-        button_factory(button_factory&& other) = default;
 
-        button_factory& operator=(const button_factory& other) = default;
-        button_factory& operator=(button_factory&& other) = default;
-
-        void build_button(size_t kind, size_t id, Vector2 position, size_t subject);
-    private:
         std::array<std::function<void(size_t, Vector2, size_t)>, hud_config::button_kinds_size> builders_;
     };
 }

@@ -80,6 +80,7 @@ extern component_manager<components::state_machine_component> hud_state_machine_
 extern component_manager<components::clickable_component> hud_clickable_manager_;
 extern component_manager<components::hoverable_component> hud_hoverable_manager_;
 extern component_manager<components::hidden_component> hud_hidden_manager_;
+extern component_manager<components::recipe_icon_component> hud_recipe_icon_manager_;
 extern component_manager<components::owner_component> hud_owner_manager_;
 extern component_manager<components::inventory_storage_component> hud_inventory_storage_manager_;
 } // namespace component_managers

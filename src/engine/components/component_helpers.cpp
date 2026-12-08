@@ -72,6 +72,9 @@ void component_helpers::register_hud_hoverable_component(size_t hud_id, componen
 void component_helpers::register_hud_hidden_component(size_t hud_id, components::hidden_component component){
     component_managers::hud_hidden_manager_.register_component(hud_id, std::move(component));
 }
+void component_helpers::register_hud_recipe_icon_component(size_t hud_id, components::recipe_icon_component component){
+    component_managers::hud_recipe_icon_manager_.register_component(hud_id, std::move(component));
+}
 void component_helpers::register_hud_owner_component(size_t hud_id, components::owner_component component){
     component_managers::hud_owner_manager_.register_component(hud_id, std::move(component));
 }
@@ -183,6 +186,9 @@ void component_helpers::add_hud_hoverable_component(size_t hud_id, Vector2 scale
 void component_helpers::add_hud_hidden_component(size_t hud_id, bool hidden){
     register_hud_hidden_component(hud_id,
         component_builders::build_hud_hidden_component(hidden));
+}
+void component_helpers::add_hud_recipe_icon_component(size_t hud_id, components::recipes_component* recipes){
+    register_hud_recipe_icon_component(hud_id, components::recipe_icon_component(recipes));
 }
 void component_helpers::add_hud_owner_component(size_t hud_id, size_t owner){
     register_hud_owner_component(hud_id,
@@ -375,6 +381,9 @@ void component_helpers::unregister_hud_hoverable_component(size_t hud_id){
 void component_helpers::unregister_hud_hidden_component(size_t hud_id){
     component_managers::hud_hidden_manager_.unregister_component(hud_id);
 }
+void component_helpers::unregister_hud_recipe_icon_component(size_t hud_id){
+    component_managers::hud_recipe_icon_manager_.unregister_component(hud_id);
+}
 void component_helpers::unregister_hud_owner_component(size_t hud_id){
     component_managers::hud_owner_manager_.unregister_component(hud_id);
 }
@@ -410,6 +419,7 @@ void component_helpers::unregister_all_hud_components(size_t hud_id){
     unregister_hud_clickable_component(hud_id);
     unregister_hud_hoverable_component(hud_id);
     unregister_hud_hidden_component(hud_id);
+    unregister_hud_recipe_icon_component(hud_id);
     unregister_hud_owner_component(hud_id);
     unregister_hud_inventory_storage_component(hud_id);
 }
@@ -444,6 +454,7 @@ size_t component_helpers::num_registered_hud_components(size_t hud_id){
     count += component_managers::hud_clickable_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_hoverable_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_hidden_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
+    count += component_managers::hud_recipe_icon_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_owner_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_inventory_storage_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     return count;
@@ -462,6 +473,7 @@ void component_helpers::clear_all_hud_components(){
     component_managers::hud_clickable_manager_.clear();
     component_managers::hud_hoverable_manager_.clear();
     component_managers::hud_hidden_manager_.clear();
+    component_managers::hud_recipe_icon_manager_.clear();
     component_managers::hud_owner_manager_.clear();
     component_managers::hud_inventory_storage_manager_.clear();
 }

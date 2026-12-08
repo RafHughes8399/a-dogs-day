@@ -4,12 +4,13 @@
 #include <stdint.h>
 #include <optional>
 #include <vector>
+#include "sprite.h"
 namespace recipe{
     class recipe{
         public:
             ~recipe() = default;
-            recipe(size_t food, uint8_t duration)
-            : food_id_(food), button_(std::nullopt), duration_(duration), count_(0), elapsed_(0){}
+            recipe(size_t food, uint8_t duration, sprite::sprite& sprite)
+            : food_id_(food), duration_(duration), elapsed_(0), sprite_(sprite){}
             recipe(const recipe& other) = default;
             recipe(recipe&& other) = default;
 
@@ -18,21 +19,17 @@ namespace recipe{
 
             void cook(float delta);
             size_t get_food_id() const;
-            size_t get_count();
+            sprite::sprite& get_sprite();
             void materialise();
-            void set_button(size_t button);
-            std::optional<size_t> get_button() const;
-
         private:
             const size_t food_id_;
-            std::optional<size_t> button_;
             uint8_t duration_;
-            size_t count_;
             uint8_t elapsed_;
+            sprite::sprite sprite_;
     };
 }
 namespace recipe_builders{
-    std::vector<recipe::recipe> build_recipes(std::vector<int>& food_ids);
+    std::vector<recipe::recipe> build_recipes(const std::vector<size_t>& recipe_ids);
 }
 
 #endif

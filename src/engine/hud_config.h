@@ -32,6 +32,7 @@ namespace hud_config{
         next_recipe_button,
         button_kinds_size
     };
+
     inline const Rectangle inventory_item_slot_dimensions = Rectangle {0.0, 0.0, level_config::edge_weight * 2.5f, level_config::edge_weight * 2.5f};
     inline const float inventory_item_fit = inventory_item_slot_dimensions.width;
     inline const Vector2 button_hover_scale = Vector2 {1.15f, 1.15f};
@@ -124,26 +125,7 @@ namespace hud_config{
         2 * (recipe_icon_width + reicpe_icon_width_buffer),
         2 * (recipe_icon_height + recipe_icon_height_buffer) };
     inline const Color cook_station_hud_tint = Color{201, 176, 138, 255};
-    inline const std::vector<size_t> stove_hud_foods = {
-        entity_config::foods::cutlets, entity_config::foods::boiled_chicken,
-        entity_config::foods::risotto, entity_config::foods::carbonara,
-        entity_config::foods::escargot};
-    inline const std::vector<size_t> oven_hud_foods = {
-        entity_config::foods::lasagna, entity_config::foods::bone_biscuits,
-        entity_config::foods::mutton, entity_config::foods::tiger_pie};
-    inline const std::vector<size_t> espresso_station_hud_foods = {
-        entity_config::foods::espresso, entity_config::foods::pup_cup};
-    inline const std::vector<size_t> bush_hud_foods = {
-        entity_config::foods::bird, entity_config::foods::sausage_on_a_stick,
-        entity_config::foods::lemongrass, entity_config::foods::pork_knuckles};
-    inline const std::vector<size_t> chopping_board_hud_foods = {
-        entity_config::foods::charpoocherie_board, entity_config::foods::cheddar,
-        entity_config::foods::parmigiano, entity_config::foods::shishamo,
-        entity_config::foods::rabbit_foot};
-    inline const std::vector<size_t> mini_fridge_hud_foods = {
-        entity_config::foods::brisket_leftovers, entity_config::foods::steak_leftovers,
-        entity_config::foods::muttoff, entity_config::foods::prozac,
-        entity_config::foods::sandvich};
+
     inline const Vector2 cook_station_hud_offset = {entity_config::station_width - (entity_config::station_width / 6), entity_config::station_height  * 0.1f};
 
     inline const float decoration_hud_height_ratio = 0.6f;

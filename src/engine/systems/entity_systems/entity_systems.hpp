@@ -409,10 +409,6 @@ namespace systems{
             std::queue<size_t> recycled_ids_;
             size_t fresh_id_ = 0;
 
-            factories::dog_factory dog_factory_;
-            factories::station_factory station_factory_;
-            factories::food_factory food_factory_;
-            factories::decoration_factory decoration_factory_;
             events::event_handler<events::item_from_inventory> item_from_inventory_handler_;
     };
     class interaction_system{

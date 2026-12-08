@@ -19,7 +19,7 @@ recipe::recipe* components::recipes_component::find_recipe(size_t food){
         [food](const recipe::recipe& candidate) -> bool { return candidate.get_food_id() == food; });
     return found == recipes_.end() ? nullptr : &*found;
 }
-std::vector<recipe::recipe>& components::recipes_component::get_selected_recipes(){
+std::vector<recipe::recipe>& components::recipes_component::get_recipes(){
     return recipes_;
 }
 recipe::recipe& components::recipes_component::get_selected_recipe(){
