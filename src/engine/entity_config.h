@@ -245,15 +245,16 @@ namespace entity_config{
     inline const char* chopping_board_station_path = "../sprites/chopping-board.png";
 
     // * ------------------------ FOOD PATHS --------------------------------------- *//
-    inline const char* lasagna_food_path = "../sprites/lasagna.png";
-    inline const char* espresso_food_path = "../sprites/espresso.png";
-    inline const char* cutlets_food_path = "../sprites/cutlets.png";
-    inline const char* mutton_food_path = "../sprites/mutton.png"; // TODO art not made yet
-    inline const char* muttoff_food_path = "../sprites/muttoff.png"; // TODO art not made yet
-    inline const char* prozac_food_path = "../sprites/prozac.png"; // TODO art not made yet
-    inline const char* escargot_food_path = "../sprites/escargot.png"; // TODO art not made yet
-    inline const char* tiger_pie_food_path = "../sprites/tiger-pie.png";
-    inline const char* sandvich_food_path = "../sprites/sandvich.png";
+    inline const char* lasagna_food_path = "../sprites/recipes/lasagna.png";
+    inline const char* espresso_food_path = "../sprites/recipes/espresso.png";
+    inline const char* cutlets_food_path = "../sprites/recipes/cutlets.png";
+    inline const char* mutton_food_path = "../sprites/recipes/mutton.png"; // TODO art not made yet
+    inline const char* muttoff_food_path = "../sprites/recipes/muttoff.png"; // TODO art not made yet
+    inline const char* prozac_food_path = "../sprites/recipes/prozac.png"; // TODO art not made yet
+    inline const char* escargot_food_path = "../sprites/recipes/escargot.png"; // TODO art not made yet
+    inline const char* tiger_pie_food_path = "../sprites/recipes/tiger-pie.png";
+    inline const char* sandvich_food_path = "../sprites/recipes/sandvich.png";
+    inline const char* blueberries_food_path = "../sprites/recipes/blueberries.png";
 
     inline const float station_width = level_config::edge_weight * 1.5f;
     inline const float station_height = level_config::edge_weight * 1.5f;
