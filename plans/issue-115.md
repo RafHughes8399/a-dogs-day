@@ -15,14 +15,23 @@
 - lemongrass
 - mutton
 - muttoff
-- prozac
+- prozac x
 - charpoocherie board
 - parmigiano
 - shishamo
 - rabbit foot
 - brisket leftovers
-- steak leftovers
+- steak leftovers 
+- maybe hte leftovers can be a doggie bag item, and then they open into one of them randomly ooo yueah
 - escargot
--blueberries
-- tennis ball croquembouche
-### and maybe their animations too ? or atleast the art for them
+-blueberries x
+-apuperol spritz x 
+-
+
+and some decorations
+- remy grinding on the soup pot with a skateboard.
+- we're all just blokcing the street ?
+- tennis ball croquembouche maybe the tennis ball should
+- fix the gargoyle numbers and bump them up, and some depth, some weight
+- shrimp frying some rice 
+- eir animations too ? or atleast the art for them
