@@ -9,7 +9,9 @@ we just have to:
     -> flesh out the animation builders
     -> integrate the animation struct  data into the class to make sure it knows the spped, start frame and end frame
     -> incorporate the animation builders into the sprite builder
-    
+
+we have a way of starting and stopping animations but no way of switching animations.
+this should happen on create and destroy. create switches to the new one [the animation index] and destroy switches back to the previsou one. that could work ? 
 ### also including lunch art 
 - more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 - bone biscuits

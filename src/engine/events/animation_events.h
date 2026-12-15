@@ -38,7 +38,7 @@ namespace events{
 	};
 	class play_animation : public event{
 		public:
-			play_animation(const size_t animation_id, const size_t renderable_id, const sprite::sprite* sprite_ptr)
+			play_animation(const size_t animation_id, const size_t renderable_id, sprite::sprite* sprite_ptr)
 			:event(ids::play_animation_id), animation_id_(animation_id), renderable_id_(renderable_id),
 			sprite_ptr_(sprite_ptr){}
 
@@ -53,13 +53,13 @@ namespace events{
 				return renderable_id_;
 			}
 
-			const sprite::sprite* get_sprite_ptr() const{
+			sprite::sprite* get_sprite_ptr() const{
 				return sprite_ptr_;
 			}
 		private:
 			const size_t animation_id_;
 			const size_t renderable_id_;
-			const sprite::sprite* sprite_ptr_;
+			sprite::sprite* sprite_ptr_;
 	};
 	class pause_animation : public event{
 		public:

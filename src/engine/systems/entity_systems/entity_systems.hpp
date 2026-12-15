@@ -41,6 +41,8 @@ namespace systems{
             }
             ~animation_system(){
                 event_interface::unsubscribe<events::remove_entity>(remove_entity_handler_);
+                event_interface::unsubscribe<events::play_animation>(play_animation_handler_);
+                event_interface::unsubscribe<events::pause_animation>(pause_animation_handler_);
             }
             animation_system(const animation_system& other) = delete;
             animation_system(animation_system&& other) = delete;
@@ -53,20 +55,17 @@ namespace systems{
             void on_play_animation(const events::play_animation& event);
             void on_pause_animaition(const events::pause_animation& event);
 
+            void change_animation(sprite::sprite* sprite_ptr, size_t animation_index);
             void update(float delta, int frame_n);
             void clear();
         private:
             struct animation{
-                const sprite::sprite* sprite_ptr_;
+                size_t previous_animation_id_;
+                size_t target_animation_id_;
                 size_t renderable_id_;
-                size_t play_speed_;
-                size_t animation_id_;
-                bool loop_;
-                size_t start_frame_;
-                size_t end_frame_;
-                Rectangle frame_;
+                sprite::sprite* sprite_ptr_;
             };
-            void create_animation(size_t animation_id, size_t renderable_id, const sprite::sprite* sprite_ptr);
+            void create_animation(size_t previous_animation_id, size_t target_animation_id, size_t renderable_id, sprite::sprite* sprite_ptr);
             void destroy_animation(size_t animation_id, size_t renderable_id);
             void destroy_animations(size_t renderable_id);
             
@@ -75,8 +74,8 @@ namespace systems{
             play_animation_handler_([this](const events::play_animation& event) -> void {on_play_animation(event);}),
             pause_animation_handler_([this](const events::pause_animation& event) -> void {on_pause_animaition(event);}){
                 event_interface::subscribe<events::remove_entity>(remove_entity_handler_);
-                event_interface::subscribe<events::remove_entity>(remove_entity_handler_);
-                event_interface::subscribe<events::remove_entity>(remove_entity_handler_);
+                event_interface::subscribe<events::play_animation>(play_animation_handler_);
+                event_interface::subscribe<events::pause_animation>(pause_animation_handler_);
             }
             std::vector<animation> current_animations_;
             events::event_handler<events::remove_entity> remove_entity_handler_;
