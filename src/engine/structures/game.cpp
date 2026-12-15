@@ -155,7 +155,7 @@ void game::game::update(float delta){
     collision_.update(delta);
     interaction_.update(delta);
     state_machine_.update(delta);
-    animation_.update(delta);
+    animation_.update(delta, frame_count_);
     hud_.update(delta);
 
     frame_count_++;

@@ -1,6 +1,15 @@
 
+### see notes in book for the setup of the animation system
+didn't realise there was already an implementation of it. its some ai slop so we're going to rewrite it properly/
 
 
+i think instead of an encylopedia and then building copies, we can just have the naimation system directly modify the naimations on the sprite since that infra already exists
+
+we just have to:
+    -> flesh out the animation builders
+    -> integrate the animation struct  data into the class to make sure it knows the spped, start frame and end frame
+    -> incorporate the animation builders into the sprite builder
+    
 ### also including lunch art 
 - more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 - bone biscuits
@@ -12,7 +21,7 @@
 -bird
 - sausage on a stick
 - pork knuckles
-- lemongrass
+- lemongrass - make a larger versoin of the plant, and then use a scaled version for the food
 - mutton
 - muttoff
 - prozac x
@@ -35,3 +44,15 @@ and some decorations
 - fix the gargoyle numbers and bump them up, and some depth, some weight
 - shrimp frying some rice 
 - eir animations too ? or atleast the art for them
+- the pisa dogs
+- maybe liek a stainless steel kitchen shelf, and copper pans and pots ? 
+- la tour pizzel
+- the balatro joker with inflatable balloon dogs
+
+### and some robot cleanup 
+- config file organisation - should be in a config folder 
+- const correctess for event data - should all be const since they are read only by the event consumer
+- and clean up warnings
+
+
+

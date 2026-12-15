@@ -16,7 +16,6 @@ namespace systems{
         selection_system::get_instance().clear();
         npc_system::get_instance().clear();
         interaction_system::get_instance().clear();
-        animation_system::get_instance().clear();
         state_machine_system::get_instance().clear();
         hud_systems::hud_spatial_system::get_instance().clear();
         menu_navigation_system::get_instance().clear();

@@ -33,23 +33,8 @@ void systems::state_machine_system::transition(size_t entity, int transition,
     debug::log("[state_machine_system::transition] entity: " + std::to_string(entity)
         + ", transition: " + std::to_string(transition)
         + ", state: " + std::to_string(previous) + " -> " + std::to_string(machine.current()));
-        // * this shouldn't happen here
-        //play_state_animation(entity);
 }
 
-void systems::state_machine_system::play_state_animation(size_t entity){
-    auto* component = component_managers::entity_state_machine_manager_.get_component(entity);
-    if(component == nullptr){ return; }
-
-    auto* current = component->get_machine().get_current_state();
-    if(current == nullptr){ return; }
-
-    std::vector<animation_system::sprite_animation> animations;
-    for(size_t slot = 0; slot < entity_config::dog_sprite_slots_size; ++slot){
-        animations.push_back(animation_system::sprite_animation{slot, current->get_animation(), true});
-    }
-    animation_system::get_instance().play(entity, animations);
-}
 
 void systems::state_machine_system::on_started_path(const events::dog_started_path& event){
     transition(event.get_id(), dog_config::path_created);

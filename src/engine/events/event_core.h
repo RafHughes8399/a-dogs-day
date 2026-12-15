@@ -71,6 +71,8 @@ namespace events{
         counter_created_id,
         counter_destroyed_id,
         recipe_completed_id,
+		play_animation_id,
+		pause_animation_id,
 		size
 	};
 	class event{
