@@ -2,7 +2,7 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "component_helpers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "entity.h"
 #include "sprite.h"
 #include "system.h"

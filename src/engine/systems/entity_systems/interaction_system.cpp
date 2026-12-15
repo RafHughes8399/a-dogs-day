@@ -1,6 +1,6 @@
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "debug_log_interface.h"
 #include "debug_logger.h"
 #include "dog_events.h"

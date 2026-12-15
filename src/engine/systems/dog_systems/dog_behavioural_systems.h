@@ -1,7 +1,7 @@
 #ifndef DOG_BEHAVIOURAL_SYSTEMS_H
 #define DOG_BEHAVIOURAL_SYSTEMS_H
 #include <vector>
-#include "config.h"
+#include "config/config.h"
 #include "dog_events.h"
 #include "event_core.h"
 #include "events_interface.h"

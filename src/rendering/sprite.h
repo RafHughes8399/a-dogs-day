@@ -7,7 +7,7 @@
 #define SPRITE_H
 
 #include "animation.h"
-#include "config.h"
+#include "config/config.h"
 #include <raylib.h>
 #include <vector>
 #include <array>

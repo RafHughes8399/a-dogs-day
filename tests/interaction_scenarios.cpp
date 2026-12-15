@@ -5,7 +5,7 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "component_helpers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "ecs_test_game.h"
 #include "raylib.h"
 #include "raymath.h"

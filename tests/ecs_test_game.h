@@ -15,7 +15,7 @@
 #include <optional>
 #include <vector>
 
-#include "config.h"
+#include "config/config.h"
 #include "entity.h"
 #include "raylib.h"
 #include "system.h"

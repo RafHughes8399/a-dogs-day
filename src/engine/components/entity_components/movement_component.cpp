@@ -1,5 +1,5 @@
 #include "component.h"
-#include "config.h"
+#include "config/config.h"
 #include <raymath.h>
 
 bool components::movement_component::has_reached_position(Vector2 position){

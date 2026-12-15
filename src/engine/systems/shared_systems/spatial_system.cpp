@@ -1,5 +1,5 @@
 #include "entity_systems/entity_systems.hpp"
-#include "game_config.h"
+#include "config/game_config.h"
 #include "system.h"
 #include "component_managers.hpp"
 

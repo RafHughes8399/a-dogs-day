@@ -3,7 +3,7 @@
 
 
 #include <vector>
-#include "config.h"
+#include "config/config.h"
 
 #include "raylib.h"
 namespace hitbox{

@@ -9,7 +9,7 @@
 #include "ecs_test_game.h"
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "events.h"
 #include "hud_systems/hud_systems.hpp"
 #include "items.h"

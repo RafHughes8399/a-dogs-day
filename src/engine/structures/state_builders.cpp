@@ -1,4 +1,4 @@
-#include "config.h"
+#include "config/config.h"
 #include "state.h"
 
 std::unique_ptr<state::state> state_builders::build_player_idle_state(){

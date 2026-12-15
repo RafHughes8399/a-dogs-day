@@ -1,6 +1,6 @@
 #include "debug_logger.h"
 
-#include "config.h"
+#include "config/config.h"
 #include "events_interface.h"
 
 #include <filesystem>

@@ -1,6 +1,6 @@
 #include "events.h"
 #include "events_interface.h"
-#include "game_config.h"
+#include "config/game_config.h"
 #include "hud_systems.hpp"
 
 void hud_systems::hover_system::hover(size_t id){

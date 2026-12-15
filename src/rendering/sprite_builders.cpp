@@ -2,9 +2,9 @@
 #include <cmath>
 #include <raylib.h>
 #include <string>
-#include "colour_config.h"
-#include "config.h"
-#include "hud_config.h"
+#include "config/colour_config.h"
+#include "config/config.h"
+#include "config/hud_config.h"
 #include "sprite.h"
 #include "texture.h"
 #include "debug_log_interface.h"
@@ -38,6 +38,7 @@ sprite::sprite sprite_builders::build_dog_part_sprite(int texture_key, const cha
         draw_position_offset);
 }
 
+/**
 namespace{
     std::vector<animation::animation> build_part_animations(size_t slot, float frame_width, float frame_height){
         switch(slot){
@@ -52,6 +53,7 @@ namespace{
         }
     }
 }
+*/
 std::vector<std::vector<sprite::sprite>> sprite_builders::build_dog_part_layers(
     const entity_config::dog_part parts[entity_config::dog_sprite_slots_size],
     const int texture_keys[entity_config::dog_sprite_slots_size][entity_config::dog_part_directions_size],
@@ -329,11 +331,10 @@ sprite::sprite sprite_builders::build_background_sprite(){
 
 // TODO update these values, they should not all be the same size 
 sprite::sprite sprite_builders::build_button_sprite(size_t texture_id, const char *button_path, const float attributes[entity_config::attributes::size]){
-    return build_sprite(textures::textures_.get_texture(texture_id, button_path),
-        attributes[entity_config::attributes::frame_width],
-        attributes[entity_config::attributes::frame_height],
-        attributes[entity_config::attributes::frames],
-        attributes[entity_config::attributes::animations]);
+    return sprite::sprite(textures::textures_.get_texture(texture_id, button_path),
+        animation_builders::build_button_animations(
+            attributes[entity_config::attributes::frame_width],
+            attributes[entity_config::attributes::frame_height]));
 }
 sprite::sprite sprite_builders::build_move_decoration_button_sprite(){
     return build_button_sprite(textures::move_decoration_button, hud_config::move_decoration_path, hud_config::decoration_button_attributes);

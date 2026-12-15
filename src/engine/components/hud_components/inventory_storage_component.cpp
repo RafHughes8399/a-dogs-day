@@ -1,8 +1,8 @@
 #include "component.h"
 #include <algorithm>
 #include "debug_log_interface.h"
-#include "game_config.h"
-#include "hud_config.h"
+#include "config/game_config.h"
+#include "config/hud_config.h"
 #include "items.h"
 #include <raylib.h>
 #include <string>

@@ -1,4 +1,4 @@
-#include "hud_config.h"
+#include "config/hud_config.h"
 #include "system.h"
 
 void systems::shop_system::init(){

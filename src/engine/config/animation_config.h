@@ -80,8 +80,12 @@ namespace animation_config{
             size
         };
     }
-
+    // * PLAY SPEEDS
+    inline const int button_play_speeds = 1;
     inline constexpr int default_play_speed = 6;
+
+    // * repeat
+    inline const bool looped_animation = true;
 
     inline constexpr int idle_frames = 4;
     inline constexpr int idle_play_speed = 10;
@@ -120,5 +124,18 @@ namespace animation_config{
 
     inline constexpr int static_frames = 1;
     inline constexpr int static_play_speed = 1;
+
+    // * DOG ANIMATIONS * //
+
+    // * COOK STATION ANIMATIONS * //
+
+    // * BUTTON ANIMATIONS *//
+    inline const int button_animations = 2;
+    inline const int hover_frames = 1;
+    inline const int hover_row = 1;
+
+    inline const int click_frames = 5;
+    inline const int click_row = 2;
+    // * FOOD ANIMATIONS * //
 }
 #endif

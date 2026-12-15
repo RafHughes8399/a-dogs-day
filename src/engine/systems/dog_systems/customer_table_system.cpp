@@ -1,7 +1,7 @@
 #include "dog_systems/dog_behavioural_systems.h"
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "debug_log_interface.h"
 #include "dog_events.h"
 #include "events_interface.h"

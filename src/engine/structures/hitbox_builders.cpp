@@ -1,5 +1,5 @@
 #include "hitbox.h"
-#include "config.h"
+#include "config/config.h"
 
 hitbox::hitbox hitbox_builders::build_hitbox(Vector2 position, float frame_width, float frame_height){
     return hitbox::hitbox(Rectangle{position.x, position.y, frame_width, frame_height});

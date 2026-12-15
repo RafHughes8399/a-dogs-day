@@ -1,5 +1,5 @@
 #include "hitbox.h"
-#include "config.h"
+#include "config/config.h"
 #include <algorithm>
 // ----------------------- hitbox ----------------------- //
 bool hitbox::hitbox::check_collision_box_sub_boxes(const Rectangle& box, const std::vector<Rectangle>& other_boxes){

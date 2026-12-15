@@ -1,5 +1,5 @@
 #include "component.h"
-#include "config.h"
+#include "config/config.h"
 #include "debug_log_interface.h"
 #include "raglib.h"
 #include "system.h"

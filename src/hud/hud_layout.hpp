@@ -5,7 +5,7 @@
 #include <cstddef>
 
 #include "raylib.h"
-#include "config.h"
+#include "config/config.h"
 
 namespace hud_layout {
     inline Rectangle decoration_panel(const Rectangle& hitbox){

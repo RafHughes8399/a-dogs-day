@@ -1,5 +1,5 @@
 #include "items.h"
-#include "hud_config.h"
+#include "config/hud_config.h"
 #include <algorithm>
 #include <array>
 #include <cmath>

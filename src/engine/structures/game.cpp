@@ -1,5 +1,5 @@
 #include "game.h"
-#include "config.h"
+#include "config/config.h"
 #include "entity.h"
 #include "testing_helpers.hpp"
 #include <raylib.h>

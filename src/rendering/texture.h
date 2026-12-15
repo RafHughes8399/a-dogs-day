@@ -4,7 +4,7 @@
 
 #include <map>
 #include <memory>
-#include "config.h"
+#include "config/config.h"
 #include "raylib.h"
 namespace textures{
     //inline const Texture2D background_texture_ = LoadTexture(config::background_path);

@@ -2,7 +2,7 @@
 #define ENTITY_SYSTEMS_HPP
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "entity.h"
 #include "entity_events.h"
 #include "events.h"

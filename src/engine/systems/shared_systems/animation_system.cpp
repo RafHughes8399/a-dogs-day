@@ -3,18 +3,8 @@
 #include "system.h"
 
 void systems::animation_system::update(float delta, int frame_n){
-    (void) delta;
-    (void) frame_n;
     std::vector<animation> finished;
     for(const auto& animation : current_animations_){
-    // advance the frame of the animation based on play speed and such 
-        // check the new frame, if at the end of the animation do either
-            // reset to 0 if loop
-            // kill the animation if completed
-    // * read animation.h, all this should need to do is call animation.advance with the sprite ptr
-    // * so like sprite_ptr->get_animation().advance();
-    // * the animatino class hadnles all that extra looping and play speed stuff, 
-    // * Maybe pass in the frame number too though since we have it here 
         animation.sprite_ptr_->get_animation().advance(frame_n);
         if(not animation.sprite_ptr_->get_animation().playing()){
             finished.push_back(animation);
@@ -44,10 +34,8 @@ void systems::animation_system::on_pause_animaition(const events::pause_animatio
 }
 
 void systems::animation_system::change_animation(sprite::sprite* sprite_ptr, size_t animation_index){
-    if(sprite_ptr == nullptr or animation_index >= sprite_ptr->num_animations()
-        or animation_index == sprite_ptr->get_animation_index()){
-        return;
-    }
+    if(sprite_ptr == nullptr or animation_index >= sprite_ptr->num_animations() or animation_index == sprite_ptr->get_animation_index()){return;}
+    
     sprite_ptr->set_animation(animation_index);
 }
 

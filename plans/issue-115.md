@@ -12,6 +12,17 @@ we just have to:
 
 we have a way of starting and stopping animations but no way of switching animations.
 this should happen on create and destroy. create switches to the new one [the animation index] and destroy switches back to the previsou one. that could work ? 
+
+- build the animations for buttons and for food. then test wit hthe page changing buttons as we have the art for that
+
+## for tomorrow
+- extend the animation builders and config to foods 
+- setup triggering animations for button hovering
+- making the animation art for button clicking 
+- adjust the attributes lists to just be vectors since we dont need the frames and animations in that way and its just quite verbose a vector2 would be easier to read
+
+- then upon testing and some extra food art, we have a slice 
+- do shishamo, charpoocherie and doggie bag. maybe the way to do it is to make several variants and then have it pick one at random
 ### also including lunch art 
 - more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 - bone biscuits

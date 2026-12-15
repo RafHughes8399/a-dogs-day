@@ -12,7 +12,7 @@
 #include <variant>
 #include <vector>
 
-#include "config.h"
+#include "config/config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "hitbox.h"

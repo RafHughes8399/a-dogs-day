@@ -1,4 +1,4 @@
-#include "hud_config.h"
+#include "config/hud_config.h"
 #include "debug_log_interface.h"
 #include <string>
 #include "hud_systems/hud_systems.hpp"

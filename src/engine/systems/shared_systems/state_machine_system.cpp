@@ -1,4 +1,4 @@
-#include "config.h"
+#include "config/config.h"
 #include "dog_events.h"
 #include "system.h"
 #include "component_managers.hpp"

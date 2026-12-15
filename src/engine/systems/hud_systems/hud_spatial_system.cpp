@@ -1,4 +1,4 @@
-#include "game_config.h"
+#include "config/game_config.h"
 #include "hud_systems.hpp"
 #include "hud_systems/hud_systems.hpp"
 #include "debug_log_interface.h"

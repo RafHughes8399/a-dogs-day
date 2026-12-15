@@ -1,6 +1,6 @@
 #include "events.h"
-#include "hud_config.h"
-#include "game_config.h"
+#include "config/hud_config.h"
+#include "config/game_config.h"
 #include "hud_systems/hud_systems.hpp"
 #include "system.h"
 #include "component_managers.hpp"

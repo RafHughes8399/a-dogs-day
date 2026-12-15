@@ -3,7 +3,7 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "component_helpers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "quadtree.h"
