@@ -23,6 +23,20 @@ this should happen on create and destroy. create switches to the new one [the an
 - 
 - then upon testing and some extra food art, we have a slice 
 - do shishamo, charpoocherie and doggie bag. maybe the way to do it is to make several variants and then have it pick one at random
+
+## for tomorrow tomorrow
+- setup the animation builders for food x 
+- there can be a generic one x
+
+i notice that the language around food item sprites and food entity sprites are confusing, particularly with build food item sprite and its usage in update_item_sprite in component helpers at 253 which is used in take and add stored item in compoennt helpers. its definitely 
+some leftover ai slop. I think we can keep the compoent helpers for now ? i mean we ran into this problem earlier when interacting iwth placing and storing anyone. i think the component helper level of abstraction is fine because it handles the storage update and the renderable update. but i think it can just swap out the sprite instead of adding a body ? like why not just replace it ? 
+
+i think this is perhaps emblematic of a different design issue as there can be a varied number of sprite parts per body. we need to know how many so we can reason about it better. i suppose in this case we know
+
+from what i understand of this code it generates all food sprites per counter and then just changes the index ?  but why does it rebuild every time that is strange.
+
+i think this needs to be simplified, and can just request using the food sprite factory instead and replace the sprite part instead of appending.
+
 ### also including lunch art 
 - more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 - bone biscuits

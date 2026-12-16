@@ -87,10 +87,12 @@ namespace animation_builders{
     */
     std::vector<animation::animation> build_uniform_animations(float frame_width, float frame_height,
     int rows, int frames);
+
     animation::animation build_button_hover_animation(float frame_width, float frame_height);
     animation::animation build_button_click_animation(float frame_width, float frame_height);
     std::vector<animation::animation> build_button_animations(float frame_width, float frame_height);
 
-    animation::animation build_food_eating_animation(float frame_width, float frame_height);
+    std::vector<animation::animation> build_food_animations(float frame_width, float frame_height);
+    animation::animation build_food_eaten_animation(float frame_width, float frame_height);
 }
 #endif

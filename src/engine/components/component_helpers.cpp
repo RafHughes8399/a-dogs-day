@@ -269,7 +269,7 @@ void component_helpers::update_item_sprite(size_t entity_id, size_t slot){
         and "stored item sprite must append into its reserved slot");
     renderable->add_body(
         component_builders::build_entity_sprite_part(item_sprites, item_id));
-}
+} 
 // writes sprite and hitbox indices together. missing either component is fine
 void component_helpers::set_facing_index(size_t entity_id, size_t index){
     if(auto* renderable = component_managers::entity_renderable_manager_.get_component(entity_id)){

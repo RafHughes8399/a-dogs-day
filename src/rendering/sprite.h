@@ -186,7 +186,10 @@ namespace sprite_builders{
     sprite::sprite build_mini_fridge_sprite();
     sprite::sprite build_bush_sprite();
     sprite::sprite build_chopping_board_sprite();
-    sprite::sprite build_food_sprite();
+
+    // * ------------------------ food sprites -------------------- * //
+    sprite::sprite build_food_sprite(size_t texture_id, const char* decoration_path, const float attributes[entity_config::attributes::size],
+        Vector2 draw_position_offset = Vector2Zero());
     sprite::sprite build_lasagna_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
     sprite::sprite build_espresso_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
     sprite::sprite build_cutlets_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);

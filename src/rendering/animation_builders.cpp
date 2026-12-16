@@ -135,3 +135,13 @@ animation::animation animation_builders::build_button_hover_animation(float fram
 animation::animation animation_builders::build_button_click_animation(float frame_width, float frame_height){
     return {frame_width, frame_height, animation_config::click_row, animation_config::click_frames, animation_config::button_play_speeds, true};
 }
+
+std::vector<animation::animation> animation_builders::build_food_animations(float frame_width, float frame_height){
+    return {
+    {frame_width, frame_height, animation_config::base_row, animation_config::static_frames, animation_config::static_play_speed, true},
+    build_food_eaten_animation(frame_width, frame_height),
+    };
+}
+animation::animation animation_builders::build_food_eaten_animation(float frame_width, float frame_height){
+    return {frame_width, frame_height, animation_config::eaten_row, animation_config::food_eaten_frames, animation_config::food_eaten_speed, false};
+}

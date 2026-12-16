@@ -2,6 +2,7 @@
 #include <cmath>
 #include <raylib.h>
 #include <string>
+#include "animation.h"
 #include "config/colour_config.h"
 #include "config/config.h"
 #include "config/hud_config.h"
@@ -198,51 +199,56 @@ sprite::sprite sprite_builders::build_bush_sprite(){
 sprite::sprite sprite_builders::build_chopping_board_sprite(){
     return build_decoration_sprite(textures::chopping_board, entity_config::chopping_board_station_path, entity_config::chopping_board_attributes);
 }
-sprite::sprite sprite_builders::build_food_sprite(){
-    return build_test_decoration_sprite(entity_config::test_food_attributes);
+ 
+sprite::sprite sprite_builders::build_food_sprite(size_t texture_id, const char* food_path, const float attributes[entity_config::attributes::size],
+        Vector2 draw_position_offset){
+    return sprite::sprite(textures::textures_.get_texture(texture_id, food_path),
+        animation_builders::build_food_animations(
+            attributes[entity_config::attributes::frame_width],
+            attributes[entity_config::attributes::frame_height]));
 }
 sprite::sprite sprite_builders::build_lasagna_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::lasagna,
+    return build_food_sprite(textures::lasagna,
         entity_config::lasagna_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_espresso_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::espresso,
+    return build_food_sprite(textures::espresso,
         entity_config::espresso_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_cutlets_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::cutlets,
+    return build_food_sprite(textures::cutlets,
         entity_config::cutlets_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_mutton_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::mutton,
+    return build_food_sprite(textures::mutton,
         entity_config::mutton_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_muttoff_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::muttoff,
+    return build_food_sprite(textures::muttoff,
         entity_config::muttoff_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_prozac_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::prozac,
+    return build_food_sprite(textures::prozac,
         entity_config::prozac_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_escargot_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::escargot,
+    return build_food_sprite(textures::escargot,
         entity_config::escargot_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_tiger_pie_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::tiger_pie,
+    return build_food_sprite(textures::tiger_pie,
         entity_config::tiger_pie_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_sandvich_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::sandvich,
+    return build_food_sprite(textures::sandvich,
         entity_config::sandvich_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
@@ -257,8 +263,9 @@ sprite::sprite sprite_builders::build_food_item_sprite(size_t food, Vector2 draw
         case entity_config::foods::escargot: return build_escargot_sprite(draw_position_offset);
         case entity_config::foods::tiger_pie: return build_tiger_pie_sprite(draw_position_offset);
         case entity_config::foods::sandvich: return build_sandvich_sprite(draw_position_offset);
-        default: return build_food_sprite();
+        default: return build_lasagna_sprite(draw_position_offset);
     }
+    // this hso
 }
 std::vector<sprite::sprite> sprite_builders::build_food_sprites(){
     std::vector<sprite::sprite> sprites;
