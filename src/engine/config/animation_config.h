@@ -130,7 +130,9 @@ namespace animation_config{
     // * COOK STATION ANIMATIONS * //
 
     // * BUTTON ANIMATIONS *//
+
     inline const int button_animations = 2;
+    inline const int base_row = 0;
     inline const int hover_frames = 1;
     inline const int hover_row = 1;
 

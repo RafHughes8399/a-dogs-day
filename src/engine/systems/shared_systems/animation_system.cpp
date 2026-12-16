@@ -1,6 +1,7 @@
 #include "component_managers.hpp"
 #include "entity_systems/entity_systems.hpp"
 #include "system.h"
+#include <optional>
 
 void systems::animation_system::update(float delta, int frame_n){
     std::vector<animation> finished;
@@ -11,7 +12,7 @@ void systems::animation_system::update(float delta, int frame_n){
         }
     }
     for(const auto& animation : finished){
-        destroy_animation(animation.target_animation_id_, animation.renderable_id_);
+        destroy_animation(animation.animation_id_, animation.renderable_id_);
     }
 }
 void systems::animation_system::clear(){
@@ -25,12 +26,21 @@ void systems::animation_system::on_play_animation(const events::play_animation& 
     auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(event.get_renderable_id());
     if(not entity_renderable_cmp and not hud_renderable_cmp) {return;}
     auto sprite_ptr = event.get_sprite_ptr();
-    create_animation(sprite_ptr->get_animation_index(), event.get_animation_id(), event.get_renderable_id(), sprite_ptr);
+    create_animation(event.get_animation_id(), event.get_renderable_id(), sprite_ptr);
     // switch anim index to target
 }
-
+systems::animation_system::animation* systems::animation_system::find_animation(const size_t animation_id, const size_t renderable_id){
+    for(auto & animation : current_animations_){
+        if(animation.renderable_id_ == renderable_id and animation.animation_id_ == animation_id){return &animation;}
+    }
+    return nullptr;
+}
 void systems::animation_system::on_pause_animaition(const events::pause_animation& event){
-    destroy_animation(event.get_animation_id(), event.get_renderable_id());
+    auto animation = find_animation(event.get_current_animation_id(), event.get_renderable_id());
+    if(animation == nullptr) {return;}
+    auto sprite_ptr = animation->sprite_ptr_;
+    destroy_animation(event.get_current_animation_id(), event.get_renderable_id());
+    change_animation(sprite_ptr, event.get_target_animation_id());
 }
 
 void systems::animation_system::change_animation(sprite::sprite* sprite_ptr, size_t animation_index){
@@ -39,7 +49,7 @@ void systems::animation_system::change_animation(sprite::sprite* sprite_ptr, siz
     sprite_ptr->set_animation(animation_index);
 }
 
-void systems::animation_system::create_animation(size_t previous_animation_id, size_t target_animation_id, size_t renderable_id, sprite::sprite* sprite_ptr){
+void systems::animation_system::create_animation(size_t animation_id, size_t renderable_id, sprite::sprite* sprite_ptr){
     // do a lookup on the encylopedia, tbd
     // actually we can lookup on the sprite instead of the animation encuploypedia, 
     // so really instead we must buld out that
@@ -49,12 +59,12 @@ void systems::animation_system::create_animation(size_t previous_animation_id, s
             return animation.sprite_ptr_ == sprite_ptr;
         });
     if(existing == current_animations_.end()){
-        current_animations_.emplace_back(animation{previous_animation_id, target_animation_id, renderable_id, sprite_ptr});
+        current_animations_.emplace_back(animation{animation_id, renderable_id, sprite_ptr});
     }
     else{
-        existing->target_animation_id_ = target_animation_id;
+        existing->animation_id_ = animation_id;
     }
-    change_animation(sprite_ptr, target_animation_id);
+    change_animation(sprite_ptr, animation_id);
     sprite_ptr->get_animation().play();
 }
 void systems::animation_system::destroy_animations(size_t renderable_id){
@@ -66,7 +76,7 @@ void systems::animation_system::destroy_animations(size_t renderable_id){
 void systems::animation_system::destroy_animation(size_t animation_id, size_t renderable_id){
     std::erase_if(current_animations_, [renderable_id, animation_id](const auto& animation) -> bool {
         return animation.renderable_id_ == renderable_id
-        and animation.target_animation_id_ == animation_id;
+        and animation.animation_id_ == animation_id;
     }); 
 
 }

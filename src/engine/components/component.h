@@ -501,17 +501,17 @@ public:
 
     sprite_part& operator=(const sprite_part& other) = default;
     sprite_part& operator=(sprite_part&& other) = default;
+    sprite::sprite* get_sprite_ptr();
+    sprite::sprite& get_active_sprite();
+    std::vector<sprite::sprite>& get_sprites();
+    size_t get_active_index() const;
+    size_t num_sprites() const;
+    void set_index(size_t index);
+    Vector2 get_scale() const;
+    Vector2 get_offset() const;
 
-      sprite::sprite& get_active_sprite();
-      std::vector<sprite::sprite>& get_sprites();
-      size_t get_active_index() const;
-      size_t num_sprites() const;
-      void set_index(size_t index);
-      Vector2 get_scale() const;
-      Vector2 get_offset() const;
-
-      void scale_by(Vector2 factor);
-      void reset_scale();
+    void scale_by(Vector2 factor);
+    void reset_scale();
 
   private:
     // * this handles directions, so each part has its own direction
@@ -542,7 +542,7 @@ public:
   void reset_scale();
 
 private:
-  // * body as in
+  // * body as in the partss
   std::vector<sprite_part> sprite_;
 
 };

@@ -35,6 +35,12 @@ namespace systems{
     //** for processing and performing animations */
     class animation_system{
         public:
+            struct animation{
+                size_t animation_id_;
+                size_t renderable_id_;
+                sprite::sprite* sprite_ptr_;
+            };
+
             static animation_system& get_instance(){
                 static animation_system instance;
                 return instance;
@@ -59,13 +65,9 @@ namespace systems{
             void update(float delta, int frame_n);
             void clear();
         private:
-            struct animation{
-                size_t previous_animation_id_;
-                size_t target_animation_id_;
-                size_t renderable_id_;
-                sprite::sprite* sprite_ptr_;
-            };
-            void create_animation(size_t previous_animation_id, size_t target_animation_id, size_t renderable_id, sprite::sprite* sprite_ptr);
+
+            animation* find_animation(const size_t animation_id, const size_t renderable_id);
+            void create_animation(size_t animation_id, size_t renderable_id, sprite::sprite* sprite_ptr);
             void destroy_animation(size_t animation_id, size_t renderable_id);
             void destroy_animations(size_t renderable_id);
             

@@ -6,6 +6,10 @@
 sprite::sprite& components::renderable_component::sprite_part::get_active_sprite(){
     return sprites_[active_index_];
 }
+sprite::sprite* components::renderable_component::sprite_part::get_sprite_ptr(){
+    return &get_active_sprite();
+}
+
 std::vector<sprite::sprite>& components::renderable_component::sprite_part::get_sprites(){
     return sprites_;
 }

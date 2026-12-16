@@ -17,10 +17,10 @@ this should happen on create and destroy. create switches to the new one [the an
 
 ## for tomorrow
 - extend the animation builders and config to foods 
-- setup triggering animations for button hovering
+- setup triggering animations for button hovering x 
 - making the animation art for button clicking 
-- adjust the attributes lists to just be vectors since we dont need the frames and animations in that way and its just quite verbose a vector2 would be easier to read
-
+- adjust the attributes lists to just be vectors since we dont need the frames and animations in that way and its just quite verbose a vector2 would be easier to read x 
+- 
 - then upon testing and some extra food art, we have a slice 
 - do shishamo, charpoocherie and doggie bag. maybe the way to do it is to make several variants and then have it pick one at random
 ### also including lunch art 

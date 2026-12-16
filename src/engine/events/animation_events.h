@@ -61,24 +61,29 @@ namespace events{
 			const size_t renderable_id_;
 			sprite::sprite* sprite_ptr_;
 	};
+	// i think this event should carry the anim id to switch back to, then the pause can also call change and it doesn't need
+	// to be called separately
 	class pause_animation : public event{
 		public:
-			pause_animation(const size_t animation_id, const size_t renderable_id)
-			:event(ids::pause_animation_id), animation_id_(animation_id), renderable_id_(renderable_id){}
+			pause_animation(const size_t current_animation_id, const size_t target_animation_id, const size_t renderable_id)
+			:event(ids::pause_animation_id), current_animation_id_(current_animation_id), target_animation_id_(target_animation_id),renderable_id_(renderable_id){}
 
 			static int get_static_type(){
 				return ids::pause_animation_id;
 			}
-
-			const size_t get_animation_id() const{
-				return animation_id_;
+			const size_t get_target_animation_id() const{
+				return target_animation_id_;
+			}
+			const size_t get_current_animation_id() const{
+				return current_animation_id_;
 			}
 			const size_t get_renderable_id() const{
 				return renderable_id_;
 			}
 		private:
-			const size_t animation_id_;
-			const size_t renderable_id_;
+		const size_t current_animation_id_;
+		const size_t target_animation_id_;
+		const size_t renderable_id_;
 	};
 }
 #endif

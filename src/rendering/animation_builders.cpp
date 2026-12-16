@@ -124,6 +124,7 @@ std::vector<animation::animation> animation_builders::build_uniform_animations(f
 }
 std::vector<animation::animation> animation_builders::build_button_animations(float frame_width, float frame_height){
     return {
+        {frame_width, frame_height, animation_config::base_row, animation_config::static_frames, animation_config::static_play_speed, true},
         build_button_hover_animation(frame_width, frame_height),
         build_button_click_animation(frame_width, frame_height)
     };
