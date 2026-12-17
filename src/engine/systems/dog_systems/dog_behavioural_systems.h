@@ -225,6 +225,10 @@ namespace dbs {
             events::event_handler<events::cook_station_destroyed> cook_station_destroyed_handler_;
             events::event_handler<events::recipe_completed> recipe_completed_handler_;
     };
+    
+    class eating_system{
+
+    };
 }
 
 #endif

@@ -41,6 +41,13 @@ i think this needs to be simplified, and can just request using the food sprite 
 
 now we must solve the dog sprite part offsets. thought these were solved but evidently not
 and the inetraction positions, especially on the right hand side again thought these were solved but evidently not 
+
+
+
+## final piece for now 
+- need to incorporatethe food animation play and pause
+- and the empty food animation
+but it must remain commented for now because the art does not exist for all yet 
 ### also including lunch art 
 - more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 - bone biscuits
