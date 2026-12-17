@@ -129,7 +129,7 @@ namespace factories{
         food_factory& operator=(food_factory&& other) = delete;
 
         void build_food(size_t food, size_t entity_id, Vector2 position);
-        sprite::sprite build_food_sprite(size_t food_id);
+        sprite::sprite build_food_sprite(size_t food_id, Vector2 offset = Vector2Zero());
         
     private:
         food_factory()
@@ -167,35 +167,35 @@ namespace factories{
             AND TODO: REPLCAE THE LASAGNA CALLS WITH THE ACTUAL CALLS WHEN THE FOOD IS DRAWN
         */
         food_sprite_builders_({
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_espresso_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_cutlets_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_mutton_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_muttoff_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_prozac_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_escargot_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_tiger_pie_sprite(Vector2Zero());},
-            []() -> sprite::sprite {return sprite_builders::build_sandvich_sprite(Vector2Zero());}  
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_espresso_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_cutlets_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_mutton_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_muttoff_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_prozac_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_lasagna_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_escargot_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_tiger_pie_sprite(offset);},
+            [](Vector2 offset) -> sprite::sprite {return sprite_builders::build_sandvich_sprite(offset);}  
         }){}
 
         std::array<std::function<void(size_t, Vector2)>, entity_config::foods_size> food_builders_;
-        std::array<std::function<sprite::sprite(void)>, entity_config::foods_size> food_sprite_builders_;
+        std::array<std::function<sprite::sprite(Vector2)>, entity_config::foods_size> food_sprite_builders_;
     };
 
     class decoration_factory {

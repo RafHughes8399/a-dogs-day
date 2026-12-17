@@ -37,6 +37,10 @@ from what i understand of this code it generates all food sprites per counter an
 
 i think this needs to be simplified, and can just request using the food sprite factory instead and replace the sprite part instead of appending.
 
+
+
+now we must solve the dog sprite part offsets. thought these were solved but evidently not
+and the inetraction positions, especially on the right hand side again thought these were solved but evidently not 
 ### also including lunch art 
 - more recipes including the tiger pie, the bucket of pizzles, the foot fetish (chicken foot, rabbit paw, cow / horse hoof)
 - bone biscuits

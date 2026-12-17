@@ -25,8 +25,8 @@ namespace events{
             }
         private:
             const int prev_hovered_;
-            const Vector2 prev_hovered_position_;
             const int current_hovered_;
+            const Vector2 prev_hovered_position_;
     };
     class item_from_inventory : public event{
         public:

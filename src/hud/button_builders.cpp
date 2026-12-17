@@ -1,4 +1,5 @@
 #include "component_helpers.hpp"
+#include "factories.hpp"
 #include "hitbox.h"
 #include "hud_element_builders.hpp"
 #include "items.h"
@@ -63,7 +64,7 @@ void button_builders::build_lasagna_button(size_t id, Vector2 position){
     build_recipe_button(id, position, entity_config::foods::lasagna, sprite);
 }
 void button_builders::build_bone_biscuits_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::bone_biscuits);
     build_recipe_button(id, position, entity_config::foods::bone_biscuits, sprite);
 }
 void button_builders::build_espresso_button(size_t id, Vector2 position){
@@ -71,7 +72,7 @@ void button_builders::build_espresso_button(size_t id, Vector2 position){
     build_recipe_button(id, position, entity_config::foods::espresso, sprite);
 }
 void button_builders::build_pup_cup_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::pup_cup);
     build_recipe_button(id, position, entity_config::foods::pup_cup, sprite);
 }
 void button_builders::build_cutlets_button(size_t id, Vector2 position){
@@ -95,59 +96,59 @@ void button_builders::build_escargot_button(size_t id, Vector2 position){
     build_recipe_button(id, position, entity_config::foods::escargot, sprite);
 }
 void button_builders::build_boiled_chicken_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::boiled_chicken);
     build_recipe_button(id, position, entity_config::foods::boiled_chicken, sprite);
 }
 void button_builders::build_risotto_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::risotto);
     build_recipe_button(id, position, entity_config::foods::risotto, sprite);
 }
 void button_builders::build_carbonara_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::carbonara);
     build_recipe_button(id, position, entity_config::foods::carbonara, sprite);
 }
 void button_builders::build_bird_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::bird);
     build_recipe_button(id, position, entity_config::foods::bird, sprite);
 }
 void button_builders::build_sausage_on_a_stick_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::sausage_on_a_stick);
     build_recipe_button(id, position, entity_config::foods::sausage_on_a_stick, sprite);
 }
 void button_builders::build_pork_knuckles_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::pork_knuckles);
     build_recipe_button(id, position, entity_config::foods::pork_knuckles, sprite);
 }
 void button_builders::build_lemongrass_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::lemongrass);
     build_recipe_button(id, position, entity_config::foods::lemongrass, sprite);
 }
 void button_builders::build_charpoocherie_board_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::charpoocherie_board);
     build_recipe_button(id, position, entity_config::foods::charpoocherie_board, sprite);
 }
 void button_builders::build_cheddar_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::cheddar);
     build_recipe_button(id, position, entity_config::foods::cheddar, sprite);
 }
 void button_builders::build_parmigiano_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::parmigiano);
     build_recipe_button(id, position, entity_config::foods::parmigiano, sprite);
 }
 void button_builders::build_shishamo_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::shishamo);
     build_recipe_button(id, position, entity_config::foods::shishamo, sprite);
 }
 void button_builders::build_rabbit_foot_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::rabbit_foot);
     build_recipe_button(id, position, entity_config::foods::rabbit_foot, sprite);
 }
 void button_builders::build_brisket_leftovers_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::brisket_leftovers);
     build_recipe_button(id, position, entity_config::foods::brisket_leftovers, sprite);
 }
 void button_builders::build_steak_leftovers_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_food_sprite();
+    auto sprite = factories::food_factory::get_instance().build_food_sprite(entity_config::foods::steak_leftovers);
     build_recipe_button(id, position, entity_config::foods::steak_leftovers, sprite);
 }
 void button_builders::build_tiger_pie_button(size_t id, Vector2 position){

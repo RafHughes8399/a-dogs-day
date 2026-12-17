@@ -1,5 +1,7 @@
 #include "component_helpers.hpp"
+#include "component.h"
 #include "component_managers.hpp"
+#include "factories.hpp"
 #include <cassert>
 #include <cmath>
 
@@ -33,8 +35,8 @@ void component_helpers::register_entity_state_machine_component(size_t entity_id
 void component_helpers::register_entity_selectable_component(size_t entity_id, components::selectable_component component){
     component_managers::entity_selectable_manager_.register_component(entity_id, std::move(component));
 }
-void component_helpers::register_entity_storage_component(size_t entity_id, components::storage_component component){
-    component_managers::entity_storage_manager_.register_component(entity_id, std::move(component));
+void component_helpers::register_entity_food_storage_component(size_t entity_id, components::food_storage_component component){
+    component_managers::entity_food_storage_manager_.register_component(entity_id, std::move(component));
 }
 void component_helpers::register_entity_food_component(size_t entity_id, components::food_component component){
     component_managers::entity_food_manager_.register_component(entity_id, std::move(component));
@@ -126,9 +128,9 @@ void component_helpers::add_entity_selectable_component(size_t entity_id, size_t
     register_entity_selectable_component(entity_id,
         component_builders::build_entity_selectable_component(kind));
 }
-void component_helpers::add_entity_storage_component(size_t entity_id){
-    register_entity_storage_component(entity_id,
-        component_builders::build_entity_storage_component());
+void component_helpers::add_entity_food_storage_component(size_t entity_id){
+    register_entity_food_storage_component(entity_id,
+        component_builders::build_entity_food_storage_component());
 }
 void component_helpers::add_entity_food_component(size_t entity_id, size_t item_id){
     register_entity_food_component(entity_id,
@@ -210,8 +212,7 @@ void component_helpers::create_offset_position_list(Rectangle box, std::array<st
     }
     // * right is width + 0.5 edgeweight x, height / 2 y
     if(positions[level_config::directions::right].has_value()){
-        positions[level_config::directions::right]->x =
-            std::ceil(box.width / level_config::edge_weight) * level_config::edge_weight;
+        positions[level_config::directions::right]->x = box.width + (level_config::edge_weight * 0.5);
         positions[level_config::directions::right]->y = box.height * 0.5f;
     }
     // * up is width / 2 x, - 0.5 edgeweight y
@@ -237,39 +238,37 @@ void component_helpers::set_active_index(size_t entity_id, size_t slot, size_t i
         }
     }
 }
-void component_helpers::add_stored_item(size_t entity_id, size_t slot, size_t item_id){
-    auto* storage = component_managers::entity_storage_manager_.get_component(entity_id);
+void component_helpers::add_stored_food(size_t entity_id, size_t slot, size_t food_id){
+    auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
     if(storage == nullptr){ return; }
-    storage->place(item_id);
-    update_item_sprite(entity_id, slot);
+    storage->place(food_id);
+    update_food_sprite(entity_id, slot);
 }
-std::optional<size_t> component_helpers::take_stored_item(size_t entity_id, size_t slot){
-    auto* storage = component_managers::entity_storage_manager_.get_component(entity_id);
+std::optional<size_t> component_helpers::take_stored_food(size_t entity_id, size_t slot){
+    auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
     if(storage == nullptr or storage->empty()){ return std::nullopt; }
-    auto item_id = storage->take();
-    update_item_sprite(entity_id, slot);
-    return item_id;
+    auto food_id = storage->take();
+    update_food_sprite(entity_id, slot);
+    return food_id;
 }
-void component_helpers::update_item_sprite(size_t entity_id, size_t slot){
-    auto* storage = component_managers::entity_storage_manager_.get_component(entity_id);
+void component_helpers::update_food_sprite(size_t entity_id, size_t slot){
+    auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
     auto* renderable = component_managers::entity_renderable_manager_.get_component(entity_id);
     if(storage == nullptr or renderable == nullptr){ return; }
     if(storage->empty()){
         renderable->remove_body(slot);
         return;
     }
-    auto item_id = storage->head().get_id();
+    auto food_id = storage->head().get_id();
+    if(food_id >= entity_config::foods_size){ return; }
+    std::vector<sprite::sprite> sprite = {factories::food_factory::get_instance().build_food_sprite(food_id, entity_config::food_draw_offset)};
+    auto sprite_part = component_builders::build_entity_sprite_part(sprite, 0);
     if(renderable->get_body(slot) != nullptr){
-        set_active_index(entity_id, slot, item_id);
+        renderable->set_body(slot, sprite_part);
         return;
     }
-    auto item_sprites = sprite_builders::build_food_sprites();
-    if(item_id >= item_sprites.size()){ return; }
-    assert(renderable->num_bodys() == slot
-        and "stored item sprite must append into its reserved slot");
-    renderable->add_body(
-        component_builders::build_entity_sprite_part(item_sprites, item_id));
-} 
+    renderable->add_body(sprite_part);
+}
 // writes sprite and hitbox indices together. missing either component is fine
 void component_helpers::set_facing_index(size_t entity_id, size_t index){
     if(auto* renderable = component_managers::entity_renderable_manager_.get_component(entity_id)){
@@ -345,8 +344,8 @@ void component_helpers::unregister_entity_state_machine_component(size_t entity_
 void component_helpers::unregister_entity_selectable_component(size_t entity_id){
     component_managers::entity_selectable_manager_.unregister_component(entity_id);
 }
-void component_helpers::unregister_entity_storage_component(size_t entity_id){
-    component_managers::entity_storage_manager_.unregister_component(entity_id);
+void component_helpers::unregister_entity_food_storage_component(size_t entity_id){
+    component_managers::entity_food_storage_manager_.unregister_component(entity_id);
 }
 void component_helpers::unregister_entity_food_component(size_t entity_id){
     component_managers::entity_food_manager_.unregister_component(entity_id);
@@ -404,7 +403,7 @@ void component_helpers::unregister_all_entity_components(size_t entity_id){
     unregister_entity_mouse_input_component(entity_id);
     unregister_entity_state_machine_component(entity_id);
     unregister_entity_selectable_component(entity_id);
-    unregister_entity_storage_component(entity_id);
+    unregister_entity_food_storage_component(entity_id);
     unregister_entity_food_component(entity_id);
     unregister_entity_item_component(entity_id);
     unregister_entity_carrier_component(entity_id);
@@ -437,7 +436,7 @@ size_t component_helpers::num_registered_entity_components(size_t entity_id){
     count += component_managers::entity_mouse_input_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
     count += component_managers::entity_state_machine_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
     count += component_managers::entity_selectable_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
-    count += component_managers::entity_storage_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
+    count += component_managers::entity_food_storage_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
     count += component_managers::entity_food_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
     count += component_managers::entity_item_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
     count += component_managers::entity_carrier_manager_.get_component(entity_id) != nullptr ? 1u : 0u;
@@ -488,7 +487,7 @@ void component_helpers::clear_all_entity_components(){
     component_managers::entity_mouse_input_manager_.clear();
     component_managers::entity_state_machine_manager_.clear();
     component_managers::entity_selectable_manager_.clear();
-    component_managers::entity_storage_manager_.clear();
+    component_managers::entity_food_storage_manager_.clear();
     component_managers::entity_food_manager_.clear();
     component_managers::entity_item_manager_.clear();
     component_managers::entity_carrier_manager_.clear();

@@ -53,7 +53,7 @@ void systems::entity_lifespan_system::destroy_customer_dog(size_t entity_id){
 size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2 position){
     std::cout << "[entity_lifespan_system::create_waiter_dog] enter waiter=" << waiter
         << " position=(" << position.x << "," << position.y << ")" << std::endl;
-    auto id = create([this](size_t waiter_type, size_t entity_id, Vector2 position) -> void {
+    auto id = create([](size_t waiter_type, size_t entity_id, Vector2 position) -> void {
         std::cout << "[entity_lifespan_system::create_waiter_dog] build lambda"
             << " waiter_type=" << waiter_type << " entity_id=" << entity_id << std::endl;
         factories::dog_factory::get_instance().build_waiter_dog(waiter_type, entity_id, position); },

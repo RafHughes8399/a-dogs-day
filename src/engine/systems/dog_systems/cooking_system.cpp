@@ -32,12 +32,12 @@ void dbs::cooking_system::on_recipe_completed(const events::recipe_completed& ev
         return;
     }
     size_t counter = counters_[0];
-    auto counter_storage_cmp = component_managers::entity_storage_manager_.get_component(counter);
+    auto counter_storage_cmp = component_managers::entity_food_storage_manager_.get_component(counter);
     if(not counter_storage_cmp){
         debug::log("[cooking_system::on_recipe_completed] counter: " + std::to_string(counter) + " has no storage component, dropping food: " + std::to_string(recipe));
         return;
     }
-    component_helpers::add_stored_item(counter, entity_config::counter_sprite_slots::counter_food, recipe);
+    component_helpers::add_stored_food(counter, entity_config::counter_sprite_slots::counter_food, recipe);
     debug::log("[cooking_system::on_recipe_completed] placed food: " + std::to_string(recipe) + " on counter: " + std::to_string(counter));
 }
 void dbs::cooking_system::update(float delta){

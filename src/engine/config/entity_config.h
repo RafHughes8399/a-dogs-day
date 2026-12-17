@@ -261,8 +261,9 @@ namespace entity_config{
     inline const float food_width = level_config::edge_weight * 0.6f;
     inline const float food_height = level_config::edge_weight * 0.6f;
 
-    // where stored food is drawn relative to the counter origin.
-    inline const Vector2 food_draw_offset = {level_config::edge_weight * 0.65f, level_config::edge_weight * 0.25f};
+    inline const float food_frame_size = 42.0f;
+    // where stored food is drawn relative to the counter origin, centred on the counter.
+    inline const Vector2 food_draw_offset = {(station_width - food_frame_size) * 0.5f, (station_height - food_frame_size) * 0.5f};
     inline const Vector2 food_carry_offset = {level_config::edge_weight * 0.25f, 0.0f};
 
     inline const float background_attributes[attributes::size] = {level_config::world_x, level_config::world_y, 1.0f, 1.0f};
@@ -348,7 +349,7 @@ namespace entity_config{
 
     // food is a small one-tile entity; it reuses the test_decoration texture for now.
     inline const float test_food_attributes[attributes::size] = {level_config::edge_weight, level_config::edge_weight, 1.0f, 1.0f};
-    inline const float food_attributes[attributes::size] = {42.0f, 42.0f, 1.0f, 1.0f};
+    inline const float food_attributes[attributes::size] = {food_frame_size, food_frame_size, 1.0f, 1.0f};
 
     inline const Vector2 station_slot_left  = Vector2Zero();
     inline const Vector2 station_slot_right = Vector2Zero();

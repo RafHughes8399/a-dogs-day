@@ -215,7 +215,7 @@ SCENARIO("a filtered collision check skips candidates the caller does not want",
         WHEN("nothing under the click matches the filter"){
             auto hit = systems::spatial_system::get_instance().check_collision_with(nobody, click,
                 [](size_t candidate) -> bool {
-                    return component_managers::entity_storage_manager_.get_component(candidate) != nullptr;
+                    return component_managers::entity_food_storage_manager_.get_component(candidate) != nullptr;
                 });
 
             THEN("the check reports empty rather than the nearest miss"){

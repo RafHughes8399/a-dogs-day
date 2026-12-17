@@ -46,10 +46,10 @@ namespace events{
 				return ids::play_animation_id;
 			}
 
-			const size_t get_animation_id() const{
+			size_t get_animation_id() const{
 				return animation_id_;
 			}
-			const size_t get_renderable_id() const{
+			size_t get_renderable_id() const{
 				return renderable_id_;
 			}
 
@@ -71,13 +71,13 @@ namespace events{
 			static int get_static_type(){
 				return ids::pause_animation_id;
 			}
-			const size_t get_target_animation_id() const{
+			size_t get_target_animation_id() const{
 				return target_animation_id_;
 			}
-			const size_t get_current_animation_id() const{
+			size_t get_current_animation_id() const{
 				return current_animation_id_;
 			}
-			const size_t get_renderable_id() const{
+			size_t get_renderable_id() const{
 				return renderable_id_;
 			}
 		private:

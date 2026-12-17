@@ -72,7 +72,7 @@ void hud_systems::click_system::move_decoration(size_t button, const components:
     auto owner = component_managers::hud_owner_manager_.get_component(button);
     // get the cursror carrier component
     auto cursor_id = systems::control_input_system::get_instance().get_cursor_id();
-    auto cursor_carrier = component_managers::entity_carrier_manager_.get_component(cursor_id);
+    auto cursor_carrier = component_managers::entity_carrier_manager_.get_component(static_cast<size_t>(cursor_id));
     if(not cursor_carrier or not owner) {return;}
     cursor_carrier->set_carried_entity(owner->get_owner());
     

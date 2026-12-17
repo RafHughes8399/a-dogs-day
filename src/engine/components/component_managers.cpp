@@ -16,7 +16,7 @@ component_manager<components::recipes_component> entity_recipes_manager_;
 component_manager<components::renderable_component> entity_renderable_manager_;
 component_manager<components::selectable_component> entity_selectable_manager_;
 component_manager<components::state_machine_component> entity_state_machine_manager_;
-component_manager<components::storage_component> entity_storage_manager_;
+component_manager<components::food_storage_component> entity_food_storage_manager_;
 component_manager<components::position_component> hud_positional_manager_;
 component_manager<components::renderable_component> hud_renderable_manager_;
 component_manager<components::collision_component> hud_collision_manager_;

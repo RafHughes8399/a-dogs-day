@@ -309,7 +309,7 @@ std::vector<int> tree::ecs_quadtree::are_there_collisions(std::unique_ptr<node>&
         if(entity_collision_component == nullptr){ continue; }
         auto entity_bounds = entity_collision_component->get_hitbox_component().get_hitbox().get_box();
         if(CheckCollisionRecs(box, entity_bounds)){
-            matches.push_back(entity);
+            matches.push_back(static_cast<int>(entity));
         }
     }
     // node_contains_object demands full containment, so a box straddling a split

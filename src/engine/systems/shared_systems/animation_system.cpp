@@ -3,7 +3,7 @@
 #include "system.h"
 #include <optional>
 
-void systems::animation_system::update(float delta, int frame_n){
+void systems::animation_system::update(float, int frame_n){
     std::vector<animation> finished;
     for(const auto& animation : current_animations_){
         animation.sprite_ptr_->get_animation().advance(frame_n);

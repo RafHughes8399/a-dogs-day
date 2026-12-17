@@ -8,7 +8,7 @@
 #include <string>
 
 namespace {
-    Rectangle inventory_content_frame(){
+    [[maybe_unused]] Rectangle inventory_content_frame(){
         auto frame = hud_config::inventory_page_frame;
         auto inset = hud_config::page_nav_button_buffer;
         auto nav_strip = hud_config::page_nav_button_size + hud_config::page_nav_button_buffer;
@@ -19,9 +19,9 @@ namespace {
 size_t components::inventory_storage_component::size() const{
     size_t occupied = 0;
     for(auto& row : slots_){
-        occupied += std::count_if(row.begin(), row.end(), [](const placement& slot) -> bool {
+        occupied += static_cast<size_t>(std::count_if(row.begin(), row.end(), [](const placement& slot) -> bool {
             return slot.get_button() != static_cast<size_t>(game_config::empty_entity);
-        });
+        }));
     }
     return occupied;
 }
@@ -37,7 +37,7 @@ void components::inventory_storage_component::init_empty_slots(float row_start, 
     for(int row = 0; row < rows; ++row){
         slots_.emplace_back();
         for(int column = 0; column < columns; ++column){
-            slots_[row].emplace_back(game_config::empty_entity, Rectangle{column_start + column * column_step, row_start + row * row_step, slot.width, slot.height});
+            slots_[static_cast<size_t>(row)].emplace_back(game_config::empty_entity, Rectangle{column_start + column * column_step, row_start + row * row_step, slot.width, slot.height});
         }
     }
     next_free_slot_ = {0,0};
@@ -57,7 +57,7 @@ bool components::inventory_storage_component::can_place(){
     else{
         auto rows = slots_.size();
         auto columns = slots_[0].size();   
-        return next_free_slot_.x < columns and next_free_slot_.y < rows;
+        return next_free_slot_.x < static_cast<float>(columns) and next_free_slot_.y < static_cast<float>(rows);
     }
 }
 Vector2 components::inventory_storage_component::place_at(const items::item_ref& item_reference){

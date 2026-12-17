@@ -179,10 +179,10 @@ namespace dbs {
             }
             cooking_system()
             : cooking_stations_({}),
-            cook_station_created_handler_([this](const events::cook_station_created& event) -> void { on_cook_station_created(event); }),
-            cook_station_destroyed_handler_([this](const events::cook_station_destroyed& event) -> void { on_cook_station_destroyed(event); }),
             counter_created_handler_([this](const events::counter_created& event) -> void { on_counter_created(event); }),
             counter_destroyed_handler_([this](const events::counter_destroyed& event) -> void { on_counter_destroyed(event); }),
+            cook_station_created_handler_([this](const events::cook_station_created& event) -> void { on_cook_station_created(event); }),
+            cook_station_destroyed_handler_([this](const events::cook_station_destroyed& event) -> void { on_cook_station_destroyed(event); }),
             recipe_completed_handler_([this](const events::recipe_completed& event) -> void { on_recipe_completed(event); }){
                 event_interface::subscribe<events::cook_station_created>(cook_station_created_handler_);
                 event_interface::subscribe<events::cook_station_destroyed>(cook_station_destroyed_handler_);

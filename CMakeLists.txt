@@ -145,7 +145,7 @@ add_library(components
   src/engine/components/entity_components/movement_component.cpp
   src/engine/components/entity_components/recipes_component.cpp
   src/engine/components/entity_components/selectable_component.cpp
-  src/engine/components/entity_components/storage_component.cpp
+  src/engine/components/entity_components/food_storage_component.cpp
   src/engine/components/shared_components/collision_component.cpp
   src/engine/components/shared_components/position_component.cpp
   src/engine/components/shared_components/renderable_component.cpp
@@ -275,7 +275,6 @@ add_executable(tests
   tests/graph_scenarios.cpp
   tests/quadtree_scenarios.cpp
   tests/customer_table_scenarios.cpp
-  tests/counter_storage_scenarios.cpp
   tests/waiter_idling_scenarios.cpp
   tests/interaction_scenarios.cpp
   tests/state_machine_scenarios.cpp

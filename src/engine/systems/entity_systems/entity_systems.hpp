@@ -779,7 +779,7 @@ namespace systems{
                 : create_entity_handler_([this](const events::create_entity& event) -> void {on_created_entity(event);}),
                 remove_entity_handler_([this](const events::remove_entity& event) -> void {on_destroyed_entity(event);}),
                 view_frame_(Rectangle{0.0f, 0.0f, level_config::screen_width, level_config::screen_height}),
-                render_layers_(), camera_({0}){
+                render_layers_(), camera_{}{
                     event_interface::subscribe<events::create_entity>(create_entity_handler_);
                     event_interface::subscribe<events::remove_entity>(remove_entity_handler_);
                     camera_.offset = Vector2 {level_config::screen_width / 2, level_config::screen_height / 2};

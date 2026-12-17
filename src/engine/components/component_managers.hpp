@@ -70,7 +70,7 @@ extern component_manager<components::recipes_component> entity_recipes_manager_;
 extern component_manager<components::renderable_component> entity_renderable_manager_;
 extern component_manager<components::selectable_component> entity_selectable_manager_;
 extern component_manager<components::state_machine_component> entity_state_machine_manager_;
-extern component_manager<components::storage_component> entity_storage_manager_;
+extern component_manager<components::food_storage_component> entity_food_storage_manager_;
 
 extern component_manager<components::hud_component> hud_manager_;
 extern component_manager<components::position_component> hud_positional_manager_;

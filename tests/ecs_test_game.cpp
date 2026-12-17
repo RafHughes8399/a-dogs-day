@@ -246,7 +246,7 @@ namespace testing{
         return component_managers::entity_interactor_manager_.get_component(entity_id) != nullptr;
     }
     bool ecs_test_game::has_storage(size_t entity_id){
-        return component_managers::entity_storage_manager_.get_component(entity_id) != nullptr;
+        return component_managers::entity_food_storage_manager_.get_component(entity_id) != nullptr;
     }
     bool ecs_test_game::has_recipes(size_t entity_id){
         return component_managers::entity_recipes_manager_.get_component(entity_id) != nullptr;
@@ -384,7 +384,7 @@ namespace testing{
              + component_managers::entity_mouse_input_manager_.size()
              + component_managers::entity_state_machine_manager_.size()
              + component_managers::entity_selectable_manager_.size()
-             + component_managers::entity_storage_manager_.size()
+             + component_managers::entity_food_storage_manager_.size()
              + component_managers::entity_food_manager_.size()
              + component_managers::entity_item_manager_.size()
              + component_managers::entity_carrier_manager_.size()
