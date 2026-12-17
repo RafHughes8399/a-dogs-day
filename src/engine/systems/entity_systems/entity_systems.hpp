@@ -2,8 +2,9 @@
 #define ENTITY_SYSTEMS_HPP
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "entity.h"
+#include "entity_events.h"
 #include "events.h"
 #include "dog_systems/dog_behavioural_systems.h"
 #include "factories.hpp"
@@ -21,6 +22,7 @@
 #include <raylib.h>
 #include "graph.h"
 #include "path.h"
+#include "sprite.h"
 namespace systems{
     // storage system [quadtree managemet]
     // moovemnet sytem [ posiitons, pathfinding logic etc]
@@ -33,12 +35,20 @@ namespace systems{
     //** for processing and performing animations */
     class animation_system{
         public:
+            struct animation{
+                size_t animation_id_;
+                size_t renderable_id_;
+                sprite::sprite* sprite_ptr_;
+            };
+
             static animation_system& get_instance(){
                 static animation_system instance;
                 return instance;
             }
             ~animation_system(){
                 event_interface::unsubscribe<events::remove_entity>(remove_entity_handler_);
+                event_interface::unsubscribe<events::play_animation>(play_animation_handler_);
+                event_interface::unsubscribe<events::pause_animation>(pause_animation_handler_);
             }
             animation_system(const animation_system& other) = delete;
             animation_system(animation_system&& other) = delete;
@@ -47,43 +57,32 @@ namespace systems{
             animation_system& operator=(const animation_system& other) = delete;
             animation_system& operator=(animation_system&& other) = delete;
 
-            struct sprite_animation{
-                size_t sprite_slot;
-                size_t animation_index;
-                bool repeat;
-            };
-
-            void update(float delta);
-            void play(size_t entity, const std::vector<sprite_animation>& animations);
-            void play(size_t entity, sprite_animation animation);
-            void stop(size_t entity);
-            void stop(size_t entity, size_t sprite_slot);
             void on_destroyed_entity(const events::remove_entity& event);
-            void clear(){
-                current_animations_.clear();
-            }
-#ifdef DOG_DAYS_TESTING
-            size_t in_flight_count() const{
-                return current_animations_.size();
-            }
-#endif
+            void on_play_animation(const events::play_animation& event);
+            void on_pause_animaition(const events::pause_animation& event);
+
+            void change_animation(sprite::sprite* sprite_ptr, size_t animation_index);
+            void update(float delta, int frame_n);
+            void clear();
         private:
-            // * only non-repeating plays are tracked, and only until they end.
-            // * the countdown runs in update rather than off animation::playing()
-            // * because advance() only steps while the entity is being rendered -
-            // * a one-shot started off screen would otherwise never finish
-            struct animation{
-                size_t entity;
-                size_t sprite_slot;
-                size_t animation_index;
-                int frames_remaining;
-            };
+
+            animation* find_animation(const size_t animation_id, const size_t renderable_id);
+            void create_animation(size_t animation_id, size_t renderable_id, sprite::sprite* sprite_ptr);
+            void destroy_animation(size_t animation_id, size_t renderable_id);
+            void destroy_animations(size_t renderable_id);
+            
             animation_system()
-            : remove_entity_handler_([this](const events::remove_entity& event) -> void {on_destroyed_entity(event);}){
+            : remove_entity_handler_([this](const events::remove_entity& event) -> void {on_destroyed_entity(event);}),
+            play_animation_handler_([this](const events::play_animation& event) -> void {on_play_animation(event);}),
+            pause_animation_handler_([this](const events::pause_animation& event) -> void {on_pause_animaition(event);}){
                 event_interface::subscribe<events::remove_entity>(remove_entity_handler_);
+                event_interface::subscribe<events::play_animation>(play_animation_handler_);
+                event_interface::subscribe<events::pause_animation>(pause_animation_handler_);
             }
             std::vector<animation> current_animations_;
             events::event_handler<events::remove_entity> remove_entity_handler_;
+            events::event_handler<events::play_animation> play_animation_handler_;
+            events::event_handler<events::pause_animation> pause_animation_handler_;
     };
 
     class carrier_system{
@@ -171,7 +170,6 @@ namespace systems{
                 event_interface::subscribe<events::customer_finished_meal>(finished_meal_handler_);
                 event_interface::subscribe<events::customer_dog_left>(customer_left_handler_);
             }
-            void play_state_animation(size_t entity);
 
             events::event_handler<events::dog_started_path> started_path_handler_;
             events::event_handler<events::dog_completed_path> completed_path_handler_;
@@ -781,7 +779,7 @@ namespace systems{
                 : create_entity_handler_([this](const events::create_entity& event) -> void {on_created_entity(event);}),
                 remove_entity_handler_([this](const events::remove_entity& event) -> void {on_destroyed_entity(event);}),
                 view_frame_(Rectangle{0.0f, 0.0f, level_config::screen_width, level_config::screen_height}),
-                render_layers_(), camera_({0}){
+                render_layers_(), camera_{}{
                     event_interface::subscribe<events::create_entity>(create_entity_handler_);
                     event_interface::subscribe<events::remove_entity>(remove_entity_handler_);
                     camera_.offset = Vector2 {level_config::screen_width / 2, level_config::screen_height / 2};

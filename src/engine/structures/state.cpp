@@ -2,7 +2,7 @@
 #include "component_managers.hpp"
 #include "debug_log_interface.h"
 #include "debug_logger.h"
-#include "config.h"
+#include "config/config.h"
 #include "events.h"
 #include "events_interface.h"
 #include <string>

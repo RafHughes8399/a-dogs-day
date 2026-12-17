@@ -15,9 +15,9 @@ namespace animation{
     class animation{
         public:
             ~animation() = default;
-            animation(float frame_width, float frame_height, int row, int frames, int play_speed = 1)
+            animation(float frame_width, float frame_height, int row, int frames, int play_speed, bool repeat)
             : frame_(Rectangle{0.0f, frame_height * static_cast<float>(row), frame_width, frame_height}),
-            row_(row), frames_(frames), play_speed_(play_speed){
+            row_(row), frames_(frames), play_speed_(play_speed), repeat_(repeat){
             }
             animation(const animation& other) = default;
             animation(animation&& other)= default;
@@ -50,14 +50,15 @@ namespace animation{
 
         int current_frame_ = 0;
         bool is_playing_ = false;
-        bool repeat_ = true;
+        bool repeat_;
 
     };
 } // namespace name
 namespace animation_builders{
     animation::animation build_animation(float frame_width, float frame_height, int row,
-        int frames, int play_speed);
-
+        int frames, int play_speed, bool repeat);
+    // TODO eventually uncomment and integrate 
+    /**
     animation::animation build_dog_idle_animation(float frame_width, float frame_height);
     animation::animation build_dog_downward_dog_animation(float frame_width, float frame_height);
     animation::animation build_dog_eating_animation(float frame_width, float frame_height);
@@ -69,21 +70,29 @@ namespace animation_builders{
     animation::animation build_dog_head_pinned_back_animation(float frame_width, float frame_height);
     animation::animation build_dog_head_one_up_animation(float frame_width, float frame_height);
     animation::animation build_dog_head_bouncing_animation(float frame_width, float frame_height);
-
+    
     animation::animation build_dog_face_sniffing_animation(float frame_width, float frame_height);
     animation::animation build_dog_face_panting_animation(float frame_width, float frame_height);
     animation::animation build_dog_face_licking_animation(float frame_width, float frame_height);
-
+    
     animation::animation build_dog_body_pawing_animation(float frame_width, float frame_height);
-
+    
     animation::animation build_dog_tail_wag_animation(float frame_width, float frame_height);
-
+    
     std::vector<animation::animation> build_shared_dog_animations(float frame_width, float frame_height);
     std::vector<animation::animation> build_dog_head_animations(float frame_width, float frame_height);
     std::vector<animation::animation> build_dog_face_animations(float frame_width, float frame_height);
     std::vector<animation::animation> build_dog_body_animations(float frame_width, float frame_height);
     std::vector<animation::animation> build_dog_tail_animations(float frame_width, float frame_height);
+    */
     std::vector<animation::animation> build_uniform_animations(float frame_width, float frame_height,
-        int rows, int frames);
+    int rows, int frames);
+
+    animation::animation build_button_hover_animation(float frame_width, float frame_height);
+    animation::animation build_button_click_animation(float frame_width, float frame_height);
+    std::vector<animation::animation> build_button_animations(float frame_width, float frame_height);
+
+    std::vector<animation::animation> build_food_animations(float frame_width, float frame_height);
+    animation::animation build_food_eaten_animation(float frame_width, float frame_height);
 }
 #endif

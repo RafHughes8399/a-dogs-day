@@ -1,7 +1,7 @@
 #ifndef INTERFACE_SYSTEMS_HPP
 #define INTERFACE_SYSTEMS_HPP
 #include "component.h"
-#include "config.h"
+#include "config/config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "hud_events.h"

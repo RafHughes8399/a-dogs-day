@@ -1,5 +1,5 @@
 #include "game.h"
-#include "config.h"
+#include "config/config.h"
 #include "entity.h"
 #include "testing_helpers.hpp"
 #include <raylib.h>
@@ -52,7 +52,7 @@ void game::game::init(){
     }
     systems::food_item_system::get_instance().place_item(counter, entity_config::foods::espresso);
     systems::food_item_system::get_instance().place_item(counter, entity_config::foods::cutlets);
-    auto food_items = component_managers::entity_storage_manager_.get_component(counter)->size();
+    auto food_items = component_managers::entity_food_storage_manager_.get_component(counter)->size();
     /** a bit messy but we're going to create some items for the food counter to store */
     debug::log("[game::init, build counter]: id " + std::to_string(counter) + " with food items:  " + std::to_string(food_items));
     // this is injected here for testing purposes. not possible in the real game
@@ -155,7 +155,7 @@ void game::game::update(float delta){
     collision_.update(delta);
     interaction_.update(delta);
     state_machine_.update(delta);
-    animation_.update(delta);
+    animation_.update(delta, frame_count_);
     hud_.update(delta);
 
     frame_count_++;

@@ -2,7 +2,7 @@
 #define HUD_ELEMENT_BUILDERS_H
 
 #include "raylib.h"
-#include "config.h"
+#include "config/config.h"
 #include <cstddef>
 #include <vector>
 

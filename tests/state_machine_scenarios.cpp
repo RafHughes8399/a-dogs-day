@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "component.h"
-#include "config.h"
+#include "config/config.h"
 #include "ecs_test_game.h"
 #include "events.h"
 #include "events_interface.h"

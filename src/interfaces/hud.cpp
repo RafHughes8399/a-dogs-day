@@ -1,5 +1,5 @@
 #include "hud.h"
-#include "config.h"
+#include "config/config.h"
 #include "raylib.h"
 #include <memory>
 #include <iostream>

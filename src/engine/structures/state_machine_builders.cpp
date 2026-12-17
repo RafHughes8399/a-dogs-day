@@ -1,4 +1,4 @@
-#include "config.h"
+#include "config/config.h"
 #include "state_machine.h"
 
 state_machine::state_machine state_machine_builders::build_player_state_machine(){

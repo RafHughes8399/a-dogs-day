@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 
-#include "config.h"
+#include "config/config.h"
 namespace menus{
     enum menu_ids{
         blank = 0,

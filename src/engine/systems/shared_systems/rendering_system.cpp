@@ -1,6 +1,6 @@
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "system.h"
 #include <algorithm>
 #include <raylib.h>

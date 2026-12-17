@@ -1,6 +1,7 @@
 #include "animation.h"
-#include "config.h"
-
+#include "config/config.h"
+#include "config/animation_config.h"
+/** 
 animation::animation animation_builders::build_animation(float frame_width, float frame_height,
     int row, int frames, int play_speed){
     return animation::animation(frame_width, frame_height, row, frames, play_speed);
@@ -111,12 +112,36 @@ std::vector<animation::animation> animation_builders::build_dog_tail_animations(
     return animations;
 }
 
+*/
 std::vector<animation::animation> animation_builders::build_uniform_animations(float frame_width, float frame_height,
     int rows, int frames){
     std::vector<animation::animation> animations;
     for(int row = 0; row < rows; ++row){
-        animations.push_back(build_animation(frame_width, frame_height, row, frames,
-            animation_config::static_play_speed));
+        animations.push_back(animation::animation(frame_width, frame_height, row, frames,
+            animation_config::static_play_speed, true));
     }
     return animations;
+}
+std::vector<animation::animation> animation_builders::build_button_animations(float frame_width, float frame_height){
+    return {
+        {frame_width, frame_height, animation_config::base_row, animation_config::static_frames, animation_config::static_play_speed, true},
+        build_button_hover_animation(frame_width, frame_height),
+        build_button_click_animation(frame_width, frame_height)
+    };
+}
+animation::animation animation_builders::build_button_hover_animation(float frame_width, float frame_height){
+    return {frame_width, frame_height, animation_config::hover_row, animation_config::hover_frames, animation_config::button_play_speeds, true};
+}
+animation::animation animation_builders::build_button_click_animation(float frame_width, float frame_height){
+    return {frame_width, frame_height, animation_config::click_row, animation_config::click_frames, animation_config::button_play_speeds, true};
+}
+
+std::vector<animation::animation> animation_builders::build_food_animations(float frame_width, float frame_height){
+    return {
+    {frame_width, frame_height, animation_config::base_row, animation_config::static_frames, animation_config::static_play_speed, true},
+    build_food_eaten_animation(frame_width, frame_height),
+    };
+}
+animation::animation animation_builders::build_food_eaten_animation(float frame_width, float frame_height){
+    return {frame_width, frame_height, animation_config::eaten_row, animation_config::food_eaten_frames, animation_config::food_eaten_speed, false};
 }

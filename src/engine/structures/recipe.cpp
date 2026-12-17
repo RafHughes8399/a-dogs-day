@@ -1,9 +1,9 @@
 #include "recipe.hpp"
 #include <algorithm>
-#include "config.h"
+#include "config/config.h"
 #include "debug_log_interface.h"
 #include "factories.hpp"
-#include "food_config.h"
+#include "config/food_config.h"
 #include <string>
 void recipe::recipe::cook(float delta){
     elapsed_ += game_config::cook_speed * delta;

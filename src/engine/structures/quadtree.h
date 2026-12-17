@@ -12,8 +12,8 @@
 
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
-#include "game_config.h"
+#include "config/config.h"
+#include "config/game_config.h"
 #include "hitbox.h"
 #include "queries.h"
 #include "query_interface.h"

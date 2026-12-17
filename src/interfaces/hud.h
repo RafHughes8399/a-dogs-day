@@ -1,7 +1,7 @@
 #ifndef HUD_H
 #define HUD_H
 
-#include "config.h"
+#include "config/config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "items.h"

@@ -1,6 +1,6 @@
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "debug_log_interface.h"
 #include "debug_logger.h"
 #include "decoration_events.h"
@@ -265,7 +265,7 @@ void systems::control_input_system::switch_dog(){
     select_dog();
 }
 
-void systems::control_input_system::move_view_frame(Vector2 direction_scalar, float delta){
+void systems::control_input_system::move_view_frame(Vector2 direction_scalar, float){
     auto move_vector = Vector2Scale(direction_scalar, camera_config::camera_move_speed);
     rendering_system::get_instance().move_camera(move_vector);
 }

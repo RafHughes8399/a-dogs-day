@@ -2,7 +2,7 @@
 #define MENU_FACTORY_H
 #include <array>
 #include <functional>
-#include "config.h"
+#include "config/config.h"
 #include "hud_element_builders.hpp"
 #include "menus.h"
 #include "raylib.h"

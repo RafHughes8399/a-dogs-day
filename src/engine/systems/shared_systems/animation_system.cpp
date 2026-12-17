@@ -1,92 +1,82 @@
-#include "system.h"
 #include "component_managers.hpp"
+#include "entity_systems/entity_systems.hpp"
+#include "system.h"
+#include <optional>
 
-void systems::animation_system::play(size_t entity, const std::vector<sprite_animation>& animations){
-    auto* renderable = component_managers::entity_renderable_manager_.get_component(entity);
-    if(renderable == nullptr){ return; }
-
-    for(const auto& anim : animations){
-        auto* slot = renderable->get_body(anim.sprite_slot);
-        if(slot == nullptr or slot->get_sprites().empty()){ continue; }
-
-        for(auto& slot_sprite : slot->get_sprites()){
-            slot_sprite.set_animation(anim.animation_index);
-            slot_sprite.get_animation().play(anim.repeat);
-        }
-        // a new play on a slot supersedes whatever was counting down on it
-        std::erase_if(current_animations_, [entity, &anim](const auto& tracked) -> bool {
-            return tracked.entity == entity and tracked.sprite_slot == anim.sprite_slot;
-        });
-        if(anim.repeat){ continue; }
-
-        auto& played = slot->get_sprites().front().get_animation();
-        current_animations_.push_back(animation{entity, anim.sprite_slot, anim.animation_index,
-            played.num_frames() * played.get_play_speed()});
-    }
-}
-
-void systems::animation_system::play(size_t entity, sprite_animation animation){
-    play(entity, std::vector<sprite_animation>{animation});
-}
-
-void systems::animation_system::stop(size_t entity){
-    auto* renderable = component_managers::entity_renderable_manager_.get_component(entity);
-    if(renderable == nullptr){ return; }
-
-    for(auto& slot : renderable->get_layers()){
-        for(auto& slot_sprite : slot.get_sprites()){
-            slot_sprite.get_animation().pause();
-        }
-    }
-    std::erase_if(current_animations_, [entity](const auto& tracked) -> bool {
-        return tracked.entity == entity;
-    });
-}
-
-void systems::animation_system::stop(size_t entity, size_t sprite_slot){
-    auto* renderable = component_managers::entity_renderable_manager_.get_component(entity);
-    if(renderable == nullptr){ return; }
-
-    if(auto* slot = renderable->get_body(sprite_slot)){
-        for(auto& slot_sprite : slot->get_sprites()){
-            slot_sprite.get_animation().pause();
-        }
-    }
-    std::erase_if(current_animations_, [entity, sprite_slot](const auto& tracked) -> bool {
-        return tracked.entity == entity and tracked.sprite_slot == sprite_slot;
-    });
-}
-
-void systems::animation_system::on_destroyed_entity(const events::remove_entity& event){
-    auto entity = event.get_id();
-    std::erase_if(current_animations_, [entity](const auto& tracked) -> bool {
-        return tracked.entity == entity;
-    });
-}
-
-// delta is unused - the countdown is in frames, and the game loop ticks update
-// once per rendered frame, the same cadence animation::advance steps on
-void systems::animation_system::update(float delta){
-    (void) delta;
+void systems::animation_system::update(float, int frame_n){
     std::vector<animation> finished;
-
-    for(auto& tracked : current_animations_){
-        tracked.frames_remaining--;
-        if(tracked.frames_remaining <= 0){
-            finished.push_back(tracked);
+    for(const auto& animation : current_animations_){
+        animation.sprite_ptr_->get_animation().advance(frame_n);
+        if(not animation.sprite_ptr_->get_animation().playing()){
+            finished.push_back(animation);
         }
     }
-    if(finished.empty()){ return; }
-
-    std::erase_if(current_animations_, [](const auto& tracked) -> bool {
-        return tracked.frames_remaining <= 0;
-    });
-    // erase first, then pause and announce - stop() prunes current_animations_ too, and a
-    // handler reacting to the fact may start the next animation on this slot
-    for(const auto& tracked : finished){
-        stop(tracked.entity, tracked.sprite_slot);
-        std::unique_ptr<events::event> event = std::make_unique<events::animation_finished>(
-            tracked.entity, tracked.sprite_slot, tracked.animation_index);
-        event_interface::queue_event(event);
+    for(const auto& animation : finished){
+        destroy_animation(animation.animation_id_, animation.renderable_id_);
     }
+}
+void systems::animation_system::clear(){
+    current_animations_.clear();
+}
+void systems::animation_system::on_destroyed_entity(const events::remove_entity& event){
+    destroy_animations(event.get_id());
+}
+void systems::animation_system::on_play_animation(const events::play_animation& event){
+    auto entity_renderable_cmp = component_managers::entity_renderable_manager_.get_component(event.get_renderable_id());
+    auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(event.get_renderable_id());
+    if(not entity_renderable_cmp and not hud_renderable_cmp) {return;}
+    auto sprite_ptr = event.get_sprite_ptr();
+    create_animation(event.get_animation_id(), event.get_renderable_id(), sprite_ptr);
+    // switch anim index to target
+}
+systems::animation_system::animation* systems::animation_system::find_animation(const size_t animation_id, const size_t renderable_id){
+    for(auto & animation : current_animations_){
+        if(animation.renderable_id_ == renderable_id and animation.animation_id_ == animation_id){return &animation;}
+    }
+    return nullptr;
+}
+void systems::animation_system::on_pause_animaition(const events::pause_animation& event){
+    auto animation = find_animation(event.get_current_animation_id(), event.get_renderable_id());
+    if(animation == nullptr) {return;}
+    auto sprite_ptr = animation->sprite_ptr_;
+    destroy_animation(event.get_current_animation_id(), event.get_renderable_id());
+    change_animation(sprite_ptr, event.get_target_animation_id());
+}
+
+void systems::animation_system::change_animation(sprite::sprite* sprite_ptr, size_t animation_index){
+    if(sprite_ptr == nullptr or animation_index >= sprite_ptr->num_animations() or animation_index == sprite_ptr->get_animation_index()){return;}
+    
+    sprite_ptr->set_animation(animation_index);
+}
+
+void systems::animation_system::create_animation(size_t animation_id, size_t renderable_id, sprite::sprite* sprite_ptr){
+    // do a lookup on the encylopedia, tbd
+    // actually we can lookup on the sprite instead of the animation encuploypedia, 
+    // so really instead we must buld out that
+    // however i the animation object already has all the data then we needent duplicate it ? 
+    auto existing = std::find_if(current_animations_.begin(), current_animations_.end(),
+        [sprite_ptr](const auto& animation) -> bool {
+            return animation.sprite_ptr_ == sprite_ptr;
+        });
+    if(existing == current_animations_.end()){
+        current_animations_.emplace_back(animation{animation_id, renderable_id, sprite_ptr});
+    }
+    else{
+        existing->animation_id_ = animation_id;
+    }
+    change_animation(sprite_ptr, animation_id);
+    sprite_ptr->get_animation().play();
+}
+void systems::animation_system::destroy_animations(size_t renderable_id){
+    std::erase_if(current_animations_, [renderable_id](const auto& animation) -> bool {
+        return animation.renderable_id_ == renderable_id;
+    }); 
+    // siwtch anim index to prev
+}
+void systems::animation_system::destroy_animation(size_t animation_id, size_t renderable_id){
+    std::erase_if(current_animations_, [renderable_id, animation_id](const auto& animation) -> bool {
+        return animation.renderable_id_ == renderable_id
+        and animation.animation_id_ == animation_id;
+    }); 
+
 }

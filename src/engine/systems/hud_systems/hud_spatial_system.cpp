@@ -1,4 +1,4 @@
-#include "game_config.h"
+#include "config/game_config.h"
 #include "hud_systems.hpp"
 #include "hud_systems/hud_systems.hpp"
 #include "debug_log_interface.h"
@@ -31,13 +31,13 @@ void hud_systems::hud_spatial_system::on_cursor_moved(const events::cursor_moved
 void hud_systems::hud_spatial_system::on_hover_hud_entity(const events::hover_hud_entity& event){
     // update the position of the new entity
     // reset the position of the old entity
-    auto prev_entity_position = component_managers::hud_positional_manager_.get_component(event.get_previous_hovered());
+    auto prev_entity_position = component_managers::hud_positional_manager_.get_component(static_cast<size_t>(event.get_previous_hovered()));
     if(prev_entity_position){
         prev_entity_position->set_position(event.get_previous_hovered_position());
     }
 
-    auto new_entity_position_cmp = component_managers::hud_positional_manager_.get_component(event.get_current_hovered());
-    auto hitbox_cmp = component_managers::hud_collision_manager_.get_component(event.get_current_hovered());
+    auto new_entity_position_cmp = component_managers::hud_positional_manager_.get_component(static_cast<size_t>(event.get_current_hovered()));
+    auto hitbox_cmp = component_managers::hud_collision_manager_.get_component(static_cast<size_t>(event.get_current_hovered()));
     if(not new_entity_position_cmp or not hitbox_cmp){
         return;
     }
@@ -140,8 +140,8 @@ int hud_systems::hud_spatial_system::check_collisions_with(size_t cursor_id, Rec
     else{
         std::sort(collisions.begin(), collisions.end(), [box](const int& a, const int& b) -> bool {
             // looking for a  a > b comparison on size
-            auto a_collision = component_managers::hud_collision_manager_.get_component(a);
-            auto b_collision = component_managers::hud_collision_manager_.get_component(b);
+            auto a_collision = component_managers::hud_collision_manager_.get_component(static_cast<size_t>(a));
+            auto b_collision = component_managers::hud_collision_manager_.get_component(static_cast<size_t>(b));
             // to maintain the order a > b - a sort in ascending order
             if(not a_collision){return false;}
             if(not b_collision) {return true;}

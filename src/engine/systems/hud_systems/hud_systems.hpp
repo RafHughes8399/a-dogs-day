@@ -6,11 +6,11 @@
 
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "event_core.h"
 #include "events.h"
 #include "events_interface.h"
-#include "game_config.h"
+#include "config/game_config.h"
 #include "input_events.h"
 #include "quadtree.h"
 #include "button_factory.hpp"

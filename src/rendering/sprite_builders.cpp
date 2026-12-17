@@ -2,9 +2,10 @@
 #include <cmath>
 #include <raylib.h>
 #include <string>
-#include "colour_config.h"
-#include "config.h"
-#include "hud_config.h"
+#include "animation.h"
+#include "config/colour_config.h"
+#include "config/config.h"
+#include "config/hud_config.h"
 #include "sprite.h"
 #include "texture.h"
 #include "debug_log_interface.h"
@@ -38,6 +39,7 @@ sprite::sprite sprite_builders::build_dog_part_sprite(int texture_key, const cha
         draw_position_offset);
 }
 
+/**
 namespace{
     std::vector<animation::animation> build_part_animations(size_t slot, float frame_width, float frame_height){
         switch(slot){
@@ -52,6 +54,7 @@ namespace{
         }
     }
 }
+*/
 std::vector<std::vector<sprite::sprite>> sprite_builders::build_dog_part_layers(
     const entity_config::dog_part parts[entity_config::dog_sprite_slots_size],
     const int texture_keys[entity_config::dog_sprite_slots_size][entity_config::dog_part_directions_size],
@@ -65,8 +68,6 @@ std::vector<std::vector<sprite::sprite>> sprite_builders::build_dog_part_layers(
         auto x_right = expected_total_width - x_left - width;
         assert(x_left >= 0.0f and x_left + width <= expected_total_width + 0.01f
             and "dog part must sit inside the across hitbox width");
-
-        auto frame_height = part.attributes[entity_config::attributes::frame_height];
 
         std::vector<sprite::sprite> directions;
         directions.push_back(build_dog_part_sprite(texture_keys[slot][entity_config::dog_part_left],
@@ -196,74 +197,59 @@ sprite::sprite sprite_builders::build_bush_sprite(){
 sprite::sprite sprite_builders::build_chopping_board_sprite(){
     return build_decoration_sprite(textures::chopping_board, entity_config::chopping_board_station_path, entity_config::chopping_board_attributes);
 }
-sprite::sprite sprite_builders::build_food_sprite(){
-    return build_test_decoration_sprite(entity_config::test_food_attributes);
+ 
+sprite::sprite sprite_builders::build_food_sprite(size_t texture_id, const char* food_path, const float attributes[entity_config::attributes::size],
+        Vector2 draw_position_offset){
+    return sprite::sprite(textures::textures_.get_texture(static_cast<int>(texture_id), food_path),
+        animation_builders::build_food_animations(
+            attributes[entity_config::attributes::frame_width],
+            attributes[entity_config::attributes::frame_height]),
+        draw_position_offset);
 }
 sprite::sprite sprite_builders::build_lasagna_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::lasagna,
+    return build_food_sprite(textures::lasagna,
         entity_config::lasagna_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_espresso_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::espresso,
+    return build_food_sprite(textures::espresso,
         entity_config::espresso_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_cutlets_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::cutlets,
+    return build_food_sprite(textures::cutlets,
         entity_config::cutlets_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_mutton_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::mutton,
+    return build_food_sprite(textures::mutton,
         entity_config::mutton_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_muttoff_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::muttoff,
+    return build_food_sprite(textures::muttoff,
         entity_config::muttoff_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_prozac_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::prozac,
+    return build_food_sprite(textures::prozac,
         entity_config::prozac_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_escargot_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::escargot,
+    return build_food_sprite(textures::escargot,
         entity_config::escargot_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_tiger_pie_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::tiger_pie,
+    return build_food_sprite(textures::tiger_pie,
         entity_config::tiger_pie_food_path, entity_config::food_attributes,
         draw_position_offset);
 }
 sprite::sprite sprite_builders::build_sandvich_sprite(Vector2 draw_position_offset){
-    return build_decoration_sprite(textures::sandvich,
+    return build_food_sprite(textures::sandvich,
         entity_config::sandvich_food_path, entity_config::food_attributes,
         draw_position_offset);
-}
-sprite::sprite sprite_builders::build_food_item_sprite(size_t food, Vector2 draw_position_offset){
-    switch(food){
-        case entity_config::foods::lasagna: return build_lasagna_sprite(draw_position_offset);
-        case entity_config::foods::espresso: return build_espresso_sprite(draw_position_offset);
-        case entity_config::foods::cutlets: return build_cutlets_sprite(draw_position_offset);
-        case entity_config::foods::mutton: return build_mutton_sprite(draw_position_offset);
-        case entity_config::foods::muttoff: return build_muttoff_sprite(draw_position_offset);
-        case entity_config::foods::prozac: return build_prozac_sprite(draw_position_offset);
-        case entity_config::foods::escargot: return build_escargot_sprite(draw_position_offset);
-        case entity_config::foods::tiger_pie: return build_tiger_pie_sprite(draw_position_offset);
-        case entity_config::foods::sandvich: return build_sandvich_sprite(draw_position_offset);
-        default: return build_food_sprite();
-    }
-}
-std::vector<sprite::sprite> sprite_builders::build_food_sprites(){
-    std::vector<sprite::sprite> sprites;
-    for(size_t food = 0; food < entity_config::foods_size; ++food){
-        sprites.push_back(build_food_item_sprite(food));
-    }
-    return sprites;
 }
 sprite::sprite sprite_builders::build_nine_corner_piece(){
     return build_sprite(textures::textures_.get_texture(textures::nine_sprite_corner, hud_config::nine_sprite_corner_path), hud_config::nine_sprite_corner_width, hud_config::nine_sprite_corner_height, hud_config::nine_sprite_frames, hud_config::nine_sprite_animations);
@@ -329,11 +315,10 @@ sprite::sprite sprite_builders::build_background_sprite(){
 
 // TODO update these values, they should not all be the same size 
 sprite::sprite sprite_builders::build_button_sprite(size_t texture_id, const char *button_path, const float attributes[entity_config::attributes::size]){
-    return build_sprite(textures::textures_.get_texture(texture_id, button_path),
-        attributes[entity_config::attributes::frame_width],
-        attributes[entity_config::attributes::frame_height],
-        attributes[entity_config::attributes::frames],
-        attributes[entity_config::attributes::animations]);
+    return sprite::sprite(textures::textures_.get_texture(static_cast<int>(texture_id), button_path),
+        animation_builders::build_button_animations(
+            attributes[entity_config::attributes::frame_width],
+            attributes[entity_config::attributes::frame_height]));
 }
 sprite::sprite sprite_builders::build_move_decoration_button_sprite(){
     return build_button_sprite(textures::move_decoration_button, hud_config::move_decoration_path, hud_config::decoration_button_attributes);

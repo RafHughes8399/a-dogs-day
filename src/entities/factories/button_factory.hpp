@@ -2,7 +2,7 @@
 #define BUTTON_FACTORY_H
 #include <array>
 #include <functional>
-#include "config.h"
+#include "config/config.h"
 #include "hud_element_builders.hpp"
 #include "raylib.h"
 namespace factories{

@@ -15,7 +15,7 @@
 #include <optional>
 #include <vector>
 
-#include "config.h"
+#include "config/config.h"
 #include "entity.h"
 #include "raylib.h"
 #include "system.h"
@@ -107,7 +107,6 @@ namespace testing{
 
             // ---------------- interaction accessors ----------------
             size_t interaction_count();
-            size_t in_flight_animation_count();
             bool has_interaction(size_t interactor, size_t interactee);
             std::vector<size_t> performable_interactions_of(size_t interactor, size_t interactee);
             void set_interaction_behaviour(size_t index,
@@ -133,7 +132,6 @@ namespace testing{
             systems::movement_system& movement_;
             systems::interaction_system& interaction_;
             systems::state_machine_system& state_machine_;
-            systems::animation_system& animation_;
             hud_systems::hud& hud_;
     };
 

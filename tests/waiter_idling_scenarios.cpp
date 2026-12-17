@@ -5,7 +5,7 @@
 
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "dog_systems/dog_behavioural_systems.h"
 #include "ecs_test_game.h"
 #include "raylib.h"

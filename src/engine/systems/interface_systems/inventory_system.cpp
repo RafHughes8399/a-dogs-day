@@ -15,7 +15,6 @@ void systems::inventory_system::on_item_from_inventory(const events::item_from_i
     take_item(event.get_button());
 }
 bool systems::inventory_system::store_item(const items::item_ref& ref){
-    auto definition_id = ref.get_id();
     auto category = ref.get_category();
     auto pages = menu_navigation_system::get_instance().pages_of(menus::menu_ids::inventory, category);
     if(pages.empty()){
@@ -24,7 +23,6 @@ bool systems::inventory_system::store_item(const items::item_ref& ref){
     auto page = pages.back();
     auto* storage = component_managers::hud_inventory_storage_manager_.get_component(page);
     if(not storage->can_place()){
-        auto previous = page;
         page = hud_systems::hud_lifespan_system::get_instance().create_inventory_tail(page, category);
         storage = component_managers::hud_inventory_storage_manager_.get_component(page);
     }

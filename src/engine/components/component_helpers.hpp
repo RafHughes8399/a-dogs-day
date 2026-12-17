@@ -15,7 +15,7 @@ namespace component_helpers{
     void register_entity_mouse_input_component(size_t entity_id, components::mouse_input_component component);
     void register_entity_state_machine_component(size_t entity_id, components::state_machine_component component);
     void register_entity_selectable_component(size_t entity_id, components::selectable_component component);
-    void register_entity_storage_component(size_t entity_id, components::storage_component component);
+    void register_entity_food_storage_component(size_t entity_id, components::food_storage_component component);
     void register_entity_food_component(size_t entity_id, components::food_component component);
     void register_entity_item_component(size_t entity_id, components::item_component component);
     void register_entity_carrier_component(size_t entity_id, components::carrier_component component);
@@ -64,13 +64,13 @@ namespace component_helpers{
     void add_entity_mouse_input_component(size_t entity_id, std::vector<game_config::input>& inputs);
     void add_entity_state_machine_component(size_t entity_id, state_machine::state_machine machine);
     void add_entity_selectable_component(size_t entity_id, size_t kind);
-    void add_entity_storage_component(size_t entity_id);
+    void add_entity_food_storage_component(size_t entity_id);
     void add_entity_food_component(size_t entity_id, size_t item_id);
     void add_entity_item_component(size_t entity_id, items::item_ref ref);
     void add_entity_carrier_component(size_t entity_id, Vector2 previous_position, Vector2* current_position, Vector2 offset, std::optional<size_t> carried_entity = std::nullopt);
-    void add_stored_item(size_t entity_id, size_t slot, size_t item_id);
-    std::optional<size_t> take_stored_item(size_t entity_id, size_t slot);
-    void update_item_sprite(size_t entity_id, size_t slot);
+    void add_stored_food(size_t entity_id, size_t slot, size_t food_id);
+    std::optional<size_t> take_stored_food(size_t entity_id, size_t slot);
+    void update_food_sprite(size_t entity_id, size_t slot);
 
     void create_offset_position_list(Rectangle box, std::array<std::optional<Vector2>, DIRECTIONS>& positions);
     bool is_mouse_positioned(size_t entity_id);
@@ -88,7 +88,7 @@ namespace component_helpers{
     void unregister_entity_mouse_input_component(size_t entity_id);
     void unregister_entity_state_machine_component(size_t entity_id);
     void unregister_entity_selectable_component(size_t entity_id);
-    void unregister_entity_storage_component(size_t entity_id);
+    void unregister_entity_food_storage_component(size_t entity_id);
     void unregister_entity_food_component(size_t entity_id);
     void unregister_entity_item_component(size_t entity_id);
     void unregister_entity_carrier_component(size_t entity_id);

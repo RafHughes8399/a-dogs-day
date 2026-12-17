@@ -39,8 +39,8 @@ components::state_machine_component component_builders::build_entity_state_machi
 components::selectable_component component_builders::build_entity_selectable_component(size_t kind){
     return components::selectable_component(kind);
 }
-components::storage_component component_builders::build_entity_storage_component(){
-    return components::storage_component(item_stack::item_stack());
+components::food_storage_component component_builders::build_entity_food_storage_component(){
+    return components::food_storage_component(item_stack::item_stack());
 }
 components::food_component component_builders::build_entity_food_component(size_t item_id){
     return components::food_component(item_id);

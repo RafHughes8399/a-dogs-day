@@ -18,7 +18,6 @@ namespace testing{
       movement_(systems::movement_system::get_instance()),
       interaction_(systems::interaction_system::get_instance()),
       state_machine_(systems::state_machine_system::get_instance()),
-      animation_(systems::animation_system::get_instance()),
       hud_(hud_systems::hud::get_instance()){
         // one hidden window for the whole run, same as test_game - the builders
         // LoadTexture and the shared cache has to stay valid across scenarios
@@ -132,7 +131,6 @@ namespace testing{
         movement_.update(delta);
         interaction_.update(delta);
         state_machine_.update(delta);
-        animation_.update(delta);
     }
 
     bool ecs_test_game::tick_until(std::function<bool()> predicate, int max_frames, float delta){
@@ -248,7 +246,7 @@ namespace testing{
         return component_managers::entity_interactor_manager_.get_component(entity_id) != nullptr;
     }
     bool ecs_test_game::has_storage(size_t entity_id){
-        return component_managers::entity_storage_manager_.get_component(entity_id) != nullptr;
+        return component_managers::entity_food_storage_manager_.get_component(entity_id) != nullptr;
     }
     bool ecs_test_game::has_recipes(size_t entity_id){
         return component_managers::entity_recipes_manager_.get_component(entity_id) != nullptr;
@@ -305,9 +303,6 @@ namespace testing{
         return collision->get_hitbox_component().get_hitbox().get_box();
     }
 
-    size_t ecs_test_game::in_flight_animation_count(){
-        return animation_.in_flight_count();
-    }
 
     size_t ecs_test_game::interaction_count(){
         return interaction_.interaction_count();
@@ -389,7 +384,7 @@ namespace testing{
              + component_managers::entity_mouse_input_manager_.size()
              + component_managers::entity_state_machine_manager_.size()
              + component_managers::entity_selectable_manager_.size()
-             + component_managers::entity_storage_manager_.size()
+             + component_managers::entity_food_storage_manager_.size()
              + component_managers::entity_food_manager_.size()
              + component_managers::entity_item_manager_.size()
              + component_managers::entity_carrier_manager_.size()

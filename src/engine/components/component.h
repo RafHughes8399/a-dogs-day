@@ -12,7 +12,7 @@
 #include <variant>
 #include <vector>
 
-#include "config.h"
+#include "config/config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "hitbox.h"
@@ -501,17 +501,17 @@ public:
 
     sprite_part& operator=(const sprite_part& other) = default;
     sprite_part& operator=(sprite_part&& other) = default;
+    sprite::sprite* get_sprite_ptr();
+    sprite::sprite& get_active_sprite();
+    std::vector<sprite::sprite>& get_sprites();
+    size_t get_active_index() const;
+    size_t num_sprites() const;
+    void set_index(size_t index);
+    Vector2 get_scale() const;
+    Vector2 get_offset() const;
 
-      sprite::sprite& get_active_sprite();
-      std::vector<sprite::sprite>& get_sprites();
-      size_t get_active_index() const;
-      size_t num_sprites() const;
-      void set_index(size_t index);
-      Vector2 get_scale() const;
-      Vector2 get_offset() const;
-
-      void scale_by(Vector2 factor);
-      void reset_scale();
+    void scale_by(Vector2 factor);
+    void reset_scale();
 
   private:
     // * this handles directions, so each part has its own direction
@@ -542,7 +542,7 @@ public:
   void reset_scale();
 
 private:
-  // * body as in
+  // * body as in the partss
   std::vector<sprite_part> sprite_;
 
 };
@@ -617,40 +617,40 @@ class inventory_storage_component{
         class placement{
             public:
                 placement(size_t definition_id, Rectangle box)
-                : definition_id_(definition_id), box_(box), button_(game_config::empty_entity), item_frame_(sprite_builders::build_inventory_item_frame(box)){}
+                : definition_id_(definition_id), box_(box), button_(static_cast<size_t>(game_config::empty_entity)), item_frame_(sprite_builders::build_inventory_item_frame(box)){}
                 size_t get_button() const{ return button_; }
                 void set_button(size_t button){ button_ = button; }
                 Vector2 get_position() {return {box_.x, box_.y};}
                 sprite::nine_sprite& get_frame(){ return item_frame_; }
             private:
-                int definition_id_;
+                [[maybe_unused]] size_t definition_id_;
                 Rectangle box_;
-                int button_;
+                size_t button_;
                 sprite::nine_sprite item_frame_;
         };
         std::vector<std::vector<placement>> slots_;
         std::queue<Vector2> freed_slots_;
         Vector2 next_free_slot_;
         Vector2 last_placed_ = Vector2{0.0f, 0.0f};
-        float cursor_x_;
-        float row_y_;
-        float row_height_;
+        [[maybe_unused]] float cursor_x_;
+        [[maybe_unused]] float row_y_;
+        [[maybe_unused]] float row_height_;
 };
 // for the table, the waiter, and the counter and the kitchen station
 // RENAME FOR CLARITY
-class storage_component {
+class food_storage_component {
   // ? current idea for the storage component is for stations to store food,
   // ? tables to store foood
   // ? and dishwasher to store plates
   public:
-    ~storage_component() = default;
-    storage_component(item_stack::item_stack items)
+    ~food_storage_component() = default;
+    food_storage_component(item_stack::item_stack items)
     :items_(items){}
-    storage_component(const storage_component& other) = default;
-    storage_component(storage_component&& other) = default;
+    food_storage_component(const food_storage_component& other) = default;
+    food_storage_component(food_storage_component&& other) = default;
 
-    storage_component& operator=(const storage_component& other) = default;
-    storage_component& operator=(storage_component&& other) = default;
+    food_storage_component& operator=(const food_storage_component& other) = default;
+    food_storage_component& operator=(food_storage_component&& other) = default;
 
     bool empty() const;
     size_t size() const;
@@ -684,7 +684,7 @@ namespace component_builders{
     components::mouse_input_component build_entity_mouse_input_component(std::vector<game_config::input>& inputs);
     components::state_machine_component build_entity_state_machine_component(state_machine::state_machine machine);
     components::selectable_component build_entity_selectable_component(size_t kind);
-    components::storage_component build_entity_storage_component();
+    components::food_storage_component build_entity_food_storage_component();
     components::inventory_storage_component build_hud_inventory_storage_component();
     components::food_component build_entity_food_component(size_t item_id);
     components::item_component build_entity_item_component(items::item_ref ref);

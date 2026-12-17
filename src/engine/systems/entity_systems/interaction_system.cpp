@@ -1,6 +1,6 @@
 #include "component.h"
 #include "component_managers.hpp"
-#include "config.h"
+#include "config/config.h"
 #include "debug_log_interface.h"
 #include "debug_logger.h"
 #include "dog_events.h"
@@ -206,7 +206,7 @@ void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_
     }
     auto food_entity_id = food_entity_opt.value();
     // * 2. get the counter storage item
-    auto counter_storage = component_managers::entity_storage_manager_.get_component(counter);
+    auto counter_storage = component_managers::entity_food_storage_manager_.get_component(counter);
     if(not counter_storage){
         debug::log("[waiter-counter place down interaction] - no counter storage");
         return;
