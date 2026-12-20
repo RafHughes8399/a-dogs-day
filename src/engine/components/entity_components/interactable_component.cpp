@@ -13,7 +13,8 @@ Rectangle components::interactable_component::get_interaction_box(Rectangle box)
 std::vector<size_t> components::interactable_component::get_interactions(){
     return interactions_;
 }
-std::optional<Vector2> components::interactable_component::get_interaction_offset(Vector2 source, Vector2 own_position) const{
+std::optional<Vector2> components::interactable_component::get_interaction_offset(Vector2 source, Vector2 own_position,
+    size_t target_entity, size_t destination_entity) const{
     static const char* direction_names[DIRECTIONS] = {"left", "right", "up", "down"};
     std::optional<size_t> closest_index = std::nullopt;
     float closest_distance = 0.0f;
@@ -21,14 +22,14 @@ std::optional<Vector2> components::interactable_component::get_interaction_offse
         if(not positions_[i].has_value()){ continue; }
         auto offset = positions_[i].value();
         auto position = Vector2Add(own_position, offset);
-        auto* node = systems::movement_system::get_instance().node_at(position);
+        auto* node = systems::movement_system::get_instance().nearest_node_at(position);
         if(node == nullptr){
             debug::log("[interactable_component::get_interaction_offset] direction: "
                 + std::string(direction_names[i]) + ", position: " + raglib::vector_to_string(position)
                 + ", REJECTED - off the walkable grid");
             continue;
         }
-        if(not node->entities_.empty()){
+        if(systems::movement_system::get_instance().is_node_occupied(position, node->id_, target_entity, destination_entity)){
             std::string occupants;
             for(auto occupant : node->entities_){
                 occupants += (occupants.empty() ? "" : ", ") + std::to_string(occupant);

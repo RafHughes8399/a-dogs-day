@@ -1,4 +1,5 @@
 #include "graph.h"
+#include "config/game_config.h"
 
 // ----------------------------------------- level graph ----------------------------------------- //
 // ---------------- query handlers ----------------
@@ -8,7 +9,8 @@ bool graph::level_graph::can_place_decoration(const queries::can_place_decoratio
 }
 
 std::vector<Vector2> graph::level_graph::get_path(const queries::path_query& query){
-    return find_path(query.get_source(), query.get_destination(), query.get_direction());
+    return find_path(query.get_source(), query.get_destination(), query.get_direction(),
+        static_cast<size_t>(game_config::empty_entity), std::nullopt);
 }
 
 // ---------------- node predicates and lookup ----------------
@@ -30,8 +32,16 @@ bool graph::level_graph::is_node_empty(int node_id){
 bool graph::level_graph::is_node_occupied(int node_id, int decoration_id){
     auto& occupants = get_node(static_cast<size_t>(node_id))->entities_;
     // occupied if anything other than the querying decoration itself is present
+    if(is_node_empty(node_id)) {return false;}
     for(auto occupant : occupants){
         if(occupant != decoration_id){ return true; }
+    }
+    return false;
+}
+bool graph::level_graph::is_node_occupied(int node_id, size_t target_entity, std::optional<size_t> destination_entity){
+    for(auto occupant : get_node(static_cast<size_t>(node_id))->entities_){
+        auto id = static_cast<size_t>(occupant);
+        if(id != target_entity and destination_entity != id){ return true; }
     }
     return false;
 }
@@ -56,7 +66,7 @@ bool graph::level_graph::box_in_area(Rectangle box){
 // * to come off the queue cheapest-first rather than in insertion order - an
 // * unweighted sweep would treat a diagonal hop as equal to a cardinal one and
 // * hand back a route whose stored weights say otherwise.
-std::vector<int> graph::level_graph::bfs(int start_id, int end_id){
+std::vector<int> graph::level_graph::bfs(int start_id, int end_id, size_t target_entity, std::optional<size_t> destination_entity){
     size_t visited_size = graph_.size();
     auto visited = std::vector<int>(visited_size, -1);
     auto cheapest = std::vector<float>(visited_size, std::numeric_limits<float>::infinity());
@@ -79,8 +89,9 @@ std::vector<int> graph::level_graph::bfs(int start_id, int end_id){
 
         for(auto & edge : graph_[static_cast<size_t>(current)].second){
             auto destination = edge.destination_->id_;
-            if(not is_node_empty(destination)){ continue; }
-            if(not diagonal_step_clear(current, destination)){ continue; }
+            auto ignored = destination == end_id ? destination_entity : std::nullopt;
+            if(is_node_occupied(destination, target_entity, ignored)){ continue; }
+            if(not diagonal_step_clear(current, destination, target_entity)){ continue; }
 
             auto destination_cost = cost + edge.weight_;
             if(destination_cost >= cheapest[static_cast<size_t>(destination)]){ continue; }
@@ -95,7 +106,7 @@ std::vector<int> graph::level_graph::bfs(int start_id, int end_id){
 // * walkability is per node, so without this a diagonal slips between two
 // * blocked cells that touch only at a corner - through the join of a wall.
 // * cardinal steps share a row or a column and are always clear by this test.
-bool graph::level_graph::diagonal_step_clear(int source_id, int destination_id){
+bool graph::level_graph::diagonal_step_clear(int source_id, int destination_id, size_t target_entity){
     int source_row = source_id / row_length_;
     int source_column = source_id % row_length_;
     int destination_row = destination_id / row_length_;
@@ -106,7 +117,8 @@ bool graph::level_graph::diagonal_step_clear(int source_id, int destination_id){
     int vertical_neighbour = 0;
     if(not to_index(source_row, destination_column, horizontal_neighbour)){ return false; }
     if(not to_index(destination_row, source_column, vertical_neighbour)){ return false; }
-    return is_node_empty(horizontal_neighbour) and is_node_empty(vertical_neighbour);
+    return not is_node_occupied(horizontal_neighbour, target_entity, std::nullopt)
+        and not is_node_occupied(vertical_neighbour, target_entity, std::nullopt);
 }
 std::vector<Vector2> graph::level_graph::make_position_path(std::vector<Vector2>& position_path, std::vector<int>& visited, size_t start_id, size_t end_id){
     if(visited[end_id] == -1 and end_id != start_id){
@@ -127,19 +139,22 @@ std::vector<Vector2> graph::level_graph::make_position_path(std::vector<Vector2>
 
     return path;
 }
+
 // TODO (25 / 8 / 26) refactor this so i can pathfind on less strict paths. like half multiples of edges. like as long as we remain on
 // TODO one axis of change it is ok, but can be more free question mark, perhaps less rigid movement ?
-std::vector<Vector2> graph::level_graph::find_path(Vector2 start, Vector2 end, Vector2 direction){
+std::vector<Vector2> graph::level_graph::find_path(Vector2 start, Vector2 end, Vector2 direction, size_t target_entity, std::optional<size_t> destination_entity){
     int start_node = 0;
     int end_node = 0;
     if(not path_node_for(start, direction, start_node)){ return {}; }
     if(not nearest_node(end, end_node)){ return {}; }
+    
+    // * here is where the start and end are clamped, they should be bookended by the raw values */
+    auto node_path = bfs(start_node, end_node, target_entity, destination_entity);
 
-    auto node_path = bfs(start_node, end_node);
-
-    auto position_path = std::vector<Vector2>();
+    std::vector<Vector2> position_path = {};
     make_position_path(position_path, node_path, static_cast<size_t>(start_node), static_cast<size_t>(end_node));
-
+    if(position_path.empty()){ return {}; }
+    position_path.back() = end;
     return position_path;
 } 
 
@@ -519,6 +534,11 @@ int graph::level_graph::occupant_at(Vector2 position){
     if(not cell_at(position, node_index)){ return graph_config::empty_node; }
     auto& occupants = graph_[static_cast<size_t>(node_index)].first.entities_;
     return occupants.empty() ? graph_config::empty_node : *occupants.begin();
+}
+graph::level_graph::node* graph::level_graph::nearest_node_at(Vector2 position){
+    int node_index = 0;
+    if(not nearest_node(position, node_index)){ return nullptr; }
+    return get_node(static_cast<size_t>(node_index));
 }
 graph::level_graph::node* graph::level_graph::node_at(Vector2 position){
     int node_index = 0;

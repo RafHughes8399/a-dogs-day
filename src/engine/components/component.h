@@ -275,7 +275,8 @@ public:
     
     std::vector<size_t> get_interactions();
     Rectangle get_interaction_box(Rectangle box) const;
-    std::optional<Vector2> get_interaction_offset(Vector2 source, Vector2 own_position) const;
+    std::optional<Vector2> get_interaction_offset(Vector2 source, Vector2 own_position,
+                size_t target_entity, size_t destination_entity) const;
 
 
     bool can_accept_interactor() const;

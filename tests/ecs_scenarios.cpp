@@ -451,12 +451,12 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 auto left = interactable->get_slot_offset(level_config::directions::left);
                 REQUIRE(left.has_value());
                 REQUIRE(left->x == level_config::edge_weight * -1.0f);
-                REQUIRE(left->y == level_config::edge_weight * 0.75f);
+                REQUIRE(left->y == level_config::edge_weight * 0.375f);
 
                 auto right = interactable->get_slot_offset(level_config::directions::right);
                 REQUIRE(right.has_value());
-                REQUIRE(right->x == level_config::edge_weight * 2.0f);
-                REQUIRE(right->y == level_config::edge_weight * 0.75f);
+                REQUIRE(right->x == entity_config::station_width);
+                REQUIRE(right->y == level_config::edge_weight * 0.375f);
 
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::up).has_value());
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::down).has_value());
@@ -479,12 +479,12 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 auto left = interactable->get_slot_offset(level_config::directions::left);
                 REQUIRE(left.has_value());
                 REQUIRE(left->x == level_config::edge_weight * -1.0f);
-                REQUIRE(left->y == level_config::edge_weight * 0.75f);
+                REQUIRE(left->y == level_config::edge_weight * 0.375f);
 
                 auto right = interactable->get_slot_offset(level_config::directions::right);
                 REQUIRE(right.has_value());
-                REQUIRE(right->x == level_config::edge_weight * 2.0f);
-                REQUIRE(right->y == level_config::edge_weight * 0.75f);
+                REQUIRE(right->x == entity_config::station_width);
+                REQUIRE(right->y == level_config::edge_weight * 0.375f);
 
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::up).has_value());
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::down).has_value());
@@ -517,12 +517,12 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 auto left = interactable->get_slot_offset(level_config::directions::left);
                 REQUIRE(left.has_value());
                 REQUIRE(left->x == level_config::edge_weight * -1.0f);
-                REQUIRE(left->y == level_config::edge_weight * 0.75f);
+                REQUIRE(left->y == level_config::edge_weight * 0.375f);
 
                 auto right = interactable->get_slot_offset(level_config::directions::right);
                 REQUIRE(right.has_value());
-                REQUIRE(right->x == level_config::edge_weight * 2.0f);
-                REQUIRE(right->y == level_config::edge_weight * 0.75f);
+                REQUIRE(right->x == entity_config::station_width);
+                REQUIRE(right->y == level_config::edge_weight * 0.375f);
 
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::up).has_value());
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::down).has_value());
@@ -544,12 +544,12 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 auto left = interactable->get_slot_offset(level_config::directions::left);
                 REQUIRE(left.has_value());
                 REQUIRE(left->x == level_config::edge_weight * -1.0f);
-                REQUIRE(left->y == level_config::edge_weight * 0.75f);
+                REQUIRE(left->y == level_config::edge_weight * 0.375f);
 
                 auto right = interactable->get_slot_offset(level_config::directions::right);
                 REQUIRE(right.has_value());
-                REQUIRE(right->x == level_config::edge_weight * 2.0f);
-                REQUIRE(right->y == level_config::edge_weight * 0.75f);
+                REQUIRE(right->x == entity_config::station_width);
+                REQUIRE(right->y == level_config::edge_weight * 0.375f);
 
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::up).has_value());
                 REQUIRE_FALSE(interactable->get_slot_offset(level_config::directions::down).has_value());
@@ -625,20 +625,16 @@ SCENARIO("a station's graph footprint and interaction offsets follow it when it 
 
                 THEN("it walks to an interaction offset of the new position"){
                     auto final_footprint = game.hitbox_of(dog_id);
-                    auto new_left = game.graph_node_position_at(
-                        Vector2Add(new_position, left_offset.value()));
-                    auto new_right = game.graph_node_position_at(
-                        Vector2Add(new_position, right_offset.value()));
+                    auto new_left = Vector2Add(new_position, left_offset.value());
+                    auto new_right = Vector2Add(new_position, right_offset.value());
                     bool at_new_left = final_footprint.x == new_left.x and final_footprint.y == new_left.y;
                     bool at_new_right = final_footprint.x == new_right.x and final_footprint.y == new_right.y;
                     REQUIRE((at_new_left or at_new_right));
                 }
                 THEN("it does not walk to an offset of the table's original position"){
                     auto final_footprint = game.hitbox_of(dog_id);
-                    auto stale_left = game.graph_node_position_at(
-                        Vector2Add(original_position, left_offset.value()));
-                    auto stale_right = game.graph_node_position_at(
-                        Vector2Add(original_position, right_offset.value()));
+                    auto stale_left = Vector2Add(original_position, left_offset.value());
+                    auto stale_right = Vector2Add(original_position, right_offset.value());
                     bool at_stale_left = final_footprint.x == stale_left.x and final_footprint.y == stale_left.y;
                     bool at_stale_right = final_footprint.x == stale_right.x and final_footprint.y == stale_right.y;
                     REQUIRE_FALSE(at_stale_left);

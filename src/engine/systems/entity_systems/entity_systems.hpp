@@ -604,6 +604,13 @@ namespace systems{
             bool is_walkable(Vector2 position){
                 return resolve_graph(position).occupant_at(position) == graph_config::empty_node;
             }
+            bool is_node_occupied(Vector2 position, int node_id, size_t target_entity,
+                std::optional<size_t> destination_entity){
+                return resolve_graph(position).is_node_occupied(node_id, target_entity, destination_entity);
+            }
+            graph::level_graph::node* nearest_node_at(Vector2 position){
+                return resolve_graph(position).nearest_node_at(position);
+            }
             graph::level_graph::node* node_at(Vector2 position){
                 return resolve_graph(position).node_at(position);
             }
@@ -656,23 +663,23 @@ namespace systems{
                 event_interface::subscribe<events::create_path_to_entity>(create_path_to_entity_handler_);
             }
 
-            std::optional<path::path> create_path(Vector2 source, Vector2 direction, Vector2 destination,
+            std::optional<path::path> create_path(Vector2 source, Vector2 direction, Vector2 destination, size_t target_entity,
                 std::optional<size_t> destination_entity = std::nullopt);
             // * planning against a named graph is what lets a leg end in the
             // * overlap band - resolve_graph always answers cafe there, so a
             // * leg that re-derived its graph could never cross out of the footpath
             std::optional<path::path> create_path(graph::level_graph& graph, Vector2 source,
-                Vector2 direction, Vector2 destination,
+                Vector2 direction, Vector2 destination, size_t target_entity,
                 std::optional<size_t> destination_entity = std::nullopt);
             void create_path_to(size_t entity_id, Vector2 destination,
                 const std::vector<Vector2>& checkpoints, path::assignment mode);
             void create_path_to_entity(size_t entity_id, size_t destination_entity,
                 const std::vector<Vector2>& checkpoints, path::assignment mode);
             bool build_legs(Vector2 source, Vector2 direction, Vector2 destination,
-                std::optional<size_t> destination_entity,
+                size_t target_entity, std::optional<size_t> destination_entity,
                 const std::vector<Vector2>& checkpoints, std::vector<path::path>& legs);
             bool build_leg(Vector2 source, Vector2 direction, Vector2 destination,
-                std::optional<size_t> destination_entity, std::vector<path::path>& legs);
+                size_t target_entity, std::optional<size_t> destination_entity, std::vector<path::path>& legs);
             void commit_route(size_t entity_id, components::movement_component& movement,
                 components::position_component& position, path::assignment mode,
                 std::vector<path::path> legs);
