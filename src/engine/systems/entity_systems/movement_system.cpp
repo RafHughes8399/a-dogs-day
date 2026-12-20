@@ -127,6 +127,7 @@ void systems::movement_system::cancel_paths_to(size_t destination_entity){
             std::unique_ptr<events::event> completed = std::make_unique<events::dog_completed_path>(
                 target_entity, position->get_position());
             event_interface::queue_event(completed);
+            // TODO this return stops at the first match - any other dog heading to the same entity keeps its path
             return;
          }
     }

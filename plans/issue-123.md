@@ -2,7 +2,62 @@
 consider the sub issues individually in turn
 
 ## Issue 134 Eating System Scaffold
+i would like it to be a new system but it seems somewhat already basked into the customer table system. atp lets just keep this ball rolling. learning is doing. so let's just do 
+
+just fucking do
+
+the key thing that we need is pairing the waiter, table and customer ids and we do that through the customer table system. the waiter knows what table it serves through the interaction and 
+the table knows what customer is sitting at it through the registered table
+
+a dog at a table is either waiting to eat, eating or finsihed eating 
+
+ we have to:
+- trigger eating 
+- update eating progress
+- trigger leaving
+
+### trigger eating
+simple enough. emit and listen for the order served event. The scaffold already exists for listening, just need to verify if the event emission is established. 
+> verify this in the waiter table interaction
+
+all customers will share the eating duration. can set it up in a config variable. 
+
+i think instead of a state machine we can store the eating duration as a float
+and then an eating status as a bool_
+
+when the on order served event is carried flip the bool.
+
+i like the idea of only having the list of active entities and then inserting and removing as needed rather than iterating over the whole set. because it could very well often be a small subset of tables that are active at a given point. The insertion and deletion would be cheaper than the constant iteration over the whole set.
+
+insertion is basically free anyway. 
+
+so we define a new class call it active table. it knows the customer id, the table id, and the aeting duration.
+
+then we dont need the eating_ bool actually.
+
+the system then ticks the active tables only and the event just appeends it to the list
+the update method should iterate over all tables and then. 
+
+consider this:
+all tables have the same eating duration and they are inserted chronologically. so it would always be the frontmost element that finishes first. 
+
+> given this approach the eating system could be its own thing. 
+ 
+
+#### so to summarise cleanly. 
+- the eating system is an independent system
+- it tracks active tables wherre the customer has been served and is eating. an active table carries the customer id, the table id and the elapsed duration
+- on order served in customer table system, inserts the table into the eating system
+- the eating system update method, increments the eating duration for all active tables
+- it marks the indices of the  tables that finish eating in that frame
+
+- for the tables that finish eating in that frame. an customer finsihed eating event is emitted and the table is dropped from the active table list 
+- the customer table systme listens for such an event then handles the pathfinding assignment for that customer to leave
 
 ## Issue 135 Customer Leaving 
+at a high level, listen for custoemrs finsihed eating events. then set the customer path with a checkpoint through the entrace and  pick one of the exit points to navigate to
 
-    
+simple enough. the path picking and assigning infra already exists. you're just doing it the other way around
+
+
+and while you're at it. fix that food visual offset carrying bug 
