@@ -73,11 +73,18 @@ void hud_systems::click_system::move_decoration(size_t button, const components:
     // get the cursror carrier component
     auto cursor_id = systems::control_input_system::get_instance().get_cursor_id();
     auto cursor_carrier = component_managers::entity_carrier_manager_.get_component(static_cast<size_t>(cursor_id));
+
+    auto interactable_cmp = component_managers::entity_interactable_manager_.get_component(owner->get_owner());
+    if(interactable_cmp and interactable_cmp->has_interactor()){
+        return;
+    }
     if(not cursor_carrier or not owner) {return;}
     cursor_carrier->set_carried_entity(owner->get_owner());
     
     // i think some hud chnges are needed here - i.e the grid, or maybe like an event to signal that a decoration has been picked up could be 
-    // helpful
+    // helpful. yeah these are to come in a separate issue
+
+    // maybe here we find the path 
 
 }
 void hud_systems::click_system::sell_decoration(size_t button, const components::click_payload& payload){
@@ -89,17 +96,30 @@ void hud_systems::click_system::sell_decoration(size_t button, const components:
     // TODO LOOKUP SELL PRICE IN ITEM SYSTEM DEFINITIONS
     (void) item;
     int price = 0;
+    auto interactable_cmp = component_managers::entity_interactable_manager_.get_component(owner->get_owner());
+    if(interactable_cmp and interactable_cmp->has_interactor()){
+        return;
+    }
     std::unique_ptr<events::event> sell_decoration = std::make_unique<events::sell_decoration>(owner->get_owner(), price);
     event_interface::queue_event(sell_decoration);
+
+    
     
 }
 void hud_systems::click_system::store_item(size_t button, const components::click_payload& payload){
     (void) payload;
     auto owner = component_managers::hud_owner_manager_.get_component(button);
     if(not owner) {return; }
+
+
     auto entity = owner->get_owner();
+    auto interactable_cmp = component_managers::entity_interactable_manager_.get_component(owner->get_owner());
+    if(interactable_cmp and interactable_cmp->has_interactor()){
+        return;
+    }
     auto item = component_managers::entity_item_manager_.get_component(entity);
     if(not item){return;}
+    
     auto ref = item->get_ref();
     std::unique_ptr<events::event> store_item = std::make_unique<events::store_item>(
         ref.get_category(), ref.get_id());

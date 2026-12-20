@@ -16,8 +16,20 @@ and some occupancy logic checks need to be put into place:
 the self entity and the destination entity should be excluded, so we can let them move further into the station for interaction
 
 ALSO NOTE THE FOOD OFFSET BUG ON CREATION WHEN PULLING FROM THE COUNTER
-## on station move, update path 
 
 
 bit of a lackluster plan but whatever, the fixes were kind of minor refactors to pathfinding nad a simple event so we are fine. the visual bug has been noted 
 in a gh issue and will be solved at a later date.
+
+## on station move, update path
+this also considers selling and storing. 
+all three should be gated on an interaction check. if a dog is currently interacting, then they cannot be sold, moved or stored
+
+for the case of moving decorations the following must happen
+- on pickup pause all paths to the entity
+- on drop resume and recalculate all paths to the entity
+
+our lives become easier if the movement system stores pointers to all current paths
+
+
+first the interactoin gate is simple enough
