@@ -135,6 +135,20 @@ namespace events{
 		private:
 			const size_t id_;
 	};
+	class cancel_paths_to : public event{
+		public:
+			cancel_paths_to(size_t id)
+			: event(ids::cancel_paths_to_id), id_(id){}
+
+			static int get_static_type(){
+				return ids::cancel_paths_to_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private:
+			const size_t id_;
+	};
 }
 
 #endif

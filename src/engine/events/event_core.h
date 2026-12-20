@@ -75,6 +75,7 @@ namespace events{
 		pause_animation_id,
 		picked_up_decoration_id,
 		placed_down_decoration_id,
+		cancel_paths_to_id,
 		size
 	};
 	class event{

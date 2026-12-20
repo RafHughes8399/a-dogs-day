@@ -1,5 +1,6 @@
 #include "component.h"
 #include "component_managers.hpp"
+#include "entity_events.h"
 #include "entity_systems/entity_systems.hpp"
 #include "events_interface.h"
 #include "hud_systems/hud_systems.hpp"
@@ -104,6 +105,10 @@ void hud_systems::click_system::sell_decoration(size_t button, const components:
     }
     std::unique_ptr<events::event> sell_decoration = std::make_unique<events::sell_decoration>(owner->get_owner(), price);
     event_interface::queue_event(sell_decoration);
+
+    
+    std::unique_ptr<events::event> cancel_paths = std::make_unique<events::cancel_paths_to>(owner->get_owner());
+    event_interface::queue_event(cancel_paths);
 }
 
 void hud_systems::click_system::store_item(size_t button, const components::click_payload& payload){
@@ -119,6 +124,9 @@ void hud_systems::click_system::store_item(size_t button, const components::clic
     }
     auto item = component_managers::entity_item_manager_.get_component(entity);
     if(not item){return;}
+    
+    std::unique_ptr<events::event> cancel_paths = std::make_unique<events::cancel_paths_to>(owner->get_owner());
+    event_interface::queue_event(cancel_paths);
     
     auto ref = item->get_ref();
     std::unique_ptr<events::event> store_item = std::make_unique<events::store_item>(

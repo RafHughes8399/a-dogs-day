@@ -110,6 +110,28 @@ void systems::movement_system::on_placed_down_decoration_event(const events::pla
     auto placed_down_entity = event.get_id();
     recalculate_path_to(placed_down_entity);
 }
+void systems::movement_system::on_cancel_paths_to(const events::cancel_paths_to& event){
+    auto entity = event.get_id();
+    cancel_paths_to(entity);
+    
+    // TODO issue 132 - figure out if the moving entity is a customer. then emit another event to reassign the customer
+    // that would be listened by the relevant dbs
+}
+void systems::movement_system::cancel_paths_to(size_t destination_entity){
+        for(auto& [target_entity, movement] : component_managers::entity_movement_manager_){
+        if(movement.get_paths().empty()){ continue; }
+        if(movement.get_paths().back().get_destination_entity() == destination_entity){ 
+            movement.clear_paths();
+            auto* position = component_managers::entity_positional_manager_.get_component(target_entity);
+            if(position == nullptr){ continue; }
+            std::unique_ptr<events::event> completed = std::make_unique<events::dog_completed_path>(
+                target_entity, position->get_position());
+            event_interface::queue_event(completed);
+            return;
+         }
+    }
+}
+
 void systems::movement_system::pause_paths_to(size_t destination_entity){
     for(auto& [target_entity, movement] : component_managers::entity_movement_manager_){
         if(movement.get_paths().empty()){ continue; }

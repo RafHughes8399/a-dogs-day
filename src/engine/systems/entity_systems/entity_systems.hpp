@@ -580,6 +580,7 @@ namespace systems{
                 event_interface::unsubscribe<events::create_path_to_entity>(create_path_to_entity_handler_);
                 event_interface::unsubscribe<events::picked_up_decoration>(picked_up_decoration_handler_);
                 event_interface::unsubscribe<events::placed_down_decoration>(placed_down_decoration_handler_);
+                event_interface::unsubscribe<events::cancel_paths_to>(cancel_paths_to_handler_);
             }
             movement_system(const movement_system& other) = delete;
             movement_system(movement_system&& other) = delete;
@@ -595,6 +596,7 @@ namespace systems{
             void on_destroyed_entity(const events::remove_entity& event);
             void on_create_path_to_event(const events::create_path_to& event);
             void on_create_path_to_entity_event(const events::create_path_to_entity& event);
+            void on_cancel_paths_to(const events::cancel_paths_to& event);
             void on_picked_up_decoration_event(const events::picked_up_decoration& event);
             void on_placed_down_decoration_event(const events::placed_down_decoration& event);
             // * the graph is private to this system, so walkability questions come
@@ -658,6 +660,7 @@ namespace systems{
             create_path_to_entity_handler_([this](const events::create_path_to_entity& event) -> void {on_create_path_to_entity_event(event);}),
             picked_up_decoration_handler_([this](const events::picked_up_decoration& event) -> void {on_picked_up_decoration_event(event);}),
             placed_down_decoration_handler_([this](const events::placed_down_decoration& event) -> void {on_placed_down_decoration_event(event);}),
+            cancel_paths_to_handler_([this](const events::cancel_paths_to& event) -> void {on_cancel_paths_to(event);}),
 
             cafe_(Rectangle{level_config::cafe_x, level_config::cafe_y, level_config::cafe_width, level_config::cafe_height}, false),
             footpath_(Rectangle{level_config::footpath_x, level_config::footpath_y, level_config::footpath_width, level_config::footpath_height}, false){
@@ -669,6 +672,7 @@ namespace systems{
                 event_interface::subscribe<events::create_path_to_entity>(create_path_to_entity_handler_);
                 event_interface::subscribe<events::picked_up_decoration>(picked_up_decoration_handler_);
                 event_interface::subscribe<events::placed_down_decoration>(placed_down_decoration_handler_);
+                event_interface::subscribe<events::cancel_paths_to>(cancel_paths_to_handler_);
             }
 
             std::optional<path::path> create_path(Vector2 source, Vector2 direction, Vector2 destination, size_t target_entity,
@@ -696,6 +700,7 @@ namespace systems{
 
             
             void pause_paths_to(size_t destination_entity);
+            void cancel_paths_to(size_t destination_entity);
             void recalculate_path_to(size_t destination_entity);
 
             graph::level_graph& resolve_graph(Vector2 position);
@@ -709,6 +714,7 @@ namespace systems{
             events::event_handler<events::create_path_to_entity> create_path_to_entity_handler_;
             events::event_handler<events::picked_up_decoration> picked_up_decoration_handler_;
             events::event_handler<events::placed_down_decoration> placed_down_decoration_handler_;
+            events::event_handler<events::cancel_paths_to> cancel_paths_to_handler_;
 
             std::vector<path::path*> active_paths_;
 
