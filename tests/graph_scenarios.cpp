@@ -230,21 +230,20 @@ SCENARIO("the graph rejects positions outside the world", "[ecs][graph][movement
     }
 }
 
-SCENARIO("a path destination resolves to the nearest node", "[ecs][graph][movement]"){
+SCENARIO("a path ends on its exact destination, not the nearest node", "[ecs][graph][movement]"){
     GIVEN("a dog and an off-grid destination nearer the row above"){
         testing::ecs_test_game game;
         auto dog_id = game.create_mack();
 
         Vector2 destination{level_config::edge_weight * 10.2f, level_config::edge_weight * 3.4f};
-        Vector2 nearest{level_config::edge_weight * 10.0f, level_config::edge_weight * 3.0f};
 
         WHEN("a right-facing dog is sent there"){
             game.path_to(dog_id, destination);
             REQUIRE(game.tick_until([&]{ return not game.has_path(dog_id); }, 4000));
 
-            THEN("it finishes on the nearest node, not the cell corner"){
-                REQUIRE(game.hitbox_of(dog_id).x == nearest.x);
-                REQUIRE(game.hitbox_of(dog_id).y == nearest.y);
+            THEN("it finishes on the destination itself"){
+                REQUIRE(game.hitbox_of(dog_id).x == destination.x);
+                REQUIRE(game.hitbox_of(dog_id).y == destination.y);
             }
         }
 
@@ -256,9 +255,9 @@ SCENARIO("a path destination resolves to the nearest node", "[ecs][graph][moveme
             game.path_to(dog_id, destination);
             REQUIRE(game.tick_until([&]{ return not game.has_path(dog_id); }, 4000));
 
-            THEN("it finishes on the same node - facing no longer moves the target"){
-                REQUIRE(game.hitbox_of(dog_id).x == nearest.x);
-                REQUIRE(game.hitbox_of(dog_id).y == nearest.y);
+            THEN("it finishes on the same spot - facing does not move the target"){
+                REQUIRE(game.hitbox_of(dog_id).x == destination.x);
+                REQUIRE(game.hitbox_of(dog_id).y == destination.y);
             }
         }
     }
@@ -272,8 +271,8 @@ SCENARIO("a path destination resolves to the nearest node", "[ecs][graph][moveme
                                          level_config::edge_weight * 3.5f});
             REQUIRE(game.tick_until([&]{ return not game.has_path(dog_id); }, 4000));
 
-            THEN("the tie breaks away from zero, onto the row below"){
-                REQUIRE(game.hitbox_of(dog_id).y == level_config::edge_weight * 4.0f);
+            THEN("it stops between the rows rather than on either"){
+                REQUIRE(game.hitbox_of(dog_id).y == level_config::edge_weight * 3.5f);
             }
         }
     }
@@ -286,8 +285,8 @@ SCENARIO("a path destination resolves to the nearest node", "[ecs][graph][moveme
             game.path_to(dog_id, Vector2{level_config::world_x - 1.0f, level_config::edge_weight * 4.0f});
             REQUIRE(game.tick_until([&]{ return not game.has_path(dog_id); }, 8000));
 
-            THEN("the round is clamped back onto the map rather than rejected"){
-                REQUIRE(game.hitbox_of(dog_id).x == level_config::world_x - level_config::edge_weight);
+            THEN("it reaches it rather than being rejected or clamped"){
+                REQUIRE(game.hitbox_of(dog_id).x == level_config::world_x - 1.0f);
             }
         }
 
@@ -320,8 +319,7 @@ SCENARIO("a path created with a destination entity resolves to one of its intera
 
             THEN("it finishes on the table's left interaction offset, not the table's own position"){
                 auto final_footprint = game.hitbox_of(dog_id);
-                auto left = game.graph_node_position_at(
-                    Vector2Add(table_position, left_offset.value()));
+                auto left = Vector2Add(table_position, left_offset.value());
                 REQUIRE(final_footprint.x == left.x);
                 REQUIRE(final_footprint.y == left.y);
             }

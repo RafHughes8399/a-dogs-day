@@ -18,7 +18,15 @@ void path::path::advance(){
     if(positions_.empty()){ return; }
     positions_.erase(positions_.begin());
 }
-
+void path::path::pause(){
+    paused_ = true;
+}
+void path::path::resume(){
+    paused_ = false;
+}
+bool path::path::is_paused(){
+    return paused_;
+}
 path::path path::build_path(Vector2 source, Vector2 destination, std::vector<Vector2> positions, std::optional<size_t> destination_entity){
     return path(source, destination, positions, destination_entity);
 }

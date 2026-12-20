@@ -1,6 +1,7 @@
 #include "component_helpers.hpp"
 #include "component.h"
 #include "component_managers.hpp"
+#include "config/cafe_config.h"
 #include "factories.hpp"
 #include <cassert>
 #include <cmath>
@@ -208,12 +209,12 @@ void component_helpers::create_offset_position_list(Rectangle box, std::array<st
     // * left is - 0.5 edgeweight x, height / 2 y
     if(positions[level_config::directions::left].has_value()){
         positions[level_config::directions::left]->x = level_config::edge_weight * -1.0f;
-        positions[level_config::directions::left]->y = box.height * 0.5f;
+        positions[level_config::directions::left]->y = box.height * 0.25f;
     }
-    // * right is width + 0.5 edgeweight x, height / 2 y
+    // * right is width x, height / 2 y
     if(positions[level_config::directions::right].has_value()){
-        positions[level_config::directions::right]->x = box.width + (level_config::edge_weight * 0.5);
-        positions[level_config::directions::right]->y = box.height * 0.5f;
+        positions[level_config::directions::right]->x = box.width - (level_config::edge_weight * 0.4f);
+        positions[level_config::directions::right]->y = box.height * 0.25f;
     }
     // * up is width / 2 x, - 0.5 edgeweight y
     if(positions[level_config::directions::up].has_value()){

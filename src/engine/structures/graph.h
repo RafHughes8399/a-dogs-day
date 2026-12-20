@@ -9,6 +9,7 @@
 #include <cmath>
 #include <functional>
 #include <limits>
+#include <optional>
 #include <queue>
 #include <set>
 #include <utility>
@@ -58,7 +59,7 @@ namespace graph{
             bool check_for_decoration(Rectangle rectangle, int id);
             bool is_node_closer(int current_id, int next_id, int end_id);
             bool is_node_empty(int node_id);
-            bool diagonal_step_clear(int source_id, int destination_id);
+            bool diagonal_step_clear(int source_id, int destination_id, size_t target_entity);
             bool is_node_occupied(int node_id, int decoration_id);
             bool is_on_map(Vector2 position);
             bool nearest_node(Vector2 position, int& node_index);
@@ -73,9 +74,8 @@ namespace graph{
 
             void build_nodes();
             void build_edges();
-            std::vector<int> bfs(int start_id, int end_id);
+            std::vector<int> bfs(int start_id, int end_id, size_t target_entity, std::optional<size_t> destination_entity);
             std::vector<Vector2> make_position_path(std::vector<Vector2>& position_path, std::vector<int>& visited, size_t start_id, size_t end_id);
-            
             // fields
             int num_rows_;
             int row_length_;
@@ -124,6 +124,8 @@ namespace graph{
             
             node* get_node(size_t node_id);
             node* node_at(Vector2 position);
+            node* nearest_node_at(Vector2 position);
+            bool is_node_occupied(int node_id, size_t target_entity, std::optional<size_t> destination_entity);
             Rectangle get_area() const;
             bool position_in_area(Vector2 position);
             bool box_in_area(Rectangle box);
@@ -147,7 +149,7 @@ namespace graph{
             }
 #endif
 
-            std::vector<Vector2> find_path(Vector2 start, Vector2 end, Vector2 direction);
+            std::vector<Vector2> find_path(Vector2 start, Vector2 end, Vector2 direction, size_t target_entity, std::optional<size_t> destination_entity);
                 
             void insert_node(int id, Vector2 position);
             void insert_edge(int source_num, node& destination, float weight);

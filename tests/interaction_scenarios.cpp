@@ -452,7 +452,7 @@ SCENARIO("a dog arriving on either slot of a station is in reach of it",
 
             THEN("it stands on the right slot, clear of the counter's own hitbox"){
                 auto counter_box = game.hitbox_of(counter_id);
-                REQUIRE(game.hitbox_of(waiter_id).x >= counter_box.x + counter_box.width);
+                REQUIRE(game.hitbox_of(waiter_id).x >= counter_box.x + counter_box.width - level_config::edge_weight * 0.4f);
             }
             THEN("it is in reach, and the handshake is taken"){
                 REQUIRE(systems::interaction_system::get_instance().in_reach(waiter_id, counter_id));

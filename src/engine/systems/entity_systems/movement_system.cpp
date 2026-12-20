@@ -1,8 +1,10 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "component_helpers.hpp"
+#include "config/game_config.h"
 #include "debug_log_interface.h"
 #include "entity_events.h"
+#include "entity_systems.hpp"
 #include "events_interface.h"
 #include "hitbox.h"
 #include "raglib.h"
@@ -26,7 +28,7 @@ void systems::movement_system::update(float delta){
 
         auto& current = movement->get_current_path();
         auto waypoint = current.get_next_position();
-
+        if(current.is_paused()){continue;}
         if(movement->has_reached_position(position->get_position())){
             update_position(id, waypoint);
             current.advance();
@@ -62,11 +64,7 @@ void systems::movement_system::update(float delta){
 // * whichever way it already was.
 void systems::movement_system::determine_direction(size_t id, components::movement_component& movement,
     Vector2 position, Vector2 target){
-    auto axes = Vector2Zero();
-    if(target.x > position.x){ axes.x = 1.0f; }
-    else if(target.x < position.x){ axes.x = -1.0f; }
-    if(target.y > position.y){ axes.y = 1.0f; }
-    else if(target.y < position.y){ axes.y = -1.0f; }
+    auto axes = Vector2Subtract(target, position);
     if(Vector2Equals(axes, Vector2Zero())){ return; }
 
     movement.set_direction_scalar(Vector2Normalize(axes));
@@ -103,6 +101,62 @@ void systems::movement_system::on_create_path_to_entity_event(const events::crea
         event.get_checkpoints(), event.get_assignment());
 }
 
+void systems::movement_system::on_picked_up_decoration_event(const events::picked_up_decoration& event){
+    auto picked_up_entity = event.get_id();
+    pause_paths_to(picked_up_entity);
+
+}
+void systems::movement_system::on_placed_down_decoration_event(const events::placed_down_decoration& event){
+    auto placed_down_entity = event.get_id();
+    recalculate_path_to(placed_down_entity);
+}
+void systems::movement_system::on_cancel_paths_to(const events::cancel_paths_to& event){
+    auto entity = event.get_id();
+    cancel_paths_to(entity);
+    
+    // TODO issue 132 - figure out if the moving entity is a customer. then emit another event to reassign the customer
+    // that would be listened by the relevant dbs
+}
+void systems::movement_system::cancel_paths_to(size_t destination_entity){
+        for(auto& [target_entity, movement] : component_managers::entity_movement_manager_){
+        if(movement.get_paths().empty()){ continue; }
+        if(movement.get_paths().back().get_destination_entity() == destination_entity){ 
+            movement.clear_paths();
+            auto* position = component_managers::entity_positional_manager_.get_component(target_entity);
+            if(position == nullptr){ continue; }
+            std::unique_ptr<events::event> completed = std::make_unique<events::dog_completed_path>(
+                target_entity, position->get_position());
+            event_interface::queue_event(completed);
+            return;
+         }
+    }
+}
+
+void systems::movement_system::pause_paths_to(size_t destination_entity){
+    for(auto& [target_entity, movement] : component_managers::entity_movement_manager_){
+        if(movement.get_paths().empty()){ continue; }
+        if(movement.get_paths().back().get_destination_entity() != destination_entity){ continue; }
+        movement.get_current_path().pause();
+
+        auto* position = component_managers::entity_positional_manager_.get_component(target_entity);
+        if(position == nullptr){ continue; }
+        std::unique_ptr<events::event> completed = std::make_unique<events::dog_completed_path>(
+            target_entity, position->get_position());
+        event_interface::queue_event(completed);
+    }
+}
+void systems::movement_system::recalculate_path_to(size_t destination_entity){
+    for(auto& [target_entity, movement] : component_managers::entity_movement_manager_){
+        if(movement.get_paths().empty()){ continue; }
+        if(movement.get_paths().back().get_destination_entity() != destination_entity){ continue; }
+
+        std::vector<Vector2> checkpoints;
+        if(movement.get_paths().size() > 1){
+            checkpoints.push_back(movement.get_current_path().get_destination());
+        }
+        create_path_to_entity(target_entity, destination_entity, checkpoints, path::replace);
+    }
+}
 void systems::movement_system::create_path_to(size_t entity_id, Vector2 destination,
     const std::vector<Vector2>& checkpoints, path::assignment mode){
     auto* movement = component_managers::entity_movement_manager_.get_component(entity_id);
@@ -122,7 +176,7 @@ void systems::movement_system::create_path_to(size_t entity_id, Vector2 destinat
     // * halfway would strand the dog at a checkpoint with no way on
     std::vector<path::path> legs;
     if(not build_legs(source, movement->get_direction_scalar(), destination,
-        std::nullopt, checkpoints, legs)){
+        entity_id, std::nullopt, checkpoints, legs)){
         debug::log("[movement_system::create_path_to] route FAILED from "
             + raglib::vector_to_string(source) + " to "
             + raglib::vector_to_string(destination) + " - whole route abandoned");
@@ -153,17 +207,15 @@ void systems::movement_system::create_path_to_entity(size_t entity_id, size_t de
     // * entity, not onto the entity itself - a dog pathing to the table's own
     // * position would be pathing into an occupied, unwalkable node
     auto interactable = component_managers::entity_interactable_manager_.get_component(destination_entity);
-    if(interactable){
-        auto interaction_offset = interactable->get_interaction_offset(source, destination);
-        if(interaction_offset.has_value()){
-            destination = Vector2Add(destination, interaction_offset.value());
-            auto& destination_graph = resolve_graph(destination);
-            if(auto* slot_node = destination_graph.node_at(destination);
-                slot_node != nullptr and destination_graph.position_in_area(slot_node->position_)){
-                destination = slot_node->position_;
-            }
-        }
+    auto interaction_offset = interactable
+        ? interactable->get_interaction_offset(source, destination, entity_id, destination_entity)
+        : std::nullopt;
+    if(not interaction_offset.has_value()){
+        debug::log("[movement_system::create_path_to_entity] no free interaction slot, entity: "
+            + std::to_string(destination_entity) + " - route abandoned");
+        return;
     }
+    destination = Vector2Add(destination, interaction_offset.value());
     debug::log("[movement_system::create_path_to_entity] dog: " + std::to_string(entity_id)
         + ", source: " + raglib::vector_to_string(source)
         + ", destination entity: " + std::to_string(destination_entity)
@@ -172,7 +224,7 @@ void systems::movement_system::create_path_to_entity(size_t entity_id, size_t de
 
     std::vector<path::path> legs;
     if(not build_legs(source, movement->get_direction_scalar(), destination,
-        destination_entity, checkpoints, legs)){
+        entity_id, destination_entity, checkpoints, legs)){
         debug::log("[movement_system::create_path_to_entity] route FAILED from "
             + raglib::vector_to_string(source) + " to "
             + raglib::vector_to_string(destination) + " - whole route abandoned");
@@ -205,11 +257,11 @@ void systems::movement_system::commit_route(size_t entity_id, components::moveme
 }
 
 bool systems::movement_system::build_legs(Vector2 source, Vector2 direction, Vector2 destination,
-    std::optional<size_t> destination_entity, const std::vector<Vector2>& checkpoints,
+    size_t target_entity, std::optional<size_t> destination_entity, const std::vector<Vector2>& checkpoints,
     std::vector<path::path>& legs){
     auto leg_source = source;
     for(auto checkpoint : checkpoints){
-        if(not build_leg(leg_source, direction, checkpoint, std::nullopt, legs)){
+        if(not build_leg(leg_source, direction, checkpoint, target_entity, std::nullopt, legs)){
             debug::log("[movement_system::build_legs] checkpoint leg FAILED from "
                 + raglib::vector_to_string(leg_source) + " to "
                 + raglib::vector_to_string(checkpoint));
@@ -220,18 +272,18 @@ bool systems::movement_system::build_legs(Vector2 source, Vector2 direction, Vec
     // * only the leg left after the checkpoints run out carries the destination
     // * entity - it is what tells arrival which entity was reached, and a
     // * checkpoint reaches nothing
-    return build_leg(leg_source, direction, destination, destination_entity, legs);
+    return build_leg(leg_source, direction, destination, target_entity, destination_entity, legs);
 }
 
 bool systems::movement_system::build_leg(Vector2 source, Vector2 direction, Vector2 destination,
-    std::optional<size_t> destination_entity, std::vector<path::path>& legs){
+    size_t target_entity, std::optional<size_t> destination_entity, std::vector<path::path>& legs){
     // * whichever graph holds both ends plans the leg. asking resolve_graph
     // * would not do - it always answers cafe for a position in the overlap
     // * band, so a leg leaving the band for the footpath could never be planned
     for(auto* candidate : graphs()){
         if(not candidate->position_in_area(source)){ continue; }
         if(not candidate->position_in_area(destination)){ continue; }
-        auto leg = create_path(*candidate, source, direction, destination, destination_entity);
+        auto leg = create_path(*candidate, source, direction, destination, target_entity, destination_entity);
         if(not leg.has_value()){ continue; }
         legs.push_back(std::move(leg.value()));
         return true;
@@ -253,7 +305,7 @@ void systems::movement_system::on_destroyed_entity(const events::remove_entity& 
 
 // ---------------- path features  -----------------
 std::optional<path::path> systems::movement_system::create_path(graph::level_graph& graph,
-    Vector2 source, Vector2 direction, Vector2 destination,
+    Vector2 source, Vector2 direction, Vector2 destination, size_t target_entity,
     std::optional<size_t> destination_entity){
     if(not graph.position_in_area(source)){
         debug::log("[movement_system::create_path] source outside this graph: "
@@ -265,7 +317,7 @@ std::optional<path::path> systems::movement_system::create_path(graph::level_gra
             + raglib::vector_to_string(destination));
         return std::nullopt;
     }
-    auto positions = graph.find_path(source, destination, direction);
+    auto positions = graph.find_path(source, destination, direction, target_entity, destination_entity);
     if(positions.empty()){
         debug::log("[movement_system::create_path] no route through this graph from "
             + raglib::vector_to_string(source) + " to " + raglib::vector_to_string(destination)
@@ -275,10 +327,10 @@ std::optional<path::path> systems::movement_system::create_path(graph::level_gra
     return path::build_path(source, destination, positions, destination_entity);
 }
 std::optional<path::path> systems::movement_system::create_path(Vector2 source, Vector2 direction,
-    Vector2 destination, std::optional<size_t> destination_entity){
+    Vector2 destination, size_t target_entity, std::optional<size_t> destination_entity){
     auto& source_graph = resolve_graph(source);
     if(not source_graph.position_in_area(source)){ return std::nullopt; }
-    return create_path(source_graph, source, direction, destination, destination_entity);
+    return create_path(source_graph, source, direction, destination, target_entity, destination_entity);
 }
 // ---------------- position writes ----------------
 void systems::movement_system::update_position(size_t id, Vector2 new_position){
