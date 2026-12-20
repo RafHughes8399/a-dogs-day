@@ -32,6 +32,9 @@ namespace path{
             Vector2 get_next_position();
             bool is_path_complete();
             void advance();
+            bool is_paused();
+            void pause();
+            void resume();
 #ifdef DOG_DAYS_TESTING
             const std::vector<Vector2>& get_positions() const{
                 return positions_;
@@ -42,8 +45,10 @@ namespace path{
             Vector2 destination_;
             std::vector<Vector2> positions_;
             std::optional<size_t> destination_entity_;
+            bool paused_ = false; 
     };
     path build_path(Vector2 source, Vector2 destination, std::vector<Vector2> positions, std::optional<size_t> destination_entity = std::nullopt);
+    void recalculate_path(Vector2 source, Vector2 destintion, std::vector<Vector2> positions, std::optional<size_t> destination_entity = std::nullopt);
     inline path empty_path = path(Vector2Zero(), Vector2Zero(), {});
 }
 #endif

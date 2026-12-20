@@ -107,6 +107,34 @@ namespace events{
 		private:
 			const size_t id_;
 	};
+	class picked_up_decoration : public event{
+		public:
+			picked_up_decoration(size_t id)
+			: event(ids::picked_up_decoration_id), id_(id){}
+
+			static int get_static_type(){
+				return ids::picked_up_decoration_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private:
+			const size_t id_;
+	};
+	class placed_down_decoration : public event{
+		public:
+			placed_down_decoration(size_t id)
+			: event(ids::placed_down_decoration_id), id_(id){}
+
+			static int get_static_type(){
+				return ids::placed_down_decoration_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private:
+			const size_t id_;
+	};
 }
 
 #endif

@@ -29,7 +29,6 @@ for the case of moving decorations the following must happen
 - on pickup pause all paths to the entity
 - on drop resume and recalculate all paths to the entity
 
-our lives become easier if the movement system stores pointers to all current paths
-
+our lives become easier if the movement system stores pointers to all current paths. i dont think actually. i think it is simpler if a path can be stopped and started itself. so the path manages that field
 
 first the interactoin gate is simple enough

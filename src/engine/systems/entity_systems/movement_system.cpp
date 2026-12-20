@@ -1,8 +1,10 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "component_helpers.hpp"
+#include "config/game_config.h"
 #include "debug_log_interface.h"
 #include "entity_events.h"
+#include "entity_systems.hpp"
 #include "events_interface.h"
 #include "hitbox.h"
 #include "raglib.h"
@@ -26,7 +28,7 @@ void systems::movement_system::update(float delta){
 
         auto& current = movement->get_current_path();
         auto waypoint = current.get_next_position();
-
+        if(current.is_paused()){continue;}
         if(movement->has_reached_position(position->get_position())){
             update_position(id, waypoint);
             current.advance();
@@ -99,6 +101,40 @@ void systems::movement_system::on_create_path_to_entity_event(const events::crea
         event.get_checkpoints(), event.get_assignment());
 }
 
+void systems::movement_system::on_picked_up_decoration_event(const events::picked_up_decoration& event){
+    auto picked_up_entity = event.get_id();
+    pause_paths_to(picked_up_entity);
+
+}
+void systems::movement_system::on_placed_down_decoration_event(const events::placed_down_decoration& event){
+    auto placed_down_entity = event.get_id();
+    recalculate_path_to(placed_down_entity);
+}
+void systems::movement_system::pause_paths_to(size_t destination_entity){
+    for(auto& [target_entity, movement] : component_managers::entity_movement_manager_){
+        if(movement.get_paths().empty()){ continue; }
+        if(movement.get_paths().back().get_destination_entity() != destination_entity){ continue; }
+        movement.get_current_path().pause();
+
+        auto* position = component_managers::entity_positional_manager_.get_component(target_entity);
+        if(position == nullptr){ continue; }
+        std::unique_ptr<events::event> completed = std::make_unique<events::dog_completed_path>(
+            target_entity, position->get_position());
+        event_interface::queue_event(completed);
+    }
+}
+void systems::movement_system::recalculate_path_to(size_t destination_entity){
+    for(auto& [target_entity, movement] : component_managers::entity_movement_manager_){
+        if(movement.get_paths().empty()){ continue; }
+        if(movement.get_paths().back().get_destination_entity() != destination_entity){ continue; }
+
+        std::vector<Vector2> checkpoints;
+        if(movement.get_paths().size() > 1){
+            checkpoints.push_back(movement.get_current_path().get_destination());
+        }
+        create_path_to_entity(target_entity, destination_entity, checkpoints, path::replace);
+    }
+}
 void systems::movement_system::create_path_to(size_t entity_id, Vector2 destination,
     const std::vector<Vector2>& checkpoints, path::assignment mode){
     auto* movement = component_managers::entity_movement_manager_.get_component(entity_id);

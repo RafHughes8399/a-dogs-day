@@ -5,6 +5,7 @@
 #include "hud_systems/hud_systems.hpp"
 #include "debug_log_interface.h"
 #include "system.h"
+#include <memory>
 #include <raylib.h>
 #include <string>
 #include <variant>
@@ -85,7 +86,8 @@ void hud_systems::click_system::move_decoration(size_t button, const components:
     // helpful. yeah these are to come in a separate issue
 
     // maybe here we find the path 
-
+    std::unique_ptr<events::event> picked_up = std::make_unique<events::picked_up_decoration>(owner->get_owner());
+    event_interface::execute_event(*picked_up);
 }
 void hud_systems::click_system::sell_decoration(size_t button, const components::click_payload& payload){
     (void) payload;
@@ -102,10 +104,8 @@ void hud_systems::click_system::sell_decoration(size_t button, const components:
     }
     std::unique_ptr<events::event> sell_decoration = std::make_unique<events::sell_decoration>(owner->get_owner(), price);
     event_interface::queue_event(sell_decoration);
-
-    
-    
 }
+
 void hud_systems::click_system::store_item(size_t button, const components::click_payload& payload){
     (void) payload;
     auto owner = component_managers::hud_owner_manager_.get_component(button);

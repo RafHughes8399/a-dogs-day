@@ -4,6 +4,7 @@
 #include "debug_log_interface.h"
 #include "debug_logger.h"
 #include "decoration_events.h"
+#include "entity_events.h"
 #include "entity_systems.hpp"
 #include "events_interface.h"
 #include "input_events.h"
@@ -15,6 +16,7 @@
 #include "testing_helpers.hpp"
 #include <cmath>
 #include <cstddef>
+#include <memory>
 #include <optional>
 #include <raylib.h>
 #include <raymath.h>
@@ -291,6 +293,8 @@ void systems::control_input_system::left_click(size_t id){
         }
         if(systems::spatial_system::get_instance().can_place_entity(carried_entity,  id, GetMousePosition())){
             cursor_carrier->drop();
+            std::unique_ptr<events::event> placed_down = std::make_unique<events::placed_down_decoration>(carried_entity);
+            event_interface::execute_event(*placed_down);
         }
     }else{
         // otherwise check for selcting
