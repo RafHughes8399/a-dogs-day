@@ -67,3 +67,10 @@ we already have this yay
 and while you're at it. fix that food visual offset carrying bug 
 and verify this comment
 >             // TODO (25 / 8 / 26) must listen to table construction and deletion, can create a new event for it and update the builders // TODO and destroyers to emit those events
+[cleaned this up ]
+
+## bugs 
+- the food offset when picked up and placed down. i think having the offset stored by the sprite for the food is wrong. i think the storage component should know the position
+- pending reviewing of the interaction. i tnk the table should have a stroage component so it can just hold the food cleanly
+- the customer leaving does not free up the interaction slot on the table  
+- and the dogs sprite offsets need to be fixed for mack, and the customers
