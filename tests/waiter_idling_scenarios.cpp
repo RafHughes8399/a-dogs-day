@@ -36,7 +36,7 @@ SCENARIO("the waiter idling system tracks the waiters registered with it",
         "[ecs][npc][waiter_idling]"){
     GIVEN("a fresh ecs world and an idling system"){
         testing::ecs_test_game game;
-        dbs::waiter_idling_system idling;
+        auto& idling = dbs::waiter_idling_system::get_instance();
 
         THEN("it starts holding no waiters"){
             REQUIRE(idling.get_waiters().empty());
@@ -66,7 +66,7 @@ SCENARIO("a waiter reads as idle only when it is neither walking nor interacting
         "[ecs][npc][waiter_idling]"){
     GIVEN("a registered waiter standing still"){
         testing::ecs_test_game game;
-        dbs::waiter_idling_system idling;
+        auto& idling = dbs::waiter_idling_system::get_instance();
         auto waiter_id = game.create_waiter_dog(in_cafe(640.0f, 640.0f));
         idling.register_waiter(waiter_id);
 
@@ -100,7 +100,7 @@ SCENARIO("a waiter reads as idle only when it is neither walking nor interacting
 SCENARIO("idle bounds are extents around the waiter, clamped to the cafe",
         "[ecs][npc][waiter_idling]"){
     testing::ecs_test_game game;
-    dbs::waiter_idling_system idling;
+    auto& idling = dbs::waiter_idling_system::get_instance();
 
     GIVEN("a waiter well inside the cafe"){
         auto position = in_cafe(1280.0f, 1280.0f);
@@ -136,7 +136,7 @@ SCENARIO("the bounds sweep returns only walkable nodes on the graph",
         "[ecs][npc][waiter_idling]"){
     GIVEN("a waiter with a decoration inside its idle bounds"){
         testing::ecs_test_game game;
-        dbs::waiter_idling_system idling;
+        auto& idling = dbs::waiter_idling_system::get_instance();
         auto position = in_cafe(1280.0f, 1280.0f);
         auto waiter_id = game.create_waiter_dog(position);
         idling.register_waiter(waiter_id);
@@ -176,7 +176,7 @@ SCENARIO("bounds holding no walkable node leave the waiter where it is",
         "[ecs][npc][waiter_idling]"){
     GIVEN("a registered waiter"){
         testing::ecs_test_game game;
-        dbs::waiter_idling_system idling;
+        auto& idling = dbs::waiter_idling_system::get_instance();
         auto waiter_id = game.create_waiter_dog(in_cafe(1280.0f, 1280.0f));
         idling.register_waiter(waiter_id);
 
@@ -199,7 +199,7 @@ SCENARIO("a route built over open floor holds one leg per picked point",
         "[ecs][npc][waiter_idling]"){
     GIVEN("a registered waiter in open floor"){
         testing::ecs_test_game game;
-        dbs::waiter_idling_system idling;
+        auto& idling = dbs::waiter_idling_system::get_instance();
         auto waiter_id = game.create_waiter_dog(in_cafe(1280.0f, 1280.0f));
         idling.register_waiter(waiter_id);
         REQUIRE(game.queued_path_count(waiter_id) == 0);
@@ -234,7 +234,7 @@ SCENARIO("idling is gated on the waiter standing still in its machine",
         "[ecs][npc][waiter_idling][state_machine]"){
     GIVEN("a registered waiter in open floor"){
         testing::ecs_test_game game;
-        dbs::waiter_idling_system idling;
+        auto& idling = dbs::waiter_idling_system::get_instance();
         auto waiter_id = game.create_waiter_dog(in_cafe(1280.0f, 1280.0f));
         idling.register_waiter(waiter_id);
 
@@ -307,7 +307,7 @@ SCENARIO("idling is gated on the waiter standing still in its machine",
 
     GIVEN("a registered id with no state machine"){
         testing::ecs_test_game game;
-        dbs::waiter_idling_system idling;
+        auto& idling = dbs::waiter_idling_system::get_instance();
         auto decoration_id = game.create_test_decoration(in_cafe(1280.0f, 1280.0f));
         idling.register_waiter(decoration_id);
 

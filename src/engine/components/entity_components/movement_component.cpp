@@ -15,9 +15,25 @@ path::path& components::movement_component::get_current_path(){
 std::queue<path::path>& components::movement_component::get_paths(){
     return paths_;
 }
+Vector2 components::movement_component::get_direction_scalar(){
+    return direction_scalar_;
+}
+Vector2 components::movement_component::get_move_speed(){
+    return move_speed_;
+}
 void components::movement_component::append_path(path::path path){
     paths_.push(path);
     return;
+}
+void components::movement_component::clear_paths(){
+    paths_ = {};
+}
+void components::movement_component::finish_path(){
+    if(paths_.empty()){ return; }
+    paths_.pop();
+}
+void components::movement_component::set_direction_scalar(Vector2 direction_scalar){
+    direction_scalar_ = direction_scalar;
 }
 void components::movement_component::set_path(path::path path){
     if(paths_.empty()){
@@ -28,20 +44,4 @@ void components::movement_component::set_path(path::path path){
         clear_paths();
         paths_.push(path);
     }
-}
-void components::movement_component::clear_paths(){
-    paths_ = {};
-}
-void components::movement_component::finish_path(){
-    if(paths_.empty()){ return; }
-    paths_.pop();
-}
-Vector2 components::movement_component::get_move_speed(){
-    return move_speed_;
-}
-Vector2 components::movement_component::get_direction_scalar(){
-    return direction_scalar_;
-}
-void components::movement_component::set_direction_scalar(Vector2 direction_scalar){
-    direction_scalar_ = direction_scalar;
 }

@@ -33,6 +33,11 @@ void hud_systems::hover_system::hover(size_t id){
     event_interface::execute_event(hovered);
     event_interface::execute_event(*play_animation);
 }
+void hud_systems::hover_system::on_removed_hud_element(const events::remove_hud_element& event){
+    if(static_cast<int>(event.get_id()) == hovered_element_id_){
+        unhover();
+    }
+}
 void hud_systems::hover_system::unhover(){
     if(hovered_element_id_ == game_config::empty_entity){ return; }
     events::hover_hud_entity hovered{hovered_element_id_, game_config::empty_entity, pre_hover_position};
@@ -44,9 +49,4 @@ void hud_systems::hover_system::unhover(){
     event_interface::execute_event(hovered);
     event_interface::execute_event(*pause_animation);
     // here is where hte animation changing back should occur 
-}
-void hud_systems::hover_system::on_removed_hud_element(const events::remove_hud_element& event){
-    if(static_cast<int>(event.get_id()) == hovered_element_id_){
-        unhover();
-    }
 }

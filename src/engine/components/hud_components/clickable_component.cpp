@@ -1,10 +1,10 @@
 #include "component.h"
+const components::click_payload& components::clickable_component::get_payload() const{
+    return payload_;
+}
 
 size_t components::clickable_component::get_action() const{
     return action_;
-}
-const components::click_payload& components::clickable_component::get_payload() const{
-    return payload_;
 }
 size_t components::recipe_choice::get_food_id() const{
     return food_id_;

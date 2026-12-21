@@ -7,7 +7,7 @@
 #include "raylib.h"
 namespace factories{
     class button_factory {
-    public:
+    public: // * constructor and op overloads
         static button_factory& get_instance(){
             static button_factory instance;
             return instance;
@@ -18,9 +18,9 @@ namespace factories{
 
         button_factory& operator=(const button_factory& other) = delete;
         button_factory& operator=(button_factory&& other) = delete;
-
+    public: // * methods
         void build_button(size_t kind, size_t id, Vector2 position, size_t subject);
-    private:
+    private: // * constructor
         button_factory()
         :builders_({
             [](size_t id, Vector2 position, size_t) -> void {button_builders::build_move_decoration_button(id, position);},
@@ -36,7 +36,7 @@ namespace factories{
         }){
 
         }
-
+    private: // * methods and fields
         std::array<std::function<void(size_t, Vector2, size_t)>, hud_config::button_kinds_size> builders_;
     };
 }

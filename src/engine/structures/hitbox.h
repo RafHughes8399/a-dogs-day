@@ -8,7 +8,7 @@
 #include "raylib.h"
 namespace hitbox{
     class hitbox{
-        public:
+        public: // * constructor and op overloads
             ~hitbox() = default;
             hitbox(Rectangle box)
             : box_(box), sub_boxes_({}){}
@@ -20,17 +20,13 @@ namespace hitbox{
 
             hitbox& operator=(const hitbox& other) = default;
             hitbox& operator=(hitbox&& other) = default;
-
+        public: // * methods
             bool check_collision(const hitbox& other);
-        
             const Rectangle& get_box() const;
             Rectangle get_sub_box(size_t index);
-        
             std::vector<Rectangle> get_sub_boxes();
             void update(Vector2 new_position);    
-        
-            private:
-
+        private: // * methods and fields
             bool check_collision_box_sub_boxes(const Rectangle& box, const std::vector<Rectangle>& other_boxes);
             bool check_collision_sub_boxes(const std::vector<Rectangle>& boxes, const std::vector<Rectangle> other_boxes);
             Rectangle box_;

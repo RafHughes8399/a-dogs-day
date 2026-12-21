@@ -15,7 +15,7 @@
 #define NINE_SPRITE_COLS NINE_SPRITE_ROWS
 namespace sprite{
     class sprite{
-        public:
+        public: // * constructor and op overloads
             ~sprite() = default;
             sprite(Texture2D texture, float frame_width, float frame_height, float frames, float animations, Vector2 draw_position_offset = Vector2Zero())
                 : animations_(animation_builders::build_uniform_animations(frame_width, frame_height,
@@ -32,26 +32,25 @@ namespace sprite{
             
             sprite& operator=(const sprite& other) = delete;
             sprite& operator=(sprite&& other) = delete;
-
+        public: // * methods
             animation::animation& get_animation();
             animation::animation& get_animation(size_t index);
+            const Texture2D& get_texture();
             size_t get_animation_index() const;
             size_t num_animations() const;
-            void set_animation(size_t index);
-
-            const Texture2D& get_texture();
             Vector2 get_draw_position_offset() const;
             void render(Vector2 position, int frame, Vector2 scale = Vector2One(), float rotation = 0.0f, Color tint = WHITE);
-        private:
+            void set_animation(size_t index);
+        private: // * methods and fields
+            size_t animation_index_ = 0;
             // has the texture
             // and the animation
             std::vector<animation::animation> animations_;
-            size_t animation_index_ = 0;
             const Texture2D sprite_texture_;
             Vector2 draw_position_offset_;
     };
     class nine_sprite {
-    public:
+    public: // * constructor and op overloads
         ~nine_sprite() = default;
         nine_sprite(Rectangle frame, Color tint, float corner_scale = 1.0f);
         nine_sprite(const nine_sprite& other) = default;
@@ -59,9 +58,8 @@ namespace sprite{
     
         nine_sprite& operator=(const nine_sprite& other) = delete;
         nine_sprite& operator=(nine_sprite&& other) = delete;
-
+    public: // * methods
         void render(Vector2 position, int frame);
-
 #ifdef DOG_DAYS_TESTING
         Rectangle get_frame() const{
             return frame_;
@@ -76,18 +74,18 @@ namespace sprite{
             return corner_scale_;
         }
 #endif
-    private:
-        sprite corner_piece_;
-        sprite centre_piece_;
-        sprite vertical_piece_;
-        sprite horizontal_piece_;
-        Rectangle frame_;
+    private: // * methods and fields
         [[maybe_unused]] Color tint_;
-        Vector2 scale_;
         float corner_scale_;
+        Rectangle frame_;
+        sprite centre_piece_;
+        sprite corner_piece_;
+        sprite horizontal_piece_;
+        sprite vertical_piece_;
+        Vector2 scale_;
     };
     class spriteset{
-        public:
+        public: // * constructor and op overloads
             ~spriteset() = default;
             spriteset(std::vector<sprite>& sprites, size_t index = 0)
             : current_(index), sprites_(sprites){}
@@ -100,14 +98,13 @@ namespace sprite{
             sprite& operator[](size_t index){
                 return sprites_[index];
             }
-            
+        public: // * methods
             size_t index();
             sprite& get_sprite();
             std::vector<sprite>& get_sprites();
-            
-            void set_index(size_t index);
             void render(Vector2 position, int frame);
-        private:
+            void set_index(size_t index);
+        private: // * methods and fields
             [[maybe_unused]] Color tint_;
             size_t current_;
             std::vector<sprite> sprites_;

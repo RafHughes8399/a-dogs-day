@@ -26,8 +26,15 @@ void debug::logger::active::render(logger& logger){
     logger.render_messages();
 }
 
+void debug::logger::on_debug_log_event(const events::debug_log& event){
+    add_message(event.get_message());
+}
+
 void debug::logger::render(){
     state_->render(*this);
+}
+void debug::logger::set_frame(int frame){
+    frame_ = frame;
 }
 
 void debug::logger::toggle(){
@@ -39,12 +46,21 @@ void debug::logger::toggle(){
     }
     active_ = not active_;
 }
-void debug::logger::set_frame(int frame){
-    frame_ = frame;
+
+size_t debug::logger::get_num_log_files(){
+    auto files = std::filesystem::directory_iterator(debug_logger_config::log_directory);
+    return static_cast<size_t>(std::distance(std::filesystem::begin(files), std::filesystem::end(files)));
 }
 
-void debug::logger::on_debug_log_event(const events::debug_log& event){
-    add_message(event.get_message());
+std::filesystem::path debug::logger::get_log_file_path(){
+    std::filesystem::create_directories(debug_logger_config::log_directory);
+    auto run = get_num_log_files();
+    std::filesystem::path path;
+    do{
+        ++run;
+        path = std::filesystem::path(debug_logger_config::log_directory) / ("debug_run_" + std::to_string(run) + ".txt");
+    } while(std::filesystem::exists(path));
+    return path;
 }
 
 
@@ -107,20 +123,4 @@ void debug::logger::render_messages(){
             debug_logger_config::text);
         ++line_index;
     }
-}
-
-size_t debug::logger::get_num_log_files(){
-    auto files = std::filesystem::directory_iterator(debug_logger_config::log_directory);
-    return static_cast<size_t>(std::distance(std::filesystem::begin(files), std::filesystem::end(files)));
-}
-
-std::filesystem::path debug::logger::get_log_file_path(){
-    std::filesystem::create_directories(debug_logger_config::log_directory);
-    auto run = get_num_log_files();
-    std::filesystem::path path;
-    do{
-        ++run;
-        path = std::filesystem::path(debug_logger_config::log_directory) / ("debug_run_" + std::to_string(run) + ".txt");
-    } while(std::filesystem::exists(path));
-    return path;
 }

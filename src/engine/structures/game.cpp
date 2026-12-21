@@ -12,6 +12,12 @@
 Camera2D& game::game::get_camera(){
     return rendering_.get_camera();
 }
+
+void game::game::debug(float delta){
+    (void) delta;
+    debug::logger::get_instance().render();
+    return;
+}
 void game::game::init(){
     // toggle subscribes the log handler, so it has to come first or every step
     // below logs into nothing
@@ -141,6 +147,15 @@ void game::game::init(){
     return;
 }
 
+void game::game::render(float delta){
+    (void) delta;
+    rendering_.render(frame_count_);
+    hud_.render(frame_count_);
+    rendering_.render_cursor(frame_count_);
+    DrawFPS(25, 25);
+    return;
+}
+
 void game::game::update(float delta){
     debug::logger::get_instance().set_frame(frame_count_);
     events::global_dispatcher_.process_events(delta);
@@ -162,20 +177,5 @@ void game::game::update(float delta){
     if(frame_count_ == game_config::twenty_seconds){
         frame_count_ = 0;
     }
-    return;
-}
-
-void game::game::render(float delta){
-    (void) delta;
-    rendering_.render(frame_count_);
-    hud_.render(frame_count_);
-    rendering_.render_cursor(frame_count_);
-    DrawFPS(25, 25);
-    return;
-}
-
-void game::game::debug(float delta){
-    (void) delta;
-    debug::logger::get_instance().render();
     return;
 }

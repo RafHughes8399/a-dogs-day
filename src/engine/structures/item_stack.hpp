@@ -9,7 +9,7 @@
 #define STACK_LIMIT 64 // because [unint8] 
 namespace item_stack{
     class item_stack{
-        public:
+        public: // * constructor and op overloads
             ~item_stack() = default;
             item_stack()
             :items_({}) {}
@@ -28,20 +28,19 @@ namespace item_stack{
 
             item_stack& operator=(const item_stack& other) = default;
             item_stack& operator=(item_stack&& other) = default;
-
-            // size is the number of item objects - does not consider count 
-            size_t size() const;
-            // total is the number of total items - does consider count
-            size_t total() const;
+        public: // * methods
             bool empty() const;
             items::food_item& head();
-            void pop();
-            void push(size_t item_id);
-
+            // size is the number of item objects - does not consider count 
+            size_t size() const;
             // * is a stack so these two only interact with the head of the list
             size_t take();
+            // total is the number of total items - does consider count
+            size_t total() const;
             void place(size_t item_id);
-        private:
+            void pop();
+            void push(size_t item_id);
+        private: // * methods and fields
             std::vector<items::food_item> items_;
     };
 }

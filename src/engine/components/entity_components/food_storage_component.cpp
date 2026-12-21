@@ -3,11 +3,11 @@
 bool components::food_storage_component::empty() const{
     return items_.empty();
 }
-size_t components::food_storage_component::size() const{
-    return items_.size();
-}
 items::food_item& components::food_storage_component::head(){
     return items_.head();
+}
+size_t components::food_storage_component::size() const{
+    return items_.size();
 }
 size_t components::food_storage_component::take(){
     auto& h = head();

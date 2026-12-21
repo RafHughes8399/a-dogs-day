@@ -22,7 +22,7 @@ namespace{
     }
 
     class collision_component_guard{
-        public:
+        public: // * constructor and op overloads
             collision_component_guard(){ component_helpers::clear_all_components(); }
             ~collision_component_guard(){ component_helpers::clear_all_components(); }
             collision_component_guard(const collision_component_guard&) = delete;

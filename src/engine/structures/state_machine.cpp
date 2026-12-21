@@ -13,6 +13,9 @@ state::state& state_machine::node::get_state(){
 const std::vector<state_machine::edge>& state_machine::node::get_edges() const{
     return edges_;
 }
+bool state_machine::state_machine::can_transition(int transition) const{
+    return destination_of(transition).has_value();
+}
 
 size_t state_machine::state_machine::current() const{
     return current_;
@@ -23,19 +26,6 @@ size_t state_machine::state_machine::num_states() const{
 state::state* state_machine::state_machine::get_current_state(){
     if(current_ >= graph_.size()){ return nullptr; }
     return &graph_[current_].get_state();
-}
-std::optional<size_t> state_machine::state_machine::destination_of(int transition) const{
-    if(current_ >= graph_.size()){ return std::nullopt; }
-
-    for(const auto& edge : graph_[current_].get_edges()){
-        if(edge.get_transition() == transition and edge.get_destination() < graph_.size()){
-            return edge.get_destination();
-        }
-    }
-    return std::nullopt;
-}
-bool state_machine::state_machine::can_transition(int transition) const{
-    return destination_of(transition).has_value();
 }
 void state_machine::state_machine::transition(size_t entity, int transition,
     std::optional<size_t> payload){
@@ -53,3 +43,13 @@ void state_machine::state_machine::update(size_t entity, float delta){
 
 
 
+std::optional<size_t> state_machine::state_machine::destination_of(int transition) const{
+    if(current_ >= graph_.size()){ return std::nullopt; }
+
+    for(const auto& edge : graph_[current_].get_edges()){
+        if(edge.get_transition() == transition and edge.get_destination() < graph_.size()){
+            return edge.get_destination();
+        }
+    }
+    return std::nullopt;
+}

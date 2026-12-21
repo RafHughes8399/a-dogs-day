@@ -1,25 +1,6 @@
 #include "hitbox.h"
 #include "config/config.h"
 #include <algorithm>
-// ----------------------- hitbox ----------------------- //
-bool hitbox::hitbox::check_collision_box_sub_boxes(const Rectangle& box, const std::vector<Rectangle>& other_boxes){
-    for(auto & other_box : other_boxes){
-        if(CheckCollisionRecs(box, other_box)) {return true;}
-    }
-    return false;
-}
-bool hitbox::hitbox::check_collision_sub_boxes(const std::vector<Rectangle>& boxes, const std::vector<Rectangle> other_boxes){
-    // yes this is n^2 but entities won't have more than like 4 sub boxes at most so its chill
-    // the input size will never become unruly 
-    for(auto & this_box : boxes){
-        for(auto & other_box : other_boxes){
-            if(CheckCollisionRecs(this_box, other_box)){
-                return true;
-            } 
-        }
-    }
-    return false;
-}
 bool hitbox::hitbox::check_collision(const hitbox& other){
     // compare frames
     if(CheckCollisionRecs(box_, other.box_)){
@@ -62,4 +43,23 @@ void hitbox::hitbox::update(Vector2 new_position){
         sub_box.x = new_position.x;
         sub_box.y = new_position.y;
     });
+}
+// ----------------------- hitbox ----------------------- //
+bool hitbox::hitbox::check_collision_box_sub_boxes(const Rectangle& box, const std::vector<Rectangle>& other_boxes){
+    for(auto & other_box : other_boxes){
+        if(CheckCollisionRecs(box, other_box)) {return true;}
+    }
+    return false;
+}
+bool hitbox::hitbox::check_collision_sub_boxes(const std::vector<Rectangle>& boxes, const std::vector<Rectangle> other_boxes){
+    // yes this is n^2 but entities won't have more than like 4 sub boxes at most so its chill
+    // the input size will never become unruly 
+    for(auto & this_box : boxes){
+        for(auto & other_box : other_boxes){
+            if(CheckCollisionRecs(this_box, other_box)){
+                return true;
+            } 
+        }
+    }
+    return false;
 }

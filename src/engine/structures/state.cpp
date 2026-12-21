@@ -6,12 +6,12 @@
 #include "events.h"
 #include "events_interface.h"
 #include <string>
+size_t state::state::get_animation() const{
+    return animation_;
+}
 
 size_t state::state::get_state_id() const{
     return state_id_;
-}
-size_t state::state::get_animation() const{
-    return animation_;
 }
 void state::state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
     (void) entity;
@@ -45,13 +45,8 @@ void state::interacting_state::update(size_t entity, float delta){
     (void) entity;
     (void) delta;
 }
-
-void state::carrying_state::update(size_t entity, float delta){
-    (void) entity;
-    (void) delta;
-    // need some way to track the previous position
-    // 
-
+std::optional<size_t> state::carrying_state::get_carried_item() const{
+    return carried_item_;
 }
 void state::carrying_state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
     (void) entity;
@@ -65,8 +60,21 @@ void state::carrying_state::transitioning_to(size_t entity){
     (void) entity;
     carried_item_ = std::nullopt;
 }
-std::optional<size_t> state::carrying_state::get_carried_item() const{
-    return carried_item_;
+
+void state::carrying_state::update(size_t entity, float delta){
+    (void) entity;
+    (void) delta;
+    // need some way to track the previous position
+    // 
+
+}
+int state::eating_state::get_elapsed() const{
+    return elapsed_;
+}
+void state::eating_state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
+    (void) entity;
+    (void) payload;
+    elapsed_ = 0;
 }
 
 void state::eating_state::update(size_t entity, float delta){
@@ -81,23 +89,14 @@ void state::eating_state::update(size_t entity, float delta){
         event_interface::queue_event(event);
     }
 }
-void state::eating_state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
+void state::station_active_state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
     (void) entity;
     (void) payload;
-    elapsed_ = 0;
-}
-int state::eating_state::get_elapsed() const{
-    return elapsed_;
-}
-void state::station_active_state::update(size_t entity, float delta){
+}void state::station_active_state::update(size_t entity, float delta){
     auto* recipes = component_managers::entity_recipes_manager_.get_component(entity);
     if(not recipes or recipes->get_recipes().empty()){
         debug::log("[station_active_state::update] station: " + std::to_string(entity) + " - no recipes component, nothing to cook");
         return;
     }
     recipes->get_selected_recipe().cook(delta);
-}
-void state::station_active_state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
-    (void) entity;
-    (void) payload;
 }

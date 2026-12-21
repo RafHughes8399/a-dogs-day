@@ -5,10 +5,10 @@
 
 namespace events{
     class camera_moved : public event{
-    public:
+    public: // * constructor and op overloads
         camera_moved()
         :event(ids::camera_moved_id){}
-
+    public: // * methods
         static int get_static_type(){
             return ids::camera_moved_id;
         }

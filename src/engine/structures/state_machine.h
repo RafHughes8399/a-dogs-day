@@ -18,7 +18,7 @@
 
 namespace state_machine{
     class edge{
-        public:
+        public: // * constructor and op overloads
             ~edge() = default;
             edge(int transition, size_t destination)
             : transition_(transition), destination_(destination){}
@@ -27,16 +27,16 @@ namespace state_machine{
 
             edge& operator=(const edge& other) = default;
             edge& operator=(edge&& other) = default;
-
+        public: // * methods
             int get_transition() const;
             size_t get_destination() const;
-        private:
+        private: // * methods and fields
             int transition_;
             size_t destination_;
     };
 
     class node{
-        public:
+        public: // * constructor and op overloads
             ~node() = default;
             node(std::unique_ptr<state::state> node_state, std::vector<edge> edges)
             : state_(std::move(node_state)), edges_(std::move(edges)){}
@@ -45,10 +45,10 @@ namespace state_machine{
 
             node& operator=(const node& other) = delete;
             node& operator=(node&& other) = default;
-
-            state::state& get_state();
+        public: // * methods
             const std::vector<edge>& get_edges() const;
-        private:
+            state::state& get_state();
+        private: // * methods and fields
             std::unique_ptr<state::state> state_;
             std::vector<edge> edges_;
     };
@@ -56,7 +56,7 @@ namespace state_machine{
     using graph = std::vector<node>;
 
     class state_machine{
-        public:
+        public: // * constructor and op overloads
             ~state_machine() = default;
             state_machine()
             : graph_(), current_(0){}
@@ -67,17 +67,16 @@ namespace state_machine{
 
             state_machine& operator=(const state_machine& other) = delete;
             state_machine& operator=(state_machine&& other) = default;
-
+        public: // * methods
+            bool can_transition(int transition) const;
             size_t current() const;
             size_t num_states() const;
             state::state* get_current_state();
-            bool can_transition(int transition) const;
             void transition(size_t entity, int transition,
                 std::optional<size_t> payload = std::nullopt);
             void update(size_t entity, float delta);
-        private:
+        private: // * methods and fields
             std::optional<size_t> destination_of(int transition) const;
-
             graph graph_;
             size_t current_;
     };

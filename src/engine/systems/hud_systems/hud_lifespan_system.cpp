@@ -7,11 +7,20 @@
 #include "component_helpers.hpp"
 #include "hud_element_builders.hpp"
 #include <raylib.h>
-
-size_t hud_systems::hud_lifespan_system::create_menu_page(std::function<void(size_t)> build){
+size_t hud_systems::hud_lifespan_system::create_element(size_t owner, std::function<void(size_t)> build){
+    if(component_managers::hud_manager_.get_component(owner) == nullptr){
+        return static_cast<size_t>(game_config::empty_entity);
+    }
     auto id = systems::entity_lifespan_system::get_instance().next_id();
     build(id);
+    component_helpers::add_hud_owner_component(id, owner);
+    component_managers::hud_manager_.get_component(owner)->add_element(id);
+    events::create_hud_element created{id, owner};
+    event_interface::execute_event(created);
     return id;
+}
+size_t hud_systems::hud_lifespan_system::create_inventory_head(size_t category){
+    return create_inventory_menu(category);
 }
 size_t hud_systems::hud_lifespan_system::create_inventory_menu(size_t category){
     auto frame = hud_config::inventory_page_frame;
@@ -26,9 +35,6 @@ size_t hud_systems::hud_lifespan_system::create_inventory_menu(size_t category){
             Vector2Add(anchor, offset), slot);
     }
     return root;
-}
-size_t hud_systems::hud_lifespan_system::create_inventory_head(size_t category){
-    return create_inventory_menu(category);
 }
 size_t hud_systems::hud_lifespan_system::create_inventory_tail(size_t previous_tail, size_t category){
     size_t menu_id = create_inventory_menu(category);
@@ -51,13 +57,11 @@ size_t hud_systems::hud_lifespan_system::create_inventory_tail(size_t previous_t
         + ", storage on new page: " + std::to_string(component_managers::hud_inventory_storage_manager_.get_component(menu_id) != nullptr));
     return menu_id;
 }
-size_t hud_systems::hud_lifespan_system::create_shop_menu(){
-    auto frame = hud_config::shop_page_frame;
-    auto anchor = GetScreenToWorld2D(Vector2{hud_config::shop_page_frame.x, hud_config::shop_page_frame.y}, systems::rendering_system::get_instance().get_camera());
-    auto root = create_menu_page([frame, anchor](size_t id) -> void { page_builders::build_shop_menu(id, frame, anchor); });
 
-    systems::menu_navigation_system::get_instance().add_root(menus::menu_ids::shop, root);
-    return root;
+size_t hud_systems::hud_lifespan_system::create_menu_page(std::function<void(size_t)> build){
+    auto id = systems::entity_lifespan_system::get_instance().next_id();
+    build(id);
+    return id;
 }
 size_t hud_systems::hud_lifespan_system::create_quest_menu(){
     auto frame = hud_config::quest_page_frame;
@@ -67,27 +71,23 @@ size_t hud_systems::hud_lifespan_system::create_quest_menu(){
     systems::menu_navigation_system::get_instance().add_root(menus::menu_ids::quest, root);
     return root;
 }
+size_t hud_systems::hud_lifespan_system::create_recipe_icon(size_t owner, Vector2 position, components::recipes_component* recipes){
+    return create_element(owner,
+        [position, recipes](size_t id){ icon_builders::build_recipe_icon(id, position, recipes); });
+}
+size_t hud_systems::hud_lifespan_system::create_shop_menu(){
+    auto frame = hud_config::shop_page_frame;
+    auto anchor = GetScreenToWorld2D(Vector2{hud_config::shop_page_frame.x, hud_config::shop_page_frame.y}, systems::rendering_system::get_instance().get_camera());
+    auto root = create_menu_page([frame, anchor](size_t id) -> void { page_builders::build_shop_menu(id, frame, anchor); });
+
+    systems::menu_navigation_system::get_instance().add_root(menus::menu_ids::shop, root);
+    return root;
+}
 std::optional<size_t> hud_systems::hud_lifespan_system::request_button(size_t owner, size_t kind, Vector2 position, size_t subject){
     queries::create_hud_button_query query(owner, kind, position, subject);
     auto id = queries::query_value<size_t>(query_interface::execute_query(query));
     if(not id or *id == static_cast<size_t>(game_config::empty_entity)){ return std::nullopt; }
     return id;
-}
-size_t hud_systems::hud_lifespan_system::create_element(size_t owner, std::function<void(size_t)> build){
-    if(component_managers::hud_manager_.get_component(owner) == nullptr){
-        return static_cast<size_t>(game_config::empty_entity);
-    }
-    auto id = systems::entity_lifespan_system::get_instance().next_id();
-    build(id);
-    component_helpers::add_hud_owner_component(id, owner);
-    component_managers::hud_manager_.get_component(owner)->add_element(id);
-    events::create_hud_element created{id, owner};
-    event_interface::execute_event(created);
-    return id;
-}
-size_t hud_systems::hud_lifespan_system::create_recipe_icon(size_t owner, Vector2 position, components::recipes_component* recipes){
-    return create_element(owner,
-        [position, recipes](size_t id){ icon_builders::build_recipe_icon(id, position, recipes); });
 }
 void hud_systems::hud_lifespan_system::destroy_element(size_t hud_id){
     auto* owner_component = component_managers::hud_owner_manager_.get_component(hud_id);

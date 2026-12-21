@@ -11,10 +11,10 @@ namespace path{
         append = 1
     };
     class path{
-        public:
+        public: // * constructor and op overloads
             ~path() = default;
             path(Vector2 source, Vector2 destination, std::vector<Vector2> positions, std::optional<size_t> destination_entity = std::nullopt)
-            : source_(source), destination_(destination), positions_(positions), destination_entity_(destination_entity){}
+            : destination_entity_(destination_entity), positions_(positions), destination_(destination), source_(source){}
 
             path(const path& other) =default;
             path(path&& other) = default;
@@ -26,13 +26,14 @@ namespace path{
                 return Vector2Equals(a.source_, b.source_) and Vector2Equals(a.destination_, b.destination_) and 
                     a.positions_ == b.positions_ and a.destination_entity_ == b.destination_entity_;
             }
-            Vector2 get_source();
-            Vector2 get_destination();
-            std::optional<size_t> get_destination_entity();
-            Vector2 get_next_position();
+        public: // * methods
             bool is_path_complete();
-            void advance();
             bool is_paused();
+            std::optional<size_t> get_destination_entity();
+            Vector2 get_destination();
+            Vector2 get_next_position();
+            Vector2 get_source();
+            void advance();
             void pause();
             void resume();
 #ifdef DOG_DAYS_TESTING
@@ -40,12 +41,12 @@ namespace path{
                 return positions_;
             }
 #endif
-        private:
-            Vector2 source_;
-            Vector2 destination_;
-            std::vector<Vector2> positions_;
-            std::optional<size_t> destination_entity_;
+        private: // * methods and fields
             bool paused_ = false; 
+            std::optional<size_t> destination_entity_;
+            std::vector<Vector2> positions_;
+            Vector2 destination_;
+            Vector2 source_;
     };
     path build_path(Vector2 source, Vector2 destination, std::vector<Vector2> positions, std::optional<size_t> destination_entity = std::nullopt);
     void recalculate_path(Vector2 source, Vector2 destintion, std::vector<Vector2> positions, std::optional<size_t> destination_entity = std::nullopt);

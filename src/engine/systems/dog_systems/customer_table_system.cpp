@@ -19,37 +19,14 @@ namespace {
         return raglib::vector_to_string(position->get_position());
     }
 }
-void dbs::customer_table_system::register_customer(size_t id){
-    customers_.push_back(id);
-}
-void dbs::customer_table_system::unregister_customer(size_t id){
-    customers_.erase(std::remove(customers_.begin(), customers_.end(), id), customers_.end());
-    release_table_of(id);
-}
-void dbs::customer_table_system::register_table(size_t id){
-    tables_.push_back(registered_table(id));
-}
-void dbs::customer_table_system::unregister_table(size_t id){
-    std::erase_if(tables_, [id](const registered_table& table) -> bool { return table.id() == id; });
-}
-void dbs::customer_table_system::reserve_table(size_t table_id, size_t customer_id){
-    for(auto& table : tables_){
-        if(table.id() == table_id){ table.reserve_for(customer_id); }
-    }
-}
-void dbs::customer_table_system::release_table_of(size_t customer_id){
-    for(auto& table : tables_){
-        if(table.customer() == customer_id){ table.release(); }
-    }
+bool dbs::customer_table_system::free_tables(){
+    return pick_table() != game_config::empty_entity;
 }
 bool dbs::customer_table_system::holds_reservation(size_t customer_id) const{
     return std::ranges::any_of(tables_, [customer_id](const registered_table& table) -> bool {
         return table.customer() == customer_id;
     });
 }             
-bool dbs::customer_table_system::free_tables(){
-    return pick_table() != game_config::empty_entity;
-}
 int dbs::customer_table_system::pick_customer(){
     for(auto customer : customers_){
         if(holds_reservation(customer)){ continue; }
@@ -68,6 +45,16 @@ int dbs::customer_table_system::pick_table(){
     }
     return game_config::empty_entity;
 }
+std::optional<size_t> dbs::customer_table_system::customer_at(size_t table_id){
+    auto* interactable = component_managers::entity_interactable_manager_.get_component(table_id);
+    if(interactable == nullptr){ return std::nullopt; }
+    for(auto slot : interactable->get_interactors()){
+        if(slot.has_value() and std::ranges::find(customers_, slot.value()) != customers_.end()){
+            return slot.value();
+        }
+    }
+    return std::nullopt;
+}
 
 void dbs::customer_table_system::create_customer_dog(){
     if(time_since_dog_ >= dog_config::customer_spawn_interval){
@@ -79,6 +66,23 @@ void dbs::customer_table_system::create_customer_dog(){
             + ", tracked customers: " + std::to_string(customers_.size()));
     }
 }
+
+void dbs::customer_table_system::customer_cleanup(){
+    std::vector<size_t> departed;
+    for(auto customer : customers_){
+        // * a customer holding a table has arrived somewhere on purpose - an
+        // * empty path queue means seated, not finished
+        auto interactor = component_managers::entity_interactor_manager_.get_component(customer);
+        if(interactor and interactor->is_interacting()){ continue; }
+        auto movement = component_managers::entity_movement_manager_.get_component(customer);
+        if(movement and movement->get_paths().empty()){
+            departed.push_back(customer);
+        }
+    }
+    for(auto id : departed){
+        destroy_customer_dog(id);
+    }
+}
 void dbs::customer_table_system::destroy_customer_dog(size_t id){
     // ? would i need a more specific remove, or should the generic be fine ?
     debug::log("[customer_table_system::destroy_customer_dog, removing customer] id: "
@@ -88,6 +92,41 @@ void dbs::customer_table_system::destroy_customer_dog(size_t id){
     systems::entity_lifespan_system::get_instance().destroy_customer_dog(id);
     std::erase_if(customers_,  [id](auto customer) -> bool {return customer == id;});
     release_table_of(id);
+}
+
+void dbs::customer_table_system::on_customer_finished_meal(const events::customer_finished_meal& event){
+    auto customer = event.get_customer_id();
+    send_customer_to_exit(customer);
+}
+void dbs::customer_table_system::on_order_served(const events::order_served& event){
+    auto customer = customer_at(event.get_table_id());
+    if(not customer.has_value()){ return; }
+    systems::state_machine_system::get_instance().transition(customer.value(), dog_config::order_served);
+}
+void dbs::customer_table_system::register_customer(size_t id){
+    customers_.push_back(id);
+}
+void dbs::customer_table_system::register_table(size_t id){
+    tables_.push_back(registered_table(id));
+}
+void dbs::customer_table_system::release_table_of(size_t customer_id){
+    for(auto& table : tables_){
+        if(table.customer() == customer_id){ table.release(); }
+    }
+}
+void dbs::customer_table_system::reserve_table(size_t table_id, size_t customer_id){
+    for(auto& table : tables_){
+        if(table.id() == table_id){ table.reserve_for(customer_id); }
+    }
+}
+void dbs::customer_table_system::send_customer_to_exit(size_t customer_id){
+    std::unique_ptr<events::event> create_path_event = std::make_unique<events::create_path_to>(
+        customer_id,
+        cafe_config::cafe_exit,
+        path::replace,
+        std::vector<Vector2>{cafe_config::cafe_entrance}
+    );
+    event_interface::queue_event(create_path_event);
 }
 
 void dbs::customer_table_system::send_customer_to_table(){
@@ -114,51 +153,12 @@ void dbs::customer_table_system::send_customer_to_table(){
         std::vector<Vector2>{cafe_config::cafe_entrance}};
     event_interface::execute_event(create_path_event);
 }
-void dbs::customer_table_system::send_customer_to_exit(size_t customer_id){
-    std::unique_ptr<events::event> create_path_event = std::make_unique<events::create_path_to>(
-        customer_id,
-        cafe_config::cafe_exit,
-        path::replace,
-        std::vector<Vector2>{cafe_config::cafe_entrance}
-    );
-    event_interface::queue_event(create_path_event);
+void dbs::customer_table_system::unregister_customer(size_t id){
+    customers_.erase(std::remove(customers_.begin(), customers_.end(), id), customers_.end());
+    release_table_of(id);
 }
-std::optional<size_t> dbs::customer_table_system::customer_at(size_t table_id){
-    auto* interactable = component_managers::entity_interactable_manager_.get_component(table_id);
-    if(interactable == nullptr){ return std::nullopt; }
-    for(auto slot : interactable->get_interactors()){
-        if(slot.has_value() and std::ranges::find(customers_, slot.value()) != customers_.end()){
-            return slot.value();
-        }
-    }
-    return std::nullopt;
-}
-void dbs::customer_table_system::on_order_served(const events::order_served& event){
-    auto customer = customer_at(event.get_table_id());
-    if(not customer.has_value()){ return; }
-    systems::state_machine_system::get_instance().transition(customer.value(), dog_config::order_served);
-}
-
-void dbs::customer_table_system::on_customer_finished_meal(const events::customer_finished_meal& event){
-    auto customer = event.get_customer_id();
-    send_customer_to_exit(customer);
-}
-
-void dbs::customer_table_system::customer_cleanup(){
-    std::vector<size_t> departed;
-    for(auto customer : customers_){
-        // * a customer holding a table has arrived somewhere on purpose - an
-        // * empty path queue means seated, not finished
-        auto interactor = component_managers::entity_interactor_manager_.get_component(customer);
-        if(interactor and interactor->is_interacting()){ continue; }
-        auto movement = component_managers::entity_movement_manager_.get_component(customer);
-        if(movement and movement->get_paths().empty()){
-            departed.push_back(customer);
-        }
-    }
-    for(auto id : departed){
-        destroy_customer_dog(id);
-    }
+void dbs::customer_table_system::unregister_table(size_t id){
+    std::erase_if(tables_, [id](const registered_table& table) -> bool { return table.id() == id; });
 }
 
 void dbs::customer_table_system::update(float delta){

@@ -18,11 +18,11 @@ namespace{
     }
 
     class recorder{
-    public:
+    public: // * methods and fields
+        size_t calls() const{ return interactors_.size(); }
         std::vector<size_t> interactors_;
         std::vector<size_t> interactees_;
         std::vector<float> deltas_;
-        size_t calls() const{ return interactors_.size(); }
     };
 
     std::function<void(size_t, size_t, float)> record_into(recorder& log){

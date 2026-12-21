@@ -79,62 +79,59 @@ namespace events{
 		size
 	};
 	class event{
-
-		public:
+		public: // * constructor and op overloads
 			virtual ~event() = default;
 			event(int id, float delay=0.0f)
-			: handled_(false), type_(id), delay_(delay){}
+			: handled_(false), delay_(delay), type_(id){}
 
 			event(event&& other) = default;
 			event& operator=(event&& other) = delete;
-
+		public: // * methods
 			bool is_handled(){
 				return handled_;
-			}
-			int get_type() const{
-					return type_;
 			}
 			bool update_delay(float delta){
 				delay_ = std::max(0.0f, delay_ - delta);
 				return delay_ <= 0.0f;
 			}
-			protected:
+			int get_type() const{
+					return type_;
+			}
+		protected: // * methods and fields
 			bool handled_ = false;
-			const int type_;
 			float delay_; // potential execution delay for the event, i.e an event
 			// can take palce 10s after another,
+			const int type_;
 	};
 
 	class empty_event : public event{
-		public:
+		public: // * constructor and op overloads
 			empty_event()
 			:event(ids::empty){}
-
+		public: // * methods
 			static int get_static_type(){
 				return ids::empty;
 			}
-		private:
 	};
 	// when the player levels up, main listeners are shop items to check if the level requirement
 	// is met to purhcase
 	// and in future to play level up hud animations
 	class level_up: public event{
-		public:
-
+		public: // * constructor and op overloads
 			level_up(int new_level)
 			:event(ids::lvl_up), new_level_(new_level){}
-
-			static int get_static_type(){
-				return ids::lvl_up;
-			}
+		public: // * methods
 			int get_new_level() const {
 				return new_level_;
 			}
-		private:
+			static int get_static_type(){
+				return ids::lvl_up;
+			}
+		private: // * methods and fields
 			const int new_level_;
 	};
 	class event_handler_interface{
-		public:
+		public: // * constructor and op overloads
 		virtual ~event_handler_interface() = default;
 		event_handler_interface() = default;
 		event_handler_interface(const event_handler_interface& other) = default;
@@ -142,24 +139,25 @@ namespace events{
 
 		event_handler_interface& operator=(const event_handler_interface& other) = delete;
 		event_handler_interface& operator=(event_handler_interface&& other) = delete;
-		void execute(const event& e){
-			call_event(e);
-		}
+		public: // * methods
 		virtual int get_type() const = 0;
 		// identity, not type - unsubscribing one handler must not take out every
 		// other listener for the same event
 		virtual size_t get_handler_id() const = 0;
-		private:
+		void execute(const event& e){
+			call_event(e);
+		}
+		private: // * methods and fields
 		virtual void call_event(const event& e) = 0;
 
 	};
 
 	template<typename E> // E for event
 	class event_handler : public event_handler_interface{
-	public:
+	public: // * constructor and op overloads
 		~event_handler() override = default;
 		event_handler(std::function<void(const E& e)> handle)
-			: handler_(handle), handler_type_(E::get_static_type()), handler_id_(next_handler_id_++){
+			: handler_type_(E::get_static_type()), handler_id_(next_handler_id_++), handler_(handle){
 			}
 
 		event_handler(const event_handler& other) = default;
@@ -167,7 +165,18 @@ namespace events{
 
 		event_handler& operator=(const event_handler& other) = delete;
 		event_handler& operator=(event_handler&& other) = default;
-
+		bool operator==(const event_handler& other){
+			return handler_type_ == other.handler_type_;
+		}
+	public: // * methods
+		int get_type() const override{
+			return handler_type_;
+		}
+		// copies keep the id - subscribe() stores a copy, and unsubscribe has to
+		// be able to find that copy from the original
+		size_t get_handler_id() const override{
+			return handler_id_;
+		}
 		void call_event(const event& e) override{
 			// check if event and handler template match, because you're doing a static
 			// cast
@@ -177,41 +186,29 @@ namespace events{
 			}
 			return;
 		}
-		int get_type() const override{
-			return handler_type_;
-		}
-		// copies keep the id - subscribe() stores a copy, and unsubscribe has to
-		// be able to find that copy from the original
-		size_t get_handler_id() const override{
-			return handler_id_;
-		}
-		bool operator==(const event_handler& other){
-			return handler_type_ == other.handler_type_;
-		}
-	private:
-		inline static size_t next_handler_id_ = 0;
-
-		std::function<void(const E& e)> handler_;
+	private: // * methods and fields
 		const int handler_type_; // this should be an id i think
+		inline static size_t next_handler_id_ = 0;
 		size_t handler_id_;
+		std::function<void(const E& e)> handler_;
 	};
 	// the event
 	// the event handler - tempalted for any event, based on an interface
 	// the dispatcher manages all the listeners for that
 	class event_dispatcher {
-	public:
+	public: // * methods
+		void add_delayed_event(std::unique_ptr<event>& event);
+		void execute_event(const event& event);
+		void process_events(float delta);
+		void queue_event(std::unique_ptr<event>& event);
 		void subscribe(int event_key, std::unique_ptr<event_handler_interface>& handler_value);
 		void unsubscribe(int event_key, size_t handler_id);
-		void execute_event(const event& event);
-		void queue_event(std::unique_ptr<event>& event);
-		void add_delayed_event(std::unique_ptr<event>& event);
-		void process_events(float delta);
-	private:
+	private: // * methods and fields
 		// for storing and processing events
 		std::queue<std::unique_ptr<event>> event_queue_;
-		std::vector<std::unique_ptr<event>> delayed_events_;
 		// pairs an event id with instances of event handlers listening for the event
 		std::unordered_map<int, std::vector<std::unique_ptr<event_handler_interface>>> subscriber_map_;
+		std::vector<std::unique_ptr<event>> delayed_events_;
 	};
 	extern event_dispatcher global_dispatcher_;
 }

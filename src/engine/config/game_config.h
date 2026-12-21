@@ -22,6 +22,7 @@ namespace game_config {
     };
 
     struct input{
+        public: // * methods and fields
         int key_;
         int action_;
     };

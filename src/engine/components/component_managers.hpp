@@ -6,7 +6,7 @@
 namespace component_managers {
     template <typename C> // C for component
 class component_manager {
-public:
+public: // * constructor and op overloads
    ~component_manager() = default;
    component_manager() = default;
    component_manager(const component_manager& other) = default;
@@ -14,27 +14,18 @@ public:
 
    component_manager& operator=(const component_manager& other) = default;
    component_manager& operator=(component_manager&& other) = default;
-
-   // insert_or_assign - operator[] needs a default ctor some components lack
-   void register_component(size_t entity, C component){
-        components_.erase(entity);
-        components_.emplace(entity, std::move(component));
-   }
-   // * only need to unregister components when the entity is removed from the game
-   void unregister_component(size_t entity){
-        components_.erase(entity);
+public: // * methods
+   auto begin(){return components_.begin();}
+   auto cbegin() const {return components_.cbegin();}
+   auto cend() const {return components_.cend();}
+   auto end(){return components_.end();}
+   bool contains(size_t entity) const{
+        return components_.find(entity) != components_.end();
    }
    // get component for an entity
    C* get_component(size_t entity){
         auto component_it = components_.find(entity);
         return component_it != components_.end() ? &component_it->second : nullptr;
-   }
-   auto begin(){return components_.begin();}
-   auto end(){return components_.end();}
-   auto cbegin() const {return components_.cbegin();}
-   auto cend() const {return components_.cend();}
-   bool contains(size_t entity) const{
-        return components_.find(entity) != components_.end();
    }
    size_t size() const{
         return components_.size();
@@ -44,8 +35,16 @@ public:
    void clear(){
         components_.clear();
    }
-   
-private:
+   // insert_or_assign - operator[] needs a default ctor some components lack
+   void register_component(size_t entity, C component){
+        components_.erase(entity);
+        components_.emplace(entity, std::move(component));
+   }
+   // * only need to unregister components when the entity is removed from the game
+   void unregister_component(size_t entity){
+        components_.erase(entity);
+   }
+private: // * methods and fields
     // * one entity to one component. Where an entity needs several of something
     // * (sprites, states) the component itself holds the list - see
     // * renderable_component and state_machine_component.

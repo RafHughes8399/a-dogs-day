@@ -8,7 +8,7 @@
 #include "raylib.h"
 namespace factories{
     class menu_factory {
-    public:
+    public: // * constructor and op overloads
         static menu_factory& get_instance(){
             static menu_factory instance;
             return instance;
@@ -19,10 +19,10 @@ namespace factories{
 
         menu_factory& operator=(const menu_factory& other) = delete;
         menu_factory& operator=(menu_factory&& other) = delete;
-
+    public: // * methods
         bool has_root(size_t menu) const;
         void build_menu(size_t menu, size_t root_id);
-    private:
+    private: // * constructor
         menu_factory()
         :builders_({
             nullptr,
@@ -35,7 +35,7 @@ namespace factories{
         }){
 
         }
-
+    private: // * methods and fields
         std::array<std::function<void(size_t)>, menus::menu_ids_size> builders_;
     };
 }

@@ -24,7 +24,7 @@ namespace {
     // skipped on failure and leak the handler into the next scenario
     template<typename E>
     class listener{
-        public:
+        public: // * constructor and op overloads
             listener(std::function<void(const E&)> on_event)
             : handler_(std::move(on_event)){
                 event_interface::subscribe<E>(handler_);
@@ -36,7 +36,9 @@ namespace {
             listener(listener&&) = delete;
             listener& operator=(const listener&) = delete;
             listener& operator=(listener&&) = delete;
-        private:
+        private: // * methods and fields
+
+            // * handlers *
             events::event_handler<E> handler_;
     };
 

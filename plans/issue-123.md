@@ -60,4 +60,9 @@ at a high level, listen for custoemrs finsihed eating events. then set the custo
 simple enough. the path picking and assigning infra already exists. you're just doing it the other way around
 
 
+
+## Other Cleanup
+
 and while you're at it. fix that food visual offset carrying bug 
+and verify this comment
+>             // TODO (25 / 8 / 26) must listen to table construction and deletion, can create a new event for it and update the builders // TODO and destroyers to emit those events

@@ -43,63 +43,6 @@ void systems::control_input_system::on_item_from_inventory(const events::item_fr
     debug::log("[control_input_system::on_item_from_inventory] control state: placing_from_inventory");
 }
 
-// ---------------- input dispatch ----------------
-void systems::control_input_system::check_inputs(size_t id, std::vector<game_config::input>& controls, float delta){
-    for(auto it = controls.begin(); it != controls.end(); ++it){
-        auto input = (*it).key_;
-        auto action = (*it).action_;
-        switch (action) {
-            case game_config::key_press:
-                if(IsKeyPressed(input)){
-                    // perfform the control that the manager has at the key's index
-                    dispatch(input, action, id, delta);
-                }
-                break;
-            case game_config::key_hold:
-                if(IsKeyDown(input)){
-                    dispatch(input, action, id, delta);
-                }
-                break;
-            case game_config::mouse_press:
-                if(IsMouseButtonPressed(input)){
-                    dispatch(input, action, id, delta);
-                }
-            break;
-            case game_config::mouse_hold:
-                if(IsMouseButtonDown(input)){
-                    dispatch(input, action, id, delta);
-                }
-                break;
-            case game_config::mouse_released:
-                if(IsMouseButtonReleased(input)){
-                    dispatch(input, action, id, delta);
-                }
-                break;
-            case game_config::mouse_up:
-                if(IsMouseButtonUp(input)){
-                    dispatch(input, action, id, delta);
-                }
-                break;
-        }
-    }
-}
-// TODO (15 / 10 / 26) zoom disabled - update no longer calls this. the hud is drawn at a fixed
-// screen size but its hitboxes are world space, so any zoom other than 1 splits them apart
-void systems::control_input_system::check_mouse_scroll(float time_delta){
-    if(not Vector2Equals(GetMouseWheelMoveV(), Vector2Zero())){
-        mouse_scroll(GetMouseWheelMoveV(), time_delta);
-    }
-}
-
-// an entity can hold a binding this system has no action for - that is a scheme
-// that has not been built yet, not an error
-void systems::control_input_system::dispatch(int key, int action, size_t id, float delta){
-    auto& map = control_function_maps_[control_state_];
-    auto control = map.find({key, action});
-    if(control == map.end()){ return; }
-    control->second(id, delta);
-}
-
 void systems::control_input_system::update(float delta){
     // * check key components
     for(auto it = component_managers::entity_control_manager_.begin(); it != component_managers::entity_control_manager_.end(); ++it){
@@ -124,6 +67,10 @@ void systems::control_input_system::update(float delta){
     }
     // * and check for scroll inputs
     // check_mouse_scroll(delta);
+}
+
+void systems::control_input_system::back(){
+    queue_key_press(game_config::key_press_actions::back);
 }
 
 // ------------------------------- control map ------------------------------- //
@@ -187,89 +134,61 @@ void systems::control_input_system::build_control_map(){
     }
 }
 
-// ------------------------------- the actions ------------------------------- //
-
-// ---------------- actions ----------------
-// the menu-opening actions differ only by which action they announce
-void systems::control_input_system::queue_key_press(int key){
-    std::unique_ptr<events::event> key_press = std::make_unique<events::key_press>(key);
-    event_interface::queue_event(key_press);
-}
-
-void systems::control_input_system::back(){
-    queue_key_press(game_config::key_press_actions::back);
-}
-void systems::control_input_system::placing_from_inventory_left_click(size_t id){
-    auto* carrier = component_managers::entity_carrier_manager_.get_component(id);
-    if(not carrier or not carrier->is_carrying()){ return; }
-    auto carried = *carrier->get_carried_entity();
-    auto* carried_position = component_managers::entity_positional_manager_.get_component(carried);
-    if(carried_position == nullptr){ return; }
-    movement_system::get_instance().update_position(carried, snapped_to_grid(carried_position->get_position()));
-    if(not spatial_system::get_instance().can_place_entity(carried, id, GetMousePosition())){ return; }
-    carrier->drop();
-    control_state_ = game_config::default_controls;
-    queue_key_press(game_config::key_press_actions::inventory_open);
-    
-}
-void systems::control_input_system::placing_from_inventory_back(){
-    auto* carrier = cursor_id_ == game_config::empty_entity ? nullptr
-        : component_managers::entity_carrier_manager_.get_component(static_cast<size_t>(cursor_id_));
-    if(carrier != nullptr and carrier->is_carrying()){
-        auto carried = *carrier->get_carried_entity();
-        auto* item = component_managers::entity_item_manager_.get_component(carried);
-        if(item != nullptr){
-            auto ref = item->get_ref();
-            std::unique_ptr<events::event> store_item = std::make_unique<events::store_item>(
-                ref.get_category(), ref.get_id());
-            event_interface::queue_event(store_item);
-            if(ref.get_category() == entity_config::station_category){
-                entity_lifespan_system::get_instance().destroy_station(carried);
-            }
-            else{
-                entity_lifespan_system::get_instance().destroy_decoration(carried);
-            }
+// ---------------- input dispatch ----------------
+void systems::control_input_system::check_inputs(size_t id, std::vector<game_config::input>& controls, float delta){
+    for(auto it = controls.begin(); it != controls.end(); ++it){
+        auto input = (*it).key_;
+        auto action = (*it).action_;
+        switch (action) {
+            case game_config::key_press:
+                if(IsKeyPressed(input)){
+                    // perfform the control that the manager has at the key's index
+                    dispatch(input, action, id, delta);
+                }
+                break;
+            case game_config::key_hold:
+                if(IsKeyDown(input)){
+                    dispatch(input, action, id, delta);
+                }
+                break;
+            case game_config::mouse_press:
+                if(IsMouseButtonPressed(input)){
+                    dispatch(input, action, id, delta);
+                }
+            break;
+            case game_config::mouse_hold:
+                if(IsMouseButtonDown(input)){
+                    dispatch(input, action, id, delta);
+                }
+                break;
+            case game_config::mouse_released:
+                if(IsMouseButtonReleased(input)){
+                    dispatch(input, action, id, delta);
+                }
+                break;
+            case game_config::mouse_up:
+                if(IsMouseButtonUp(input)){
+                    dispatch(input, action, id, delta);
+                }
+                break;
         }
-        else{
-            entity_lifespan_system::get_instance().destroy_decoration(carried);
-        }
-        carrier->drop();
     }
-    control_state_ = game_config::default_controls;
-    menu_navigation_system::get_instance().show(menus::inventory);
-    //queue_key_press(game_config::key_press_actions::inventory_open);
 }
-void systems::control_input_system::open_inventory(){
-    queue_key_press(game_config::key_press_actions::inventory_open);
-}
-void systems::control_input_system::open_map(){
-    queue_key_press(game_config::key_press_actions::map_open);
-}
-void systems::control_input_system::open_menu(){
-    queue_key_press(game_config::key_press_actions::menu_open);
-}
-void systems::control_input_system::open_quests(){
-    queue_key_press(game_config::key_press_actions::quests_open);
-}
-void systems::control_input_system::open_shop(){
-    queue_key_press(game_config::key_press_actions::shop_open);
-}
-void systems::control_input_system::toggle_debug_logger(){
-    debug::logger::get_instance().toggle();
+// TODO (15 / 10 / 26) zoom disabled - update no longer calls this. the hud is drawn at a fixed
+// screen size but its hitboxes are world space, so any zoom other than 1 splits them apart
+void systems::control_input_system::check_mouse_scroll(float time_delta){
+    if(not Vector2Equals(GetMouseWheelMoveV(), Vector2Zero())){
+        mouse_scroll(GetMouseWheelMoveV(), time_delta);
+    }
 }
 
-void systems::control_input_system::select_dog(){
-    std::unique_ptr<events::event> select_dog_event = std::make_unique<events::selected_dog>(selected_dog_);
-    event_interface::queue_event(select_dog_event);
-}
-void systems::control_input_system::switch_dog(){
-    selected_dog_ ^= 1; // flip the dog id
-    select_dog();
-}
-
-void systems::control_input_system::move_view_frame(Vector2 direction_scalar, float){
-    auto move_vector = Vector2Scale(direction_scalar, camera_config::camera_move_speed);
-    rendering_system::get_instance().move_camera(move_vector);
+// an entity can hold a binding this system has no action for - that is a scheme
+// that has not been built yet, not an error
+void systems::control_input_system::dispatch(int key, int action, size_t id, float delta){
+    auto& map = control_function_maps_[control_state_];
+    auto control = map.find({key, action});
+    if(control == map.end()){ return; }
+    control->second(id, delta);
 }
 
 
@@ -313,6 +232,81 @@ void systems::control_input_system::left_click(size_t id){
                         + std::to_string(selection_system::get_instance().selected()));
         }
     }
+}
+
+// TODO (15 / 10 / 26) zoom disabled - unreachable while check_mouse_scroll is out of update
+void systems::control_input_system::mouse_scroll(Vector2 scroll_delta, float time_delta){
+    // you actually dont need to know scroll delta, you do for y for direction
+    (void) time_delta;
+    rendering_system::get_instance().adjust_zoom(scroll_delta.y * camera_config::camera_zoom_speed);
+}
+void systems::control_input_system::move_view_frame(Vector2 direction_scalar, float){
+    auto move_vector = Vector2Scale(direction_scalar, camera_config::camera_move_speed);
+    rendering_system::get_instance().move_camera(move_vector);
+}
+void systems::control_input_system::open_inventory(){
+    queue_key_press(game_config::key_press_actions::inventory_open);
+}
+void systems::control_input_system::open_map(){
+    queue_key_press(game_config::key_press_actions::map_open);
+}
+void systems::control_input_system::open_menu(){
+    queue_key_press(game_config::key_press_actions::menu_open);
+}
+void systems::control_input_system::open_quests(){
+    queue_key_press(game_config::key_press_actions::quests_open);
+}
+void systems::control_input_system::open_shop(){
+    queue_key_press(game_config::key_press_actions::shop_open);
+}
+void systems::control_input_system::placing_from_inventory_back(){
+    auto* carrier = cursor_id_ == game_config::empty_entity ? nullptr
+        : component_managers::entity_carrier_manager_.get_component(static_cast<size_t>(cursor_id_));
+    if(carrier != nullptr and carrier->is_carrying()){
+        auto carried = *carrier->get_carried_entity();
+        auto* item = component_managers::entity_item_manager_.get_component(carried);
+        if(item != nullptr){
+            auto ref = item->get_ref();
+            std::unique_ptr<events::event> store_item = std::make_unique<events::store_item>(
+                ref.get_category(), ref.get_id());
+            event_interface::queue_event(store_item);
+            if(ref.get_category() == entity_config::station_category){
+                entity_lifespan_system::get_instance().destroy_station(carried);
+            }
+            else{
+                entity_lifespan_system::get_instance().destroy_decoration(carried);
+            }
+        }
+        else{
+            entity_lifespan_system::get_instance().destroy_decoration(carried);
+        }
+        carrier->drop();
+    }
+    control_state_ = game_config::default_controls;
+    menu_navigation_system::get_instance().show(menus::inventory);
+    //queue_key_press(game_config::key_press_actions::inventory_open);
+}
+void systems::control_input_system::placing_from_inventory_left_click(size_t id){
+    auto* carrier = component_managers::entity_carrier_manager_.get_component(id);
+    if(not carrier or not carrier->is_carrying()){ return; }
+    auto carried = *carrier->get_carried_entity();
+    auto* carried_position = component_managers::entity_positional_manager_.get_component(carried);
+    if(carried_position == nullptr){ return; }
+    movement_system::get_instance().update_position(carried, snapped_to_grid(carried_position->get_position()));
+    if(not spatial_system::get_instance().can_place_entity(carried, id, GetMousePosition())){ return; }
+    carrier->drop();
+    control_state_ = game_config::default_controls;
+    queue_key_press(game_config::key_press_actions::inventory_open);
+    
+}
+
+// ------------------------------- the actions ------------------------------- //
+
+// ---------------- actions ----------------
+// the menu-opening actions differ only by which action they announce
+void systems::control_input_system::queue_key_press(int key){
+    std::unique_ptr<events::event> key_press = std::make_unique<events::key_press>(key);
+    event_interface::queue_event(key_press);
 }
 // * right click tells the selected player dog entity where to go 
 // ? maybe extendable to waiters too ? if i wanted to change how the waiter interaction stuff goes
@@ -365,9 +359,14 @@ void systems::control_input_system::right_click(size_t id){
         + ", destination: " + raglib::vector_to_string(click_position));
 }
 
-// TODO (15 / 10 / 26) zoom disabled - unreachable while check_mouse_scroll is out of update
-void systems::control_input_system::mouse_scroll(Vector2 scroll_delta, float time_delta){
-    // you actually dont need to know scroll delta, you do for y for direction
-    (void) time_delta;
-    rendering_system::get_instance().adjust_zoom(scroll_delta.y * camera_config::camera_zoom_speed);
+void systems::control_input_system::select_dog(){
+    std::unique_ptr<events::event> select_dog_event = std::make_unique<events::selected_dog>(selected_dog_);
+    event_interface::queue_event(select_dog_event);
+}
+void systems::control_input_system::switch_dog(){
+    selected_dog_ ^= 1; // flip the dog id
+    select_dog();
+}
+void systems::control_input_system::toggle_debug_logger(){
+    debug::logger::get_instance().toggle();
 }

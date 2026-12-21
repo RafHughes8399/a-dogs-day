@@ -16,112 +16,107 @@
 #include "raymath.h"
 namespace state{
     class state{
-        public:
+        public: // * constructor and op overloads
             virtual ~state() = default;
             state(size_t state_id, size_t animation)
-            : state_id_(state_id), animation_(animation){}
+            : animation_(animation), state_id_(state_id){}
             state(const state& other) = delete;
             state(state&& other) = delete;
 
             state& operator=(const state& other) = delete;
             state& operator=(state&& other) = delete;
-
-            size_t get_state_id() const;
+        public: // * methods
             size_t get_animation() const;
-
-            virtual void update(size_t entity, float delta) = 0;
+            size_t get_state_id() const;
             virtual void on_transitioned_to(size_t entity, std::optional<size_t> payload);
             virtual void transitioning_to(size_t entity);
-        private:
-            const size_t state_id_;
+            virtual void update(size_t entity, float delta) = 0;
+        private: // * methods and fields
             const size_t animation_;
+            const size_t state_id_;
     };
 
     class idle_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~idle_state() override = default;
             idle_state(size_t state_id, size_t animation)
             : state(state_id, animation){}
-
+        public: // * methods
             void update(size_t entity, float delta) override;
     };
 
     class stationary_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~stationary_state() override = default;
             stationary_state(size_t state_id, size_t animation)
             : state(state_id, animation){}
-
+        public: // * methods
             void update(size_t entity, float delta) override;
     };
 
     class walking_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~walking_state() override = default;
             walking_state(size_t state_id, size_t animation)
             : state(state_id, animation){}
-
+        public: // * methods
             void update(size_t entity, float delta) override;
     };
 
     class sitting_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~sitting_state() override = default;
             sitting_state(size_t state_id, size_t animation)
             : state(state_id, animation){}
-
+        public: // * methods
             void update(size_t entity, float delta) override;
     };
 
     class interacting_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~interacting_state() override = default;
             interacting_state(size_t state_id, size_t animation)
             : state(state_id, animation){}
-
+        public: // * methods
             void update(size_t entity, float delta) override;
     };
 
     class carrying_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~carrying_state() override = default;
             carrying_state(size_t state_id, size_t animation)
             : state(state_id, animation), carried_item_(std::nullopt), 
             previous_dog_position_(Vector2Zero()){}
-
-            void update(size_t entity, float delta) override;
+        public: // * methods
+            std::optional<size_t> get_carried_item() const;
             void on_transitioned_to(size_t entity, std::optional<size_t> payload) override;
             void transitioning_to(size_t entity) override;
-
-            std::optional<size_t> get_carried_item() const;
-        private:
+            void update(size_t entity, float delta) override;
+        private: // * methods and fields
             std::optional<size_t> carried_item_;
             Vector2 previous_dog_position_;
     };
 
     class eating_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~eating_state() override = default;
             eating_state(size_t state_id, size_t animation)
             : state(state_id, animation), elapsed_(0){}
-
-            void update(size_t entity, float delta) override;
-            void on_transitioned_to(size_t entity, std::optional<size_t> payload) override;
-
+        public: // * methods
             int get_elapsed() const;
-        private:
+            void on_transitioned_to(size_t entity, std::optional<size_t> payload) override;
+            void update(size_t entity, float delta) override;
+        private: // * methods and fields
             int elapsed_;
     };
     class station_active_state : public state{
-        public:
+        public: // * constructor and op overloads
             ~station_active_state() override = default;
             station_active_state(size_t state_id, size_t animation)
             : state(state_id, animation){}
-
-            void update(size_t entity, float delta) override;
+        public: // * methods
             void on_transitioned_to(size_t entity, std::optional<size_t> payload) override;
-
-        private:
+            void update(size_t entity, float delta) override;
     };
 }
 namespace state_builders{
