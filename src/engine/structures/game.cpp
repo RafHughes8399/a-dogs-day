@@ -63,9 +63,6 @@ void game::game::init(){
     debug::log("[game::init, build counter]: id " + std::to_string(counter) + " with food items:  " + std::to_string(food_items));
     // this is injected here for testing purposes. not possible in the real game
     lifespan_.create_counter(entity_config::stations::wooden_food_counter, Vector2{level_config::edge_weight * 20, level_config::edge_weight * 10});
-    lifespan_.create_table(entity_config::stations::dining_table, Vector2{level_config::edge_weight * 6, level_config::edge_weight * 6});
-    lifespan_.create_table(entity_config::stations::tiled_table,Vector2{level_config::edge_weight * 10, level_config::edge_weight * 8});
-    lifespan_.create_table(entity_config::stations::test_table,Vector2{level_config::edge_weight * 20, level_config::edge_weight * 8});
 
     std::array<size_t, 4> coloured_tables = {
         entity_config::stations::tiled_table_orange, entity_config::stations::tiled_table_red,

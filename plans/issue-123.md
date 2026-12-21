@@ -72,5 +72,19 @@ and verify this comment
 ## bugs 
 - the food offset when picked up and placed down. i think having the offset stored by the sprite for the food is wrong. i think the storage component should know the position
 - pending reviewing of the interaction. i tnk the table should have a stroage component so it can just hold the food cleanly
-- the customer leaving does not free up the interaction slot on the table  
+- the customer leaving does not free up the interaction slot on the table which i think needs to come from the interactoin cleanup side of the code
 - and the dogs sprite offsets need to be fixed for mack, and the customers
+
+the third bug is incorrectly identifiyed. the customer does free the spot but the food entity is blocking the position. so we are on go for the table storage component amendment
+
+## Table Food Storage
+to act similarly to the counter storage. the table gains a food storage component. the waiter serving now mirrors waiter placing down. but calls the necessary order served event. 
+
+it would be logical to extract the compoennt adjustment to some common helper that both can call, then they can differ by their events.
+
+this would also require an extension to the food storage component so that dishes don't accidentally stack on the table and cause further issues. this is solved by establishing capacity and limits on the size of the item stack. it 
+should only be a stack of one. that way. 
+
+this would also be good for the cotuner ingeneral to establish some limit. can help with the counter picking algorithm. note this in an issue for now and return later
+
+this should also encompass the visual draw offset fix

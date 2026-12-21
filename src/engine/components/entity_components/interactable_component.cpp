@@ -1,4 +1,5 @@
 #include "component.h"
+#include "config/game_config.h"
 #include "debug_log_interface.h"
 #include "raglib.h"
 #include "system.h"
@@ -89,9 +90,13 @@ std::vector<size_t> components::interactable_component::get_interactions(){
     return interactions_;
 }
 void components::interactable_component::release(size_t interactor_id){
+    debug::log("[interactable_component::releasee] attempt release interactor: " + std::to_string(interactor_id));
     for(auto& interactor : interactors_){
+        debug::log("[interactable_component::releasee] check interactor: " + std::to_string(interactor.value_or(game_config::empty_entity)));
         if(interactor.has_value() and interactor.value() == interactor_id){
             interactor.reset();
+            debug::log("[interactable_component::releasee] release interactor: " + std::to_string(interactor.value_or(game_config::empty_entity)));
         }
     }
+    debug::log("[interactable_component::releasee] released interactor: has interactor ? " + std::to_string(has_interactor()));
 }
