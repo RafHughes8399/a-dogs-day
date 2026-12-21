@@ -575,7 +575,7 @@ SCENARIO("a waiter carries food from the counter to a seated customer",
                         REQUIRE(game.state_of(customer_id).value() == dog_config::customer_eating);
                     }
                     THEN("the customer walks for the exit once the meal is done"){
-                        game.tick_until([](){ return false; }, dog_config::eating_duration + 1);
+                        game.tick_until([](){ return false; }, static_cast<int>((dog_config::eating_duration_s + 0.1f) / 0.016f));
                         REQUIRE(game.state_of(customer_id).value() == dog_config::customer_walking);
                         auto destinations = game.path_destinations(customer_id);
                         REQUIRE_FALSE(destinations.empty());

@@ -23,9 +23,9 @@ namespace{
     bool tracks(const std::vector<size_t>& ids, size_t id){
         return std::find(ids.begin(), ids.end(), id) != ids.end();
     }
-    bool tracks(const std::vector<dbs::registered_table>& tables, size_t id){
+    bool tracks(const std::vector<dbs::table>& tables, size_t id){
         return std::any_of(tables.begin(), tables.end(),
-            [id](const dbs::registered_table& table) -> bool { return table.id() == id; });
+            [id](const dbs::table& table) -> bool { return table.id() == id; });
     }
 
     // both halves of the handshake, the way a real claim would land

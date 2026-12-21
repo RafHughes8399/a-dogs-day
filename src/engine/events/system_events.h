@@ -93,6 +93,36 @@ namespace events{
 		private: // * methods and fields
 			const size_t id_;
 	};
+	// fact: a table exists and its components are registered
+	class table_created : public event{
+		public: // * constructor and op overloads
+			table_created(size_t id)
+			: event(ids::table_created_id), id_(id){}
+		public: // * methods
+			static int get_static_type(){
+				return ids::table_created_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private: // * methods and fields
+			const size_t id_;
+	};
+	// fact: a table is about to be removed, its components still registered
+	class table_destroyed : public event{
+		public: // * constructor and op overloads
+			table_destroyed(size_t id)
+			: event(ids::table_destroyed_id), id_(id){}
+		public: // * methods
+			static int get_static_type(){
+				return ids::table_destroyed_id;
+			}
+			size_t get_id() const{
+				return id_;
+			}
+		private: // * methods and fields
+			const size_t id_;
+	};
     class recipe_completed : public event{
         public: // * constructor and op overloads
 			recipe_completed(size_t recipe)

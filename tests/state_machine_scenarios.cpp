@@ -319,12 +319,12 @@ SCENARIO("a seated customer eats for as long as the config says", "[state_machin
                 REQUIRE(game.state_of(customer_id).value() == dog_config::customer_eating);
             }
             THEN("it is still eating a tick before the meal is done"){
-                game.tick_until([](){ return false; }, dog_config::eating_duration - 1);
+                game.tick_until([](){ return false; }, static_cast<int>((dog_config::eating_duration_s - 0.1f) / 0.016f));
                 flush();
                 REQUIRE(game.state_of(customer_id).value() == dog_config::customer_eating);
             }
             THEN("it walks for the exit once the meal is done"){
-                game.tick_until([](){ return false; }, dog_config::eating_duration);
+                game.tick_until([](){ return false; }, static_cast<int>((dog_config::eating_duration_s + 0.1f) / 0.016f));
                 flush();
                 REQUIRE(game.state_of(customer_id).value() == dog_config::customer_walking);
                 auto destinations = game.path_destinations(customer_id);

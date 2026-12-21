@@ -736,10 +736,8 @@ namespace systems{
                 cooking_.clear();
             }
             void register_customer(size_t id);
-            void register_table(size_t id);
             void register_waiter(size_t id);
             void unregister_customer(size_t id);
-            void unregister_table(size_t id);
             void unregister_waiter(size_t id);
             void update(float delta, int frame);
         private: // * constructor

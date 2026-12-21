@@ -101,13 +101,13 @@ namespace state{
         public: // * constructor and op overloads
             ~eating_state() override = default;
             eating_state(size_t state_id, size_t animation)
-            : state(state_id, animation), elapsed_(0){}
+            : state(state_id, animation), elapsed_(0.0f){}
         public: // * methods
-            int get_elapsed() const;
+            float get_elapsed() const;
             void on_transitioned_to(size_t entity, std::optional<size_t> payload) override;
             void update(size_t entity, float delta) override;
         private: // * methods and fields
-            int elapsed_;
+            float elapsed_;
     };
     class station_active_state : public state{
         public: // * constructor and op overloads

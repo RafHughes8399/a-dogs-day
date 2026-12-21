@@ -2,6 +2,7 @@
 #define DOG_BEHAVIOURAL_SYSTEMS_H
 #include <vector>
 #include "config/config.h"
+#include "config/dog_config.h"
 #include "dog_events.h"
 #include "event_core.h"
 #include "events_interface.h"
@@ -15,43 +16,36 @@
 #include <optional>
 #include <random>
 namespace dbs {
-    enum table_status{
-        available = 0,
-        reserved,
-        occupied
-    };
-    class registered_table{
+    class table{
         public: // * constructor and op overloads
-            ~registered_table() = default;
-            registered_table(size_t id, size_t status = table_status::available)
-            : id_(id), status_(status), customer_(std::nullopt){}
-            registered_table(const registered_table& other) = default;
-            registered_table(registered_table&& other) = default;
+            ~table() = default;
+            table(size_t id)
+            : id_(id), customer_(std::nullopt){}
+            table(const table& other) = default;
+            table(table&& other) = default;
 
-            registered_table& operator=(const registered_table& other) = default;
-            registered_table& operator=(registered_table&& other) = default;
+            table& operator=(const table& other) = default;
+            table& operator=(table&& other) = default;
+
+            friend bool operator==(const table& a, const table& b){
+                return a.id_ == b.id_; 
+            }
         public: // * methods
+            bool is_available() {return not customer_.has_value();}
             size_t id() const{ return id_; }
-            size_t status() const{ return status_; }
             std::optional<size_t> customer() const{ return customer_; }
             void release(){
-                status_ = table_status::available;
                 customer_ = std::nullopt;
             }
             void reserve_for(size_t customer){
-                status_ = table_status::reserved;
                 customer_ = customer;
             }
-            void set_status(size_t status){ status_ = status; }
         private: // * methods and fields
             size_t id_;
-            size_t status_;
             std::optional<size_t> customer_;
     };
     class customer_table_system{
         public: // * constructor and op overloads
-            // TODO (25 / 8 / 26) must listen to table construction and deletion, can create a new event for it and update teh builders
-            // TODO and destroyers to emit those events
             static customer_table_system& get_instance(){
                 static customer_table_system instance;
                 return instance;
@@ -59,6 +53,8 @@ namespace dbs {
             ~customer_table_system(){
                 event_interface::unsubscribe<events::customer_finished_meal>(customer_finished_meal_handler_);
                 event_interface::unsubscribe<events::order_served>(order_served_handler_);
+                event_interface::unsubscribe<events::table_created>(table_created_handler_);
+                event_interface::unsubscribe<events::table_destroyed>(table_destroyed_handler_);
             }
             customer_table_system(const customer_table_system& other) = delete;
             customer_table_system(customer_table_system&& other) = delete;
@@ -81,6 +77,8 @@ namespace dbs {
             void destroy_customer_dog(size_t id);
             void on_customer_finished_meal(const events::customer_finished_meal& event);
             void on_order_served(const events::order_served& event);
+            void on_table_created(const events::table_created& event);
+            void on_table_destroyed(const events::table_destroyed& event);
             void register_customer(size_t id);
             void register_table(size_t id);
             void release_table_of(size_t customer_id);
@@ -96,7 +94,7 @@ namespace dbs {
             const std::vector<size_t>& get_customers() const{
                 return customers_;
             }
-            const std::vector<registered_table>& get_tables() const{
+            const std::vector<table>& get_tables() const{
                 return tables_;
             }
 #endif
@@ -106,38 +104,25 @@ namespace dbs {
             customer_table_system()
             : tables_({}), customers_({}), 
             customer_finished_meal_handler_([this](const events::customer_finished_meal& event) -> void {on_customer_finished_meal(event);}),
-            order_served_handler_([this](const events::order_served& event) -> void { on_order_served(event);}){
+            order_served_handler_([this](const events::order_served& event) -> void { on_order_served(event);}),
+            table_created_handler_([this](const events::table_created& event) -> void { on_table_created(event);}),
+            table_destroyed_handler_([this](const events::table_destroyed& event) -> void { on_table_destroyed(event);}){
                 event_interface::subscribe<events::customer_finished_meal>(customer_finished_meal_handler_);
                 event_interface::subscribe<events::order_served>(order_served_handler_);
+                event_interface::subscribe<events::table_created>(table_created_handler_);
+                event_interface::subscribe<events::table_destroyed>(table_destroyed_handler_);
             }
         private: // * methods and fields
             // const Rectangle cafe_entrace_;
             float time_since_dog_ = 0.0f;
-            std::vector<registered_table> tables_;
+            std::vector<table> tables_;
             std::vector<size_t> customers_;
 
             // * handlers *
             events::event_handler<events::customer_finished_meal> customer_finished_meal_handler_; 
-            events::event_handler<events::order_served> order_served_handler_; 
-    };
-    class eating_system{
-        public: // * constructor and op overloads
-            static eating_system& get_instance(){
-                static eating_system instance;
-                return instance;
-            }
-            ~eating_system() = default;
-            eating_system(const eating_system& other) = delete;
-            eating_system(eating_system&& other) = delete;
-            
-            eating_system& operator=(const eating_system& other) = delete;
-            eating_system& operator=(eating_system&& other) = delete;
-        public: // * methods
-            
-        private: // * constructor
-            eating_system() = default;
-            
-        private: // * methods and fields
+            events::event_handler<events::order_served> order_served_handler_;
+            events::event_handler<events::table_created> table_created_handler_;
+            events::event_handler<events::table_destroyed> table_destroyed_handler_;
     };
     class idle_waiter{
         public: // * constructor and op overloads

@@ -23,7 +23,7 @@ bool dbs::customer_table_system::free_tables(){
     return pick_table() != game_config::empty_entity;
 }
 bool dbs::customer_table_system::holds_reservation(size_t customer_id) const{
-    return std::ranges::any_of(tables_, [customer_id](const registered_table& table) -> bool {
+    return std::ranges::any_of(tables_, [customer_id](const table& table) -> bool {
         return table.customer() == customer_id;
     });
 }             
@@ -39,7 +39,7 @@ int dbs::customer_table_system::pick_customer(){
 }
 int dbs::customer_table_system::pick_table(){
     for(auto table : tables_){
-        if(table.status() != table_status::available){ continue; }
+        if(not table.is_available()){ continue; }
         if(component_managers::entity_interactable_manager_.get_component(table.id()) == nullptr){ continue; }
         return static_cast<int>(table.id());
     }
@@ -97,17 +97,24 @@ void dbs::customer_table_system::destroy_customer_dog(size_t id){
 void dbs::customer_table_system::on_customer_finished_meal(const events::customer_finished_meal& event){
     auto customer = event.get_customer_id();
     send_customer_to_exit(customer);
+    release_table_of(customer);
 }
 void dbs::customer_table_system::on_order_served(const events::order_served& event){
     auto customer = customer_at(event.get_table_id());
     if(not customer.has_value()){ return; }
     systems::state_machine_system::get_instance().transition(customer.value(), dog_config::order_served);
 }
+void dbs::customer_table_system::on_table_created(const events::table_created& event){
+    register_table(event.get_id());
+}
+void dbs::customer_table_system::on_table_destroyed(const events::table_destroyed& event){
+    unregister_table(event.get_id());
+}
 void dbs::customer_table_system::register_customer(size_t id){
     customers_.push_back(id);
 }
 void dbs::customer_table_system::register_table(size_t id){
-    tables_.push_back(registered_table(id));
+    tables_.push_back(table(id));
 }
 void dbs::customer_table_system::release_table_of(size_t customer_id){
     for(auto& table : tables_){
@@ -158,7 +165,7 @@ void dbs::customer_table_system::unregister_customer(size_t id){
     release_table_of(id);
 }
 void dbs::customer_table_system::unregister_table(size_t id){
-    std::erase_if(tables_, [id](const registered_table& table) -> bool { return table.id() == id; });
+    std::erase_if(tables_, [id](const table& table) -> bool { return table.id() == id; });
 }
 
 void dbs::customer_table_system::update(float delta){

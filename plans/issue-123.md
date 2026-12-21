@@ -59,6 +59,7 @@ at a high level, listen for custoemrs finsihed eating events. then set the custo
 
 simple enough. the path picking and assigning infra already exists. you're just doing it the other way around
 
+we already have this yay
 
 
 ## Other Cleanup

@@ -74,7 +74,8 @@ size_t systems::entity_lifespan_system::create_stove(Vector2 position){
 size_t systems::entity_lifespan_system::create_table(size_t entity, Vector2 position){
     auto id = create([](size_t id, size_t entity, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, entity, position); },
         entity, position, level_config::draw_layers::stations);
-    npc_system::get_instance().register_table(id);
+    events::table_created created{id};
+    event_interface::execute_event(created);
     return id;
 }
 size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2 position){
@@ -155,8 +156,9 @@ void systems::entity_lifespan_system::destroy_station(size_t id){
     destroy(id);
 }
 void systems::entity_lifespan_system::destroy_table(size_t id){
+    events::table_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
     destroy(id);
-    npc_system::get_instance().unregister_table(id);
 }
     void systems::entity_lifespan_system::destroy_waiter_dog(size_t entity_id){
         destroy(entity_id);

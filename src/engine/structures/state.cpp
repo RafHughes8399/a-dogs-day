@@ -68,23 +68,22 @@ void state::carrying_state::update(size_t entity, float delta){
     // 
 
 }
-int state::eating_state::get_elapsed() const{
+float state::eating_state::get_elapsed() const{
     return elapsed_;
 }
 void state::eating_state::on_transitioned_to(size_t entity, std::optional<size_t> payload){
     (void) entity;
     (void) payload;
-    elapsed_ = 0;
+    elapsed_ = 0.0f;
 }
 
 void state::eating_state::update(size_t entity, float delta){
-    (void) delta;
-    if(elapsed_ >= dog_config::eating_duration){ return; }
+    if(elapsed_ >= dog_config::eating_duration_s){ return; }
 
-    elapsed_++;
+    elapsed_ += delta;
     debug::log("[dog eating state update] : eating elapsed : " + std::to_string(elapsed_) 
-    + " duration cap: " + std::to_string(dog_config::eating_duration));
-    if(elapsed_ >= dog_config::eating_duration){
+    + " duration cap: " + std::to_string(dog_config::eating_duration_s));
+    if(elapsed_ >= dog_config::eating_duration_s){
         std::unique_ptr<events::event> event = std::make_unique<events::customer_finished_meal>(entity);
         event_interface::queue_event(event);
     }
