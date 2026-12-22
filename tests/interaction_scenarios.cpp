@@ -45,12 +45,12 @@ namespace{
     }
 
     bool claims(size_t dog_id, size_t entity_id){
-        auto* interactor = component_managers::entity_interactor_manager_.get_component(dog_id);
+        auto interactor = component_managers::entity_interactor_manager_.get_component(dog_id);
         return interactor != nullptr and interactor->get_target() == entity_id;
     }
 
     std::optional<size_t> carried_by(size_t dog_id){
-        auto* carrier = component_managers::entity_carrier_manager_.get_component(dog_id);
+        auto carrier = component_managers::entity_carrier_manager_.get_component(dog_id);
         return carrier == nullptr ? std::nullopt : carrier->get_carried_entity();
     }
 
@@ -88,6 +88,7 @@ SCENARIO("an interaction pairs the ids it was built from",
         testing::ecs_test_game game;
         auto table_id = game.create_table(in_cafe(320.0f, 320.0f));
         auto waiter_id = game.create_waiter_dog(in_cafe(640.0f, 640.0f));
+        systems::state_machine_system::get_instance().transition(waiter_id, dog_config::food_collected);
         game.claim(waiter_id, table_id);
 
         WHEN("an interaction is built for the pair"){
@@ -199,6 +200,7 @@ SCENARIO("moving a claimed interactor raises an interaction for it and its targe
         testing::ecs_test_game game;
         auto table_id = game.create_table(in_cafe(320.0f, 320.0f));
         auto waiter_id = game.create_waiter_dog(in_cafe(640.0f, 640.0f));
+        systems::state_machine_system::get_instance().transition(waiter_id, dog_config::food_collected);
         game.claim(waiter_id, table_id);
 
         WHEN("the waiter moves"){
@@ -549,9 +551,9 @@ SCENARIO("a waiter carries food from the counter to a seated customer",
                         REQUIRE(game.state_of(waiter_id).value() == dog_config::waiter_stationary);
                     }
                     THEN("the food sits on the table at the draw offset, hitbox and all"){
-                        auto* table_position = component_managers::entity_positional_manager_.get_component(table_id);
+                        auto table_position = component_managers::entity_positional_manager_.get_component(table_id);
                         auto expected = Vector2Add(table_position->get_position(), entity_config::food_draw_offset);
-                        auto* food_position = component_managers::entity_positional_manager_.get_component(food_id.value());
+                        auto food_position = component_managers::entity_positional_manager_.get_component(food_id.value());
                         REQUIRE(Vector2Equals(food_position->get_position(), expected));
                         auto food_box = game.hitbox_of(food_id.value());
                         REQUIRE(Vector2Equals(Vector2{food_box.x, food_box.y}, expected));
@@ -559,7 +561,7 @@ SCENARIO("a waiter carries food from the counter to a seated customer",
                     THEN("the food stays put once the waiter walks away"){
                         game.path_to(waiter_id, in_cafe(640.0f, 1536.0f));
                         game.tick_until([](){ return false; }, 60);
-                        auto* table_position = component_managers::entity_positional_manager_.get_component(table_id);
+                        auto table_position = component_managers::entity_positional_manager_.get_component(table_id);
                         auto expected = Vector2Add(table_position->get_position(), entity_config::food_draw_offset);
                         REQUIRE(Vector2Equals(component_managers::entity_positional_manager_.get_component(food_id.value())->get_position(), expected));
                     }

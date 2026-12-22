@@ -318,6 +318,7 @@ class interactor_component {
     std::optional<size_t> get_target() const;
     std::vector<size_t> get_interactions();
     void interact_with(size_t entity_id);
+    void set_interactions(const std::vector<size_t>& interactions);
     void stop_interacting();
     private: // * methods and fields
         float reach_;

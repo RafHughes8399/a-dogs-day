@@ -35,7 +35,7 @@ void ecs_entities::build_player(size_t player_id, size_t cursor_id){
 }
 void ecs_entities::build_dog(size_t id, Vector2 position,
         const std::vector<std::vector<sprite::sprite>>& sprites, hitbox::hitbox dog_hitbox,
-        size_t kind, float reach, std::vector<size_t> interactor_interactions){
+        size_t kind, float reach, state_machine::state_machine machine){
     component_helpers::add_entity_positional_component(id, position);
 
     std::vector<components::renderable_component::sprite_part> body_parts;
@@ -54,7 +54,12 @@ void ecs_entities::build_dog(size_t id, Vector2 position,
 
     component_helpers::add_entity_selectable_component(id, kind);
 
-    component_helpers::add_entity_interactor_component(id, reach, std::nullopt, interactor_interactions);
+    component_helpers::add_entity_state_machine_component(id, std::move(machine));
+    auto state_machine_component = component_managers::entity_state_machine_manager_.get_component(id);
+    auto initial_state = dynamic_cast<state::interaction_state*>(
+        state_machine_component->get_machine().get_current_state());
+    component_helpers::add_entity_interactor_component(id, reach, std::nullopt,
+        initial_state ? initial_state->get_interactions() : interaction_config::empty_interactor);
 }
     void ecs_entities::build_khiri(size_t id){
         auto tail_width = entity_config::khiri_tail_attributes[entity_config::frame_width];
@@ -78,8 +83,6 @@ void ecs_entities::build_dog(size_t id, Vector2 position,
         build_dog(id, level_config::khiri_start, sprites,
             hitbox_builders::build_dog_across_hitbox(level_config::khiri_start),
             entity_config::selectable_kinds::player_dog_kind, dog_config::dog_reach,
-            interaction_config::player_dog_interactor);
-        component_helpers::add_entity_state_machine_component(id,
             state_machine_builders::build_player_state_machine());
     }
     void ecs_entities::build_mack(size_t id){
@@ -104,8 +107,6 @@ void ecs_entities::build_dog(size_t id, Vector2 position,
         build_dog(id, level_config::mack_start, sprites,
             hitbox_builders::build_dog_across_hitbox(level_config::mack_start),
             entity_config::selectable_kinds::player_dog_kind, dog_config::dog_reach,
-            interaction_config::player_dog_interactor);
-        component_helpers::add_entity_state_machine_component(id,
             state_machine_builders::build_player_state_machine());
     }
 
@@ -115,9 +116,7 @@ void ecs_entities::build_customer_dog(size_t id, Vector2 position,
     const std::vector<std::vector<sprite::sprite>>& sprites, hitbox::hitbox customer_hitbox){
     build_dog(id, position, std::move(sprites), customer_hitbox,
     entity_config::selectable_kinds::customer_dog_kind, dog_config::dog_reach,
-    interaction_config::customer_dog_interactor);
-    component_helpers::add_entity_state_machine_component(id,
-        state_machine_builders::build_customer_state_machine());}
+    state_machine_builders::build_customer_state_machine());}
     //**
     
     // .
@@ -165,8 +164,7 @@ void ecs_entities::build_customer_dog(size_t id, Vector2 position,
             {head_left, head_right}
         };
         build_dog(id, position, sprites, hitbox_builders::build_dog_across_hitbox(position),
-            entity_config::selectable_kinds::customer_dog_kind, dog_config::dog_reach);
-        component_helpers::add_entity_state_machine_component(id,
+            entity_config::selectable_kinds::customer_dog_kind, dog_config::dog_reach,
             state_machine_builders::build_customer_state_machine());
     }
 
@@ -176,8 +174,6 @@ void ecs_entities::build_waiter_dog(size_t id, Vector2 position,
     // build the dog for the base components
     build_dog(id, position, sprites, waiter_hitbox,
         entity_config::selectable_kinds::waiter_dog_kind, dog_config::dog_reach,
-    interaction_config::waiter_dog_interactor);
-    component_helpers::add_entity_state_machine_component(id,
         state_machine_builders::build_waiter_state_machine());
     auto hitbox = component_managers::entity_collision_manager_.get_component(id);
     auto& hitboxes = hitbox->get_hitbox_component();
@@ -188,7 +184,7 @@ void ecs_entities::build_waiter_dog(size_t id, Vector2 position,
         half_width + (half_width * side) - (entity_config::food_width * 0.5f) + (side * ((entity_config::food_width * 0.5f) - entity_config::food_carry_offset.x)),
         (dog_box.height * 0.2f) - (entity_config::food_height * 0.5f) + entity_config::food_carry_offset.y};
 
-    auto* waiter_position = component_managers::entity_positional_manager_.get_component(id);
+    auto waiter_position = component_managers::entity_positional_manager_.get_component(id);
     component_helpers::add_entity_carrier_component(id, position, waiter_position->get_position_pointer(), offset);
 }
 
@@ -249,7 +245,7 @@ void ecs_entities::build_cursor(size_t id){
     std::vector<hitbox::hitbox> hitboxes = {hitbox_builders::build_cursor_hitbox(GetMousePosition())};
     component_helpers::add_entity_collision_component(id,
         component_builders::build_entity_hitbox_component(hitboxes, 0));
-    auto* cursor_position = component_managers::entity_positional_manager_.get_component(id);
+    auto cursor_position = component_managers::entity_positional_manager_.get_component(id);
     component_helpers::add_entity_carrier_component(id, GetMousePosition(), cursor_position->get_position_pointer(), Vector2Zero());
     events::cursor_created created{id};
     event_interface::execute_event(created);

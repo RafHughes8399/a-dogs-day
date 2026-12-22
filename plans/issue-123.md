@@ -124,27 +124,9 @@ what is happening:
 why
 > the interaction system gathers all performable interactions and then performs them in the same frame
 
-solutions:
-perhaps a state-based interactions list. the interaction check only fires on path completed right ?  *yes*. ergo, we just need to prevent the interactions from processing on the same frame
+  
 
-but it is the interactor / interactable compoennt that holds the list of interactions that can be performed. that is fine. this leaves us with two options:
-1. the states also hold an interaction behaviour list and then updates the list in the interactor / interactable component 
-
-i think this is it. yeah the state can store whatever data we want and then in the system we can handle the transition. mabye an optional interactoin list ? or is it cleaner to have a subclass with an interactor state / interactable state and then use that state class
-
-actually, just have the subclass specific state hold the list data as it needs it. then the on transition to state, c
-
-ahh you can overload the on transitioned to, and transitioned from. yeah just overload them for each state as needed.
-
-> the solution is state-speicifed interaction behaviours. in the basic non-carrying state, the place down interaction is not available, and likewise in the carrying state the pickup interaction is not also not available
-
-step by step:
-- amend the waiter and customer states to take in a list of interaction behaviours on their construction
-- define subset interaction behaviour lists in the interaction config file
-- switch the component build order so that the interactor is built after the state compoennt and receives the interaction behaviour list of the current state at construction time
-- expand these states to overide the on transitioned to and transition to functions [including rename]. these functions should get the interactor / interactable compoentn and update the behaviour list to match the state
-- and if we want to be super cool, we can make the payload a std::monostate like queries
-
+and then we unifrom switch to queuing instead of exectugin 
 
 ### The Hud Element and config
 - simple enough, read the stack size and render it. can be a pointer to avoid explicit updating. just care for dangling pointers. that should be fine because the hud component should clean itsself up before the entity components do

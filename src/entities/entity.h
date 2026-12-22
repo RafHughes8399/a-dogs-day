@@ -33,7 +33,7 @@ namespace ecs_entities {
     void build_player(size_t player_id, size_t cursor_id);
     void build_dog(size_t id, Vector2 position,
         const std::vector<std::vector<sprite::sprite>>& sprites, hitbox::hitbox dog_hitbox,
-        size_t kind, float reach, std::vector<size_t> interactor_interactions = {});
+        size_t kind, float reach, state_machine::state_machine machine);
         void build_khiri(size_t id);
         void build_mack(size_t id);
 
