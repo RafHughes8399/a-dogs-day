@@ -80,6 +80,8 @@ void systems::food_item_system::place_item(size_t counter_id, size_t item){
     debug::log("[food_item_system::place_item] head entity: " + std::to_string(head_entity)
         + ", head item: " + std::to_string(head_food_id));
 
+
+    // ! don't worry the placed entity is destroyed in the interaction_system leg of this chain 
     if(head_entity == game_config::empty_entity){
         // make a new entity
         entity_lifespan_system::get_instance().create_food(head_food_id, storage_cmp->get_item_position());
