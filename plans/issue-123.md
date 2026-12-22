@@ -103,10 +103,19 @@ i think we need to work the other way around. sort it out for counters and then 
 ### The Storage Component Overhaul
 the storage compoennt needs the following
 - a capcity, which should inform placement 
-- and a position, which should inform where the item stored is drawn
+- and a position, which should inform where the item stored is drawn x 
 
-- and the head should be an item entity, there's that too. it stores the stakc of items with their food id that's fine
+- and the head should be an item entity, there's that too. it stores the stakc of items with their food id that's fine x 
 - consider the component helper layer too that is how placement is actually called 
-### The Hud Element
-- simple enough
+
+
+ok these layers are in place
+
+
+## The interaction behaviour
+- adjust the pick up and place down interaction behaviours to match this new implementation
+
+### The Hud Element and config
+- simple enough, read the stack size and render it. can be a pointer to avoid explicit updating. just care for dangling pointers. that should be fine because the hud component should clean itsself up before the entity components do
+- and while you're there fix up the config todo note
 ## 

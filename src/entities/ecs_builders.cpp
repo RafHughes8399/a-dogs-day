@@ -368,7 +368,7 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
         
         // TODO 22/12 define a storage position offset for the counter and apply it based on the counter width and height
         // TODO pending config changes
-        auto storage_position = Vector2Add(position, Vector2{level_config::edge_weight * 0.5f, level_config::edge_weight * 0.5f});
+        auto storage_position = Vector2Add(position, Vector2{level_config::edge_weight * 0.4f, level_config::edge_weight * 0.25f});
         component_helpers::add_entity_food_storage_component(id, entity_config::counter_storage_capcity, storage_position);
     }
         void ecs_entities::build_wooden_food_counter(size_t id, Vector2 position){

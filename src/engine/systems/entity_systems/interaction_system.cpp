@@ -241,16 +241,12 @@ void systems::interaction_system::waiter_counter_pickup(size_t waiter, size_t co
         return; 
     }
 
-    auto food_opt = food_item_system::get_instance().take_item(counter);
-    if(not food_opt.has_value()){ 
+    auto food_entity_opt = food_item_system::get_instance().take_item(counter);
+    if(not food_entity_opt.has_value()){ 
         debug::log("[waiter counter pickup interaction] no food on the counter ");
         return; 
     }
-
-    auto dog_mouth_position = Vector2Add(waiter_position->get_position(), carrier_system::mouth_offset(waiter));
-    auto food_id = entity_lifespan_system::get_instance().create_food(food_opt.value(), dog_mouth_position);
-
-
+    auto food_id = food_entity_opt.value();
     // * update the carrier component
     auto waiter_carrier = component_managers::entity_carrier_manager_.get_component(waiter);
     if(waiter_carrier){
@@ -291,6 +287,7 @@ void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_
         return;
     }
     auto food_entity_id = food_entity_opt.value();
+
     // * 2. get the counter storage item
     auto counter_storage = component_managers::entity_food_storage_manager_.get_component(counter);
     if(not counter_storage){

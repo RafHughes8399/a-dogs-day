@@ -185,18 +185,16 @@ namespace sprite_builders{
     sprite::sprite build_chopping_board_sprite();
 
     // * ------------------------ food sprites -------------------- * //
-    sprite::sprite build_food_sprite(size_t texture_id, const char* decoration_path, const float attributes[entity_config::attributes::size],
-        Vector2 draw_position_offset = Vector2Zero());
-    sprite::sprite build_lasagna_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_espresso_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_cutlets_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_mutton_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_muttoff_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_prozac_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_escargot_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_tiger_pie_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_sandvich_sprite(Vector2 draw_position_offset = entity_config::food_draw_offset);
-    sprite::sprite build_food_item_sprite(size_t food, Vector2 draw_position_offset = entity_config::food_draw_offset);
+    sprite::sprite build_food_sprite(size_t texture_id, const char* decoration_path, const float attributes[entity_config::attributes::size]);
+    sprite::sprite build_lasagna_sprite();
+    sprite::sprite build_espresso_sprite();
+    sprite::sprite build_cutlets_sprite();
+    sprite::sprite build_mutton_sprite();
+    sprite::sprite build_muttoff_sprite();
+    sprite::sprite build_prozac_sprite();
+    sprite::sprite build_escargot_sprite();
+    sprite::sprite build_tiger_pie_sprite();
+    sprite::sprite build_sandvich_sprite();
 
     // * ------------------------------- button spirtes ------------------------- * //
     sprite::sprite build_button_sprite(size_t texutre_id, const char* button_path, const float attributes[entity_config::attributes::size]);

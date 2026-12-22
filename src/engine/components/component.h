@@ -661,6 +661,7 @@ class food_storage_component {
     int head_entity();
     size_t size() const;
     size_t take();
+    Vector2 get_item_position() const;
     void set_head_entity(int entity);
     void place(size_t item_id);
     

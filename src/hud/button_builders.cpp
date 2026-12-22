@@ -60,7 +60,7 @@ void button_builders::build_recipe_button(size_t food, size_t id, Vector2 positi
     }
 }
 void button_builders::build_lasagna_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_lasagna_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_lasagna_sprite();
     build_recipe_button(id, position, entity_config::foods::lasagna, sprite);
 }
 void button_builders::build_bone_biscuits_button(size_t id, Vector2 position){
@@ -68,7 +68,7 @@ void button_builders::build_bone_biscuits_button(size_t id, Vector2 position){
     build_recipe_button(id, position, entity_config::foods::bone_biscuits, sprite);
 }
 void button_builders::build_espresso_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_espresso_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_espresso_sprite();
     build_recipe_button(id, position, entity_config::foods::espresso, sprite);
 }
 void button_builders::build_pup_cup_button(size_t id, Vector2 position){
@@ -76,23 +76,23 @@ void button_builders::build_pup_cup_button(size_t id, Vector2 position){
     build_recipe_button(id, position, entity_config::foods::pup_cup, sprite);
 }
 void button_builders::build_cutlets_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_cutlets_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_cutlets_sprite();
     build_recipe_button(id, position, entity_config::foods::cutlets, sprite);
 }
 void button_builders::build_mutton_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_mutton_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_mutton_sprite();
     build_recipe_button(id, position, entity_config::foods::mutton, sprite);
 }
 void button_builders::build_muttoff_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_muttoff_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_muttoff_sprite();
     build_recipe_button(id, position, entity_config::foods::muttoff, sprite);
 }
 void button_builders::build_prozac_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_prozac_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_prozac_sprite();
     build_recipe_button(id, position, entity_config::foods::prozac, sprite);
 }
 void button_builders::build_escargot_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_escargot_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_escargot_sprite();
     build_recipe_button(id, position, entity_config::foods::escargot, sprite);
 }
 void button_builders::build_boiled_chicken_button(size_t id, Vector2 position){
@@ -152,11 +152,11 @@ void button_builders::build_steak_leftovers_button(size_t id, Vector2 position){
     build_recipe_button(id, position, entity_config::foods::steak_leftovers, sprite);
 }
 void button_builders::build_tiger_pie_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_tiger_pie_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_tiger_pie_sprite();
     build_recipe_button(id, position, entity_config::foods::tiger_pie, sprite);
 }
 void button_builders::build_sandvich_button(size_t id, Vector2 position){
-    auto sprite = sprite_builders::build_sandvich_sprite(Vector2Zero());
+    auto sprite = sprite_builders::build_sandvich_sprite();
     build_recipe_button(id, position, entity_config::foods::sandvich, sprite);
 }
 void button_builders::build_decoration_button(size_t id, Vector2 position, sprite::sprite& sprite, size_t action){

@@ -249,13 +249,24 @@ void component_helpers::set_active_index(size_t entity_id, size_t slot, size_t i
 }
 void component_helpers::add_stored_food(size_t entity_id, size_t slot, size_t food_id){
     auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
-    if(storage == nullptr){ return; }
+    if(storage == nullptr){
+        debug::log("[component_helpers::add_stored_food] entity: " + std::to_string(entity_id) + " has no food storage");
+        return;
+    }
+    debug::log("[component_helpers::add_stored_food] entity: " + std::to_string(entity_id)
+        + ", slot: " + std::to_string(slot) + ", item: " + std::to_string(food_id));
     storage->place(food_id);
 }
 std::optional<size_t> component_helpers::take_stored_food(size_t entity_id, size_t slot){
     auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
-    if(storage == nullptr or storage->empty()){ return std::nullopt; }
+    if(storage == nullptr or storage->empty()){
+        debug::log("[component_helpers::take_stored_food] entity: " + std::to_string(entity_id)
+            + (storage == nullptr ? " has no food storage" : " storage is empty"));
+        return std::nullopt;
+    }
     auto food_id = storage->take();
+    debug::log("[component_helpers::take_stored_food] entity: " + std::to_string(entity_id)
+        + ", slot: " + std::to_string(slot) + ", took item: " + std::to_string(food_id));
     return food_id;
 }
 
