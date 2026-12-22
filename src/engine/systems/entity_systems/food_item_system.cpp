@@ -84,7 +84,8 @@ void systems::food_item_system::place_item(size_t counter_id, size_t item){
     // ! don't worry the placed entity is destroyed in the interaction_system leg of this chain 
     if(head_entity == game_config::empty_entity){
         // make a new entity
-        entity_lifespan_system::get_instance().create_food(head_food_id, storage_cmp->get_item_position());
+        auto new_head_entity = entity_lifespan_system::get_instance().create_food(head_food_id, storage_cmp->get_item_position());
+        storage_cmp->set_head_entity(new_head_entity);
     }
     else{
         auto food_sprite = factories::food_factory::get_instance().build_food_sprite(head_food_id);
