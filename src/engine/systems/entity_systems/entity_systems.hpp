@@ -11,6 +11,7 @@
 #include "hud_element_builders.hpp"
 #include "quadtree.h"
 #include "events_interface.h"
+#include "queries.h"
 #include "render_layer.h"
 #include <array>
 #include <functional>
@@ -320,6 +321,7 @@ namespace systems{
             }
             ~entity_lifespan_system(){
                 event_interface::unsubscribe<events::item_from_inventory>(item_from_inventory_handler_);
+                query_interface::unsubscribe<queries::create_food_entity_query>(create_food_entity_handler_);
             }
             entity_lifespan_system(const entity_lifespan_system& other) = delete;
             entity_lifespan_system(entity_lifespan_system&& other) = delete;
@@ -376,6 +378,7 @@ namespace systems{
             size_t create_waiter_dog(size_t waiter, Vector2 position);
             // ids are centrally allocated/recycled here even for hud elements,
             // which hud_systems::hud_lifespan_system builds and tears down
+            size_t on_create_food_entity_query(const queries::create_food_entity_query& query);
             size_t next_id();
             // teardown between test scenarios - the singleton outlives them
             void clear(){
@@ -396,14 +399,17 @@ namespace systems{
             void update(float delta);
         private: // * constructor
             entity_lifespan_system()
-            : item_from_inventory_handler_([this](const events::item_from_inventory& event) -> void {on_item_from_inventory(event);}){
+            : create_food_entity_handler_([this](const queries::create_food_entity_query& query) -> size_t {return on_create_food_entity_query(query);}),
+            item_from_inventory_handler_([this](const events::item_from_inventory& event) -> void {on_item_from_inventory(event);}){
                 event_interface::subscribe<events::item_from_inventory>(item_from_inventory_handler_);
+                query_interface::subscribe<queries::create_food_entity_query>(create_food_entity_handler_);
             }
         private: // * methods and fields
             size_t fresh_id_ = 0;
             std::queue<size_t> recycled_ids_;
 
             // * handlers *
+            queries::query_handler<queries::create_food_entity_query> create_food_entity_handler_;
             events::event_handler<events::item_from_inventory> item_from_inventory_handler_;
     };
     class interaction_system{

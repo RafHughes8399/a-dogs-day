@@ -2,6 +2,7 @@
 #define ENTITY_H
 
 #include "config/config.h"
+#include "config/game_config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "hitbox.h"
@@ -19,7 +20,6 @@
 #include <queue>
 
 #include "component.h"
-
 // TODO (25 / 8 / 26) RENAME AFFTER REFACTOR IS COMPLETE, THIS IS TEMPOARARY WHILE THE REFFACTOR IS BEING INTERGRATED
 namespace ecs_entities {
     //**

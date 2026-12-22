@@ -34,7 +34,13 @@ void components::renderable_component::sprite_part::scale_by(Vector2 factor){
 void components::renderable_component::sprite_part::set_index(size_t index){
     active_index_ = index;
 }
-size_t components::renderable_component::num_bodys() const{
+void components::renderable_component::sprite_part::set_sprites(const std::vector<sprite::sprite>& sprites){
+    sprites_.clear();
+    sprites_.reserve(sprites.size());
+    for(const auto& sprite : sprites){ sprites_.push_back(sprite); }
+    if(active_index_ >= sprites_.size()){ active_index_ = 0; }
+}
+size_t components::renderable_component::num_bodies() const{
     return sprite_.size();
 }
 components::renderable_component::sprite_part* components::renderable_component::get_body(size_t index){

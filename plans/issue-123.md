@@ -98,3 +98,15 @@ so there are two phases
 
 maybe as well do issue 138 while we are at it.
 i think we need to work the other way around. sort it out for counters and then come back and do it for tables
+
+## Sub Issue 138 : Counters
+### The Storage Component Overhaul
+the storage compoennt needs the following
+- a capcity, which should inform placement 
+- and a position, which should inform where the item stored is drawn
+
+- and the head should be an item entity, there's that too. it stores the stakc of items with their food id that's fine
+- consider the component helper layer too that is how placement is actually called 
+### The Hud Element
+- simple enough
+## 

@@ -1,3 +1,4 @@
+#include "entity_systems/entity_systems.hpp"
 #include "system.h"
 #include <iostream>
 #include <string>
@@ -92,7 +93,11 @@ size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2
     std::cout << "[entity_lifespan_system::create_waiter_dog] registered waiter id="
         << id << std::endl;
     return id;
-    }
+}
+
+size_t systems::entity_lifespan_system::on_create_food_entity_query(const queries::create_food_entity_query& query){
+    return create_food(query.get_food_id(), query.get_position());
+}
 
 // ---------------- id allocation ----------------
 size_t systems::entity_lifespan_system::next_id(){

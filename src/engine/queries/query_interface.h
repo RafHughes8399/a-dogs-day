@@ -11,8 +11,8 @@
     }
 
     template<typename Q>
-    inline void unsubscribe(){
-        queries::executor_.unsubscribe(Q::get_static_type());
+    inline void unsubscribe(const queries::query_handler<Q>& handler){
+        queries::executor_.unsubscribe(Q::get_static_type(), handler.get_handler_id());
     }
     inline queries::query_result execute_query(const queries::query& query){
         return queries::executor_.execute_query(query);

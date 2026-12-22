@@ -19,6 +19,7 @@ namespace queries{
         place_decoration,
         path,
         create_hud_button,
+        create_food_entity_id,
         size
     };
     using query_result = std::variant<std::monostate, bool, size_t, std::vector<Vector2>>;
@@ -142,6 +143,26 @@ namespace queries{
             Vector2 position_;
     };
 
+    class create_food_entity_query : public query{
+        public: // * constructor and op overloads
+        create_food_entity_query(size_t food_id, Vector2 position)
+        :query(ids::create_food_entity_id), food_id_(food_id), position_(position){}
+
+        public: // * methods
+            static int get_static_type(){
+                return ids::create_food_entity_id;
+            }
+            size_t get_food_id() const{
+                return food_id_;
+            }   
+            Vector2 get_position() const{
+                return position_;
+            }
+        private: // * 
+            const size_t food_id_;
+            const Vector2 position_;
+    };
+
     class query_handler_interface{
         public: // * constructor and op overloads
             virtual ~query_handler_interface() = default;
@@ -155,6 +176,7 @@ namespace queries{
             query_result execute(const query& q){
                 return call_query(q);
             }
+            virtual size_t get_handler_id() const = 0;
         protected: // * methods and fields
             virtual query_result call_query(const query& q) = 0;
     };
@@ -164,17 +186,22 @@ namespace queries{
         public: // * constructor and op overloads
             ~query_handler() override = default;
             query_handler(std::function<query_result(const Q& q)> handle)
-            : handler_(handle){}
+            : handler_id_(next_handler_id_++), handler_(handle){}
             query_handler(const query_handler& other) = default;
 		    query_handler(query_handler&& other) = default;
 		
 		    query_handler& operator=(const query_handler& other) = default;
 		    query_handler& operator=(query_handler&& other) = default;
         public: // * methods
+            size_t get_handler_id() const override{
+                return handler_id_;
+            }
             query_result call_query(const query& q) override{
                 return handler_(static_cast<const Q&>(q));
             }
         private: // * methods and fields
+            inline static size_t next_handler_id_ = 0;
+            size_t handler_id_;
             std::function<query_result (const Q& q)> handler_;
     };
     class query_executor{
@@ -187,8 +214,10 @@ namespace queries{
             void subscribe(int query_key, std::unique_ptr<query_handler_interface> handler){
                 subscriber_map_[query_key] = std::move(handler);
             }
-            void unsubscribe(int query_key){
-                subscriber_map_.erase(query_key);
+            void unsubscribe(int query_key, size_t handler_id){
+                auto found = subscriber_map_.find(query_key);
+                if(found == subscriber_map_.end() or found->second->get_handler_id() != handler_id){ return; }
+                subscriber_map_.erase(found);
             }
         private: // * methods and fields
             std::unordered_map<int, std::unique_ptr<query_handler_interface>> subscriber_map_;

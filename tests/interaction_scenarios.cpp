@@ -534,7 +534,7 @@ SCENARIO("a waiter carries food from the counter to a seated customer",
                 REQUIRE(game.has_food(food_id.value()));
                 REQUIRE(game.state_of(waiter_id).value() == dog_config::waiter_carrying);
                 REQUIRE(game.carried_item_of(waiter_id) == food_id);
-                REQUIRE(component_managers::entity_food_storage_manager_.get_component(counter_id)->head().get_count() == 1);
+                REQUIRE(component_managers::entity_food_storage_manager_.get_component(counter_id)->head_item().get_count() == 1);
             }
 
             AND_WHEN("it walks the food to the table"){
@@ -594,7 +594,7 @@ SCENARIO("a waiter carries food from the counter to a seated customer",
                 THEN("the food is stored again and the waiter is left standing"){
                     REQUIRE_FALSE(carried_by(waiter_id).has_value());
                     REQUIRE_FALSE(game.has_food(food_id.value()));
-                    REQUIRE(component_managers::entity_food_storage_manager_.get_component(counter_id)->head().get_count() == 2);
+                    REQUIRE(component_managers::entity_food_storage_manager_.get_component(counter_id)->head_item().get_count() == 2);
                     REQUIRE(game.state_of(waiter_id).value() == dog_config::waiter_stationary);
                 }
             }

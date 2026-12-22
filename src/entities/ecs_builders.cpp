@@ -1,3 +1,5 @@
+#include "config/cafe_config.h"
+#include "config/entity_config.h"
 #include "hud_layout.hpp"
 #include "component.h"
 #include "component_managers.hpp"
@@ -241,8 +243,8 @@ void ecs_entities::build_cursor(size_t id){
     component_helpers::add_entity_positional_component(id, GetMousePosition());
     component_helpers::add_entity_mouse_input_component(id, game_config::cursor_controls);
     std::vector<sprite::sprite> sprites = {sprite_builders::build_cursor_sprite()};
-    std::vector<components::renderable_component::sprite_part> bodys = {component_builders::build_entity_sprite_part(sprites, 0)};
-    component_helpers::add_entity_renderable_component(id, bodys);
+    std::vector<components::renderable_component::sprite_part> bodies = {component_builders::build_entity_sprite_part(sprites, 0)};
+    component_helpers::add_entity_renderable_component(id, bodies);
 
     std::vector<hitbox::hitbox> hitboxes = {hitbox_builders::build_cursor_hitbox(GetMousePosition())};
     component_helpers::add_entity_collision_component(id,
@@ -257,9 +259,9 @@ void ecs_entities::build_decoration(size_t id, Vector2 position,
     component_helpers::add_entity_positional_component(id, position);
 
     std::vector<sprite::sprite> sprites = {decoration_sprite};
-    std::vector<components::renderable_component::sprite_part> bodys = {
+    std::vector<components::renderable_component::sprite_part> bodies = {
         component_builders::build_entity_sprite_part(sprites, 0)};
-    component_helpers::add_entity_renderable_component(id, bodys);
+    component_helpers::add_entity_renderable_component(id, bodies);
 
     std::vector<hitbox::hitbox> hitboxes = {decoration_hitbox};
     component_helpers::add_entity_collision_component(id,
@@ -363,7 +365,11 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
             entity_config::station_reach,
             {entity_config::station_slot_left, entity_config::station_slot_right,
              std::nullopt, std::nullopt}, interaction_config::counter_interactee);
-        component_helpers::add_entity_food_storage_component(id);
+        
+        // TODO 22/12 define a storage position offset for the counter and apply it based on the counter width and height
+        // TODO pending config changes
+        auto storage_position = Vector2Add(position, Vector2{level_config::edge_weight * 0.5f, level_config::edge_weight * 0.5f});
+        component_helpers::add_entity_food_storage_component(id, entity_config::counter_storage_capcity, storage_position);
     }
         void ecs_entities::build_wooden_food_counter(size_t id, Vector2 position){
             build_counter(id, position, sprite_builders::build_wooden_food_counter_sprite());
@@ -473,13 +479,9 @@ void ecs_entities::build_food(size_t id, Vector2 position, sprite::sprite food_s
     component_helpers::add_entity_positional_component(id, position);
 
     std::vector<sprite::sprite> sprites = {food_sprite};
-    std::vector<components::renderable_component::sprite_part> bodys = {
+    std::vector<components::renderable_component::sprite_part> bodies = {
         component_builders::build_entity_sprite_part(sprites, 0)};
-    component_helpers::add_entity_renderable_component(id, bodys);
-
-    std::vector<hitbox::hitbox> hitboxes = {hitbox_builders::build_food_hitbox(position)};
-    component_helpers::add_entity_collision_component(id,
-        component_builders::build_entity_hitbox_component(hitboxes, 0));
+    component_helpers::add_entity_renderable_component(id, bodies);
     
 }
     void ecs_entities::build_lasagna(size_t id, Vector2 position){
@@ -589,6 +591,6 @@ void ecs_entities::build_background(size_t id){
     component_helpers::add_entity_positional_component(id, Vector2{0.0f, 0.0f});
     std::vector<sprite::sprite> sprites = {sprite_builders::build_background_sprite()};
     
-    std::vector<components::renderable_component::sprite_part> bodys = {component_builders::build_entity_sprite_part(sprites, 0)};
-    component_helpers::add_entity_renderable_component(id, bodys);
+    std::vector<components::renderable_component::sprite_part> bodies = {component_builders::build_entity_sprite_part(sprites, 0)};
+    component_helpers::add_entity_renderable_component(id, bodies);
 }

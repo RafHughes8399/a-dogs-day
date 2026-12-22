@@ -226,7 +226,7 @@ namespace hud_systems{
         ~hud(){
             event_interface::unsubscribe<events::entity_selected>(entity_selected_handler_);
             event_interface::unsubscribe<events::entity_deselected>(entity_deselected_handler_);
-            query_interface::unsubscribe<queries::create_hud_button_query>();
+            query_interface::unsubscribe<queries::create_hud_button_query>(create_hud_button_handler_);
         }
         hud(const hud& other) = delete;
         hud(hud&& other) = delete;

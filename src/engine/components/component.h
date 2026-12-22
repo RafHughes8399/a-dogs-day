@@ -12,13 +12,17 @@
 #include <variant>
 #include <vector>
 
+#include "queries.h"
+#include "query_interface.h"
 #include "config/config.h"
+#include "config/game_config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "hitbox.h"
 #include "item_stack.hpp"
 #include "items.h"
 #include "path.h"
+#include "queries.h"
 #include "raylib.h"
 #include "raymath.h"
 #include "recipe.hpp"
@@ -46,8 +50,6 @@
 */
 namespace components {
 
-
-#define DIRECTIONS 4
 
 class carrier_component {
 public: // * constructor and op overloads
@@ -508,6 +510,7 @@ public: // * types
     void reset_scale();
     void scale_by(Vector2 factor);
     void set_index(size_t index);
+    void set_sprites(const std::vector<sprite::sprite>& sprites);
   private: // * methods and fields
     size_t active_index_;
     // * this handles directions, so each part has its own direction
@@ -526,7 +529,7 @@ public: // * constructor and op overloads
   renderable_component& operator=(const renderable_component& other) = default;
   renderable_component& operator=(renderable_component&& other) = default;
 public: // * methods
-  size_t num_bodys() const;
+  size_t num_bodies() const;
   sprite_part* get_body(size_t index);
   std::vector<sprite_part>& get_layers();
   void add_body(sprite_part layer);
@@ -535,7 +538,7 @@ public: // * methods
   void scale_by(Vector2 factor);
   void set_body(size_t index, sprite_part layer);
 private: // * methods and fields
-  // * body as in the partss
+  // * body as in the parts
   std::vector<sprite_part> sprite_;
 
 };
@@ -638,8 +641,15 @@ class food_storage_component {
   // ? tables to store foood
   // ? and dishwasher to store plates
     ~food_storage_component() = default;
-    food_storage_component(item_stack::item_stack items)
-    :items_(items){}
+    food_storage_component(item_stack::item_stack items, Vector2 item_position)
+    :items_(items), item_position_(item_position){
+        if(items.empty()) {head_entity_ = game_config::empty_entity;}
+        else{
+            // build the head entity
+            queries::create_food_entity_query query = {items.head().get_id(), item_position_};
+            head_entity_ = static_cast<int>(queries::query_value<size_t>(query_interface::execute_query(query)).value_or(game_config::empty_entity));
+        }
+    }
     food_storage_component(const food_storage_component& other) = default;
     food_storage_component(food_storage_component&& other) = default;
 
@@ -647,13 +657,18 @@ class food_storage_component {
     food_storage_component& operator=(food_storage_component&& other) = default;
   public: // * methods
     bool empty() const;
-    items::food_item& head();
+    items::food_item& head_item();
+    int head_entity();
     size_t size() const;
     size_t take();
+    void set_head_entity(int entity);
     void place(size_t item_id);
-  private: // * methods and fields
-    item_stack::item_stack items_;
     
+  private: // * methods and fields
+    void update_head(int new_head);
+    item_stack::item_stack items_;
+    int head_entity_;
+    Vector2 item_position_;
 };
 
 } // namespace components
@@ -665,7 +680,7 @@ namespace component_builders{
         std::queue<path::path> paths = {});
     components::renderable_component::sprite_part build_entity_sprite_part(const std::vector<sprite::sprite>& sprites, size_t index);
     components::renderable_component build_entity_renderable_component(
-        std::vector<components::renderable_component::sprite_part>& bodys);
+        std::vector<components::renderable_component::sprite_part>& bodies);
 
     components::collision_component::hitbox_component build_entity_hitbox_component(std::vector<hitbox::hitbox>& hitboxes, size_t index);
     components::collision_component build_entity_collision_component(
@@ -678,7 +693,7 @@ namespace component_builders{
     components::mouse_input_component build_entity_mouse_input_component(std::vector<game_config::input>& inputs);
     components::state_machine_component build_entity_state_machine_component(state_machine::state_machine machine);
     components::selectable_component build_entity_selectable_component(size_t kind);
-    components::food_storage_component build_entity_food_storage_component();
+    components::food_storage_component build_entity_food_storage_component(size_t capacity, Vector2 position);
     components::inventory_storage_component build_hud_inventory_storage_component();
     components::food_component build_entity_food_component(size_t item_id);
     components::item_component build_entity_item_component(items::item_ref ref);
@@ -690,7 +705,7 @@ namespace component_builders{
     components::renderable_component::sprite_part build_hud_body(std::vector<sprite::sprite>& sprites, size_t index,
         Vector2 scale = Vector2One(), Vector2 offset = Vector2Zero());
     components::renderable_component build_hud_renderable_component(
-        std::vector<components::renderable_component::sprite_part>& bodys);
+        std::vector<components::renderable_component::sprite_part>& bodies);
     components::collision_component::hitbox_component build_hud_hitbox_component(std::vector<hitbox::hitbox>& hitboxes, size_t index);
     components::collision_component build_hud_collision_component(
         components::collision_component::hitbox_component hitbox);

@@ -60,8 +60,8 @@ namespace graph{
             public: // * constructor and op overloads
             ~level_graph(){
                 if(not answers_queries_){ return; }
-                query_interface::unsubscribe<queries::can_place_decoration>();
-                query_interface::unsubscribe<queries::path_query>();
+                query_interface::unsubscribe<queries::can_place_decoration>(can_place_decoration_handler_);
+                query_interface::unsubscribe<queries::path_query>(path_query_handler_);
             }
             level_graph(int width, int height)
             : level_graph(Rectangle{0.0f, 0.0f, static_cast<float>(width), static_cast<float>(height)}, true){}

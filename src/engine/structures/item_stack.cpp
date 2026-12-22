@@ -1,4 +1,8 @@
 #include "item_stack.hpp"
+
+bool item_stack::item_stack::can_place_item() const{
+    return size() < capcity_;
+}
 bool item_stack::item_stack::empty() const { 
     return size() == 0;
 }
@@ -7,7 +11,9 @@ items::food_item& item_stack::item_stack::head(){
     return items_.back();
 }
 
-
+size_t item_stack::item_stack::get_capacity(){
+    return capcity_;
+}
 
 // size is the number of item objects - does not consider count 
 size_t item_stack::item_stack::size() const{
@@ -31,7 +37,9 @@ size_t item_stack::item_stack::total() const{
     return count;
 }
 void item_stack::item_stack::place(size_t item_id){
-    push(item_id);
+    if(can_place_item()){
+        push(item_id);
+    }
 }void item_stack::item_stack::pop(){
     if(not empty()){
         items_.pop_back();
