@@ -88,3 +88,13 @@ should only be a stack of one. that way.
 this would also be good for the cotuner ingeneral to establish some limit. can help with the counter picking algorithm. note this in an issue for now and return later
 
 this should also encompass the visual draw offset fix
+
+the storage component should have a position for the item to be rendered. on placing, we construct theitem with a positional and renderable compoennt
+
+so there are two phases 
+1. introduce the storage component into the table 
+2. adjust storage component to hold the position and update the item's position. this means the head becomes an item entity with a positional and renderable, no collision
+3. limit the storage.
+
+maybe as well do issue 138 while we are at it.
+i think we need to work the other way around. sort it out for counters and then come back and do it for tables

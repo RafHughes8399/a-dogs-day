@@ -653,6 +653,7 @@ class food_storage_component {
     void place(size_t item_id);
   private: // * methods and fields
     item_stack::item_stack items_;
+    
 };
 
 } // namespace components

@@ -375,6 +375,8 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
             entity_config::station_reach,
             {entity_config::station_slot_left, entity_config::station_slot_right,
              std::nullopt, std::nullopt}, interaction_config::table_interactee);
+            // for issue 123, pending counter work
+             //component_helpers::add_entity_food_storage_component(id);
     }
         void ecs_entities::build_dining_table(size_t id, Vector2 position){
             build_table(id, position, sprite_builders::build_dining_table_sprite());
