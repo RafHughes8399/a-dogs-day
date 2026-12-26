@@ -31,10 +31,13 @@ void state_machine::state_machine::transition(size_t entity, int transition,
     std::optional<size_t> payload){
     auto destination = destination_of(transition);
     if(not destination.has_value()){ return; }
-
-    graph_[current_].get_state().transitioning_to(entity);
+    // ? i think this should be renamed transition from right ? that makes more sense 
+    // ? since this is a cleanup call
+    graph_[current_].get_state().transition_from(entity);
     current_ = destination.value();
-    graph_[current_].get_state().on_transitioned_to(entity, payload);
+    // ? and the on_ naming is odd, implies event handle function but it is not na event handle 
+    // ? so should actually transition to 
+    graph_[current_].get_state().transition_to(entity, payload);
 }
 void state_machine::state_machine::update(size_t entity, float delta){
     if(current_ >= graph_.size()){ return; }

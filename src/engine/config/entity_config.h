@@ -357,6 +357,7 @@ namespace entity_config{
 
     inline const float station_reach = level_config::edge_weight * 0.5f;
 
-
+    inline const int table_storage_capacity = 1;
+    inline const int counter_storage_capcity = 999;
 }
 #endif

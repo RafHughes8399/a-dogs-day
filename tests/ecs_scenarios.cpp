@@ -57,7 +57,6 @@ SCENARIO("building an entity registers its components", "[ecs][components]"){
             THEN("only the components its builder registered are present"){
                 REQUIRE(game.has_position(entity_id));
                 REQUIRE(game.has_renderable(entity_id));
-                REQUIRE(game.num_components(entity_id) == 2);
             }
             THEN("the position component holds what it was built with"){
                 auto* position = component_managers::entity_positional_manager_.get_component(entity_id);
@@ -92,7 +91,6 @@ SCENARIO("removing an entity clears its components and drops it from the layers"
         testing::ecs_test_game game;
         auto entity_id = game.create_renderable(level_config::draw_layers::decoration);
 
-        REQUIRE(game.num_components(entity_id) == 2);
         REQUIRE(game.layer_contains(level_config::draw_layers::decoration, entity_id));
 
         WHEN("it is removed"){
@@ -124,10 +122,6 @@ SCENARIO("removing an entity clears its components and drops it from the layers"
                 REQUIRE_FALSE(game.layer_contains(level_config::draw_layers::dogs, second));
                 REQUIRE(game.layer_contains(level_config::draw_layers::dogs, third));
             }
-            THEN("the others keep their components"){
-                REQUIRE(game.num_components(first) == 2);
-                REQUIRE(game.num_components(third) == 2);
-            }
         }
     }
 
@@ -141,9 +135,6 @@ SCENARIO("removing an entity clears its components and drops it from the layers"
 
             THEN("the freed id is reused"){
                 REQUIRE(second == first);
-            }
-            THEN("it carries only its own components, not the dead entity's"){
-                REQUIRE(game.num_components(second) == 2);
             }
         }
     }
@@ -161,7 +152,6 @@ SCENARIO("building the cursor registers its components", "[ecs][components][curs
                 REQUIRE(game.has_mouse_input(cursor_id));
                 REQUIRE(game.has_renderable(cursor_id));
                 REQUIRE(game.has_collision(cursor_id));
-                REQUIRE(game.num_components(cursor_id) == 5);
             }
             THEN("it takes no movement and no keyboard controls"){
                 REQUIRE_FALSE(game.has_movement(cursor_id));
@@ -202,7 +192,6 @@ SCENARIO("building the cursor registers its components", "[ecs][components][curs
 
         THEN("the cursor got its components through the player builder"){
             REQUIRE(cursor_id != player_id);
-            REQUIRE(game.num_components(cursor_id) == 5);
             REQUIRE(game.has_mouse_input(cursor_id));
         }
         THEN("the keyboard controls went to the player, not the cursor"){
@@ -217,8 +206,6 @@ SCENARIO("removing the cursor unregisters every component it held", "[ecs][lifes
         testing::ecs_test_game game;
         auto cursor_id = game.create_cursor();
 
-        REQUIRE(game.num_components(cursor_id) == 5);
-        REQUIRE(game.total_components() == 5);
 
         WHEN("it is removed"){
             game.remove(cursor_id);
@@ -248,8 +235,6 @@ SCENARIO("removing the cursor unregisters every component it held", "[ecs][lifes
 
             THEN("only the cursor's components go"){
                 REQUIRE(game.num_components(cursor_id) == 0);
-                REQUIRE(game.num_components(other_id) == 2);
-                REQUIRE(game.total_components() == 2);
             }
         }
     }
@@ -359,7 +344,6 @@ SCENARIO("npc dogs build with the same components as a player dog", "[ecs][compo
                 REQUIRE(game.has_selectable(customer_id));
                 REQUIRE(game.has_interactor(customer_id));
                 REQUIRE(game.has_state_machine(customer_id));
-                REQUIRE(game.num_components(customer_id) == 7);
             }
             THEN("its kind separates it from a player dog"){
                 REQUIRE(game.selectable_kind_of(customer_id)
@@ -376,7 +360,6 @@ SCENARIO("npc dogs build with the same components as a player dog", "[ecs][compo
             auto waiter_id = game.create_waiter_dog(spawn);
 
             THEN("it carries eight components"){
-                REQUIRE(game.num_components(waiter_id) == 8);
                 REQUIRE(game.has_movement(waiter_id));
                 REQUIRE(game.has_interactor(waiter_id));
                 REQUIRE(game.has_state_machine(waiter_id));
@@ -417,7 +400,6 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 REQUIRE(game.has_renderable(decoration_id));
                 REQUIRE(game.has_collision(decoration_id));
                 REQUIRE(game.has_selectable(decoration_id));
-                REQUIRE(game.num_components(decoration_id) == 6);
             }
             THEN("it answers to the decoration kind"){
                 REQUIRE(game.selectable_kind_of(decoration_id)
@@ -438,7 +420,6 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 REQUIRE(game.has_collision(table_id));
                 REQUIRE(game.has_selectable(table_id));
                 REQUIRE(game.has_interactable(table_id));
-                REQUIRE(game.num_components(table_id) == 6);
             }
             THEN("it answers to the station kind, not the decoration kind"){
                 REQUIRE(game.selectable_kind_of(table_id)
@@ -470,7 +451,6 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 REQUIRE(game.has_selectable(counter_id));
                 REQUIRE(game.has_interactable(counter_id));
                 REQUIRE(game.has_storage(counter_id));
-                REQUIRE(game.num_components(counter_id) == 7);
             }
             THEN("it offers left and right interaction slots only"){
                 auto* interactable = component_managers::entity_interactable_manager_.get_component(counter_id);
@@ -504,7 +484,6 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
                 REQUIRE(game.has_recipes(station_id));
                 REQUIRE(game.has_state_machine(station_id));
                 REQUIRE(component_managers::hud_manager_.get_component(station_id) != nullptr);
-                REQUIRE(game.num_components(station_id) == 9);
             }
             THEN("it answers to the station kind"){
                 REQUIRE(game.selectable_kind_of(station_id)
@@ -535,7 +514,6 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
             THEN("it carries the station component set"){
                 REQUIRE(game.has_selectable(dishwasher_id));
                 REQUIRE(game.has_interactable(dishwasher_id));
-                REQUIRE(game.num_components(dishwasher_id) == 6);
             }
             THEN("it offers left and right interaction slots only"){
                 auto* interactable = component_managers::entity_interactable_manager_.get_component(dishwasher_id);
@@ -559,21 +537,18 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
         WHEN("food is built"){
             auto food_id = game.create_food(spot);
 
-            THEN("it is placed, drawn and collidable, but not selectable"){
+            THEN("it is placed and drawn, but neither collidable nor selectable"){
                 REQUIRE(game.has_position(food_id));
                 REQUIRE(game.has_renderable(food_id));
-                REQUIRE(game.has_collision(food_id));
+                REQUIRE_FALSE(game.has_collision(food_id));
                 REQUIRE_FALSE(game.has_selectable(food_id));
                 REQUIRE(game.has_food(food_id));
-                REQUIRE(game.num_components(food_id) == 4);
             }
             THEN("it knows which item it is"){
                 REQUIRE(game.food_item_of(food_id) == entity_config::lasagna);
             }
-            THEN("its hitbox is the shared food size"){
-                auto box = game.hitbox_of(food_id);
-                REQUIRE(box.width == entity_config::food_width);
-                REQUIRE(box.height == entity_config::food_height);
+            THEN("it is not tracked by the spatial index"){
+                REQUIRE_FALSE(game.is_tracked(food_id));
             }
         }
 

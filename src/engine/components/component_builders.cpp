@@ -11,8 +11,8 @@ components::movement_component component_builders::build_entity_movement_compone
 components::renderable_component::sprite_part component_builders::build_entity_sprite_part(const std::vector<sprite::sprite>& sprites, size_t index){
     return components::renderable_component::sprite_part(sprites, index);
 }
-components::renderable_component component_builders::build_entity_renderable_component(std::vector<components::renderable_component::sprite_part>& bodys){
-    return components::renderable_component(bodys);
+components::renderable_component component_builders::build_entity_renderable_component(std::vector<components::renderable_component::sprite_part>& bodies){
+    return components::renderable_component(bodies);
 }
 components::collision_component::hitbox_component component_builders::build_entity_hitbox_component(std::vector<hitbox::hitbox>& hitboxes, size_t index){
     return components::collision_component::hitbox_component(hitboxes, index);
@@ -39,8 +39,8 @@ components::state_machine_component component_builders::build_entity_state_machi
 components::selectable_component component_builders::build_entity_selectable_component(size_t kind){
     return components::selectable_component(kind);
 }
-components::food_storage_component component_builders::build_entity_food_storage_component(){
-    return components::food_storage_component(item_stack::item_stack());
+components::food_storage_component component_builders::build_entity_food_storage_component(size_t capacity, Vector2 position){
+    return components::food_storage_component(item_stack::item_stack(capacity), position);
 }
 components::food_component component_builders::build_entity_food_component(size_t item_id){
     return components::food_component(item_id);
@@ -65,8 +65,8 @@ components::renderable_component::sprite_part component_builders::build_hud_body
     Vector2 scale, Vector2 offset){
     return components::renderable_component::sprite_part(sprites, index, scale, offset);
 }
-components::renderable_component component_builders::build_hud_renderable_component(std::vector<components::renderable_component::sprite_part>& bodys){
-    return components::renderable_component(bodys);
+components::renderable_component component_builders::build_hud_renderable_component(std::vector<components::renderable_component::sprite_part>& bodies){
+    return components::renderable_component(bodies);
 }
 components::collision_component::hitbox_component component_builders::build_hud_hitbox_component(std::vector<hitbox::hitbox>& hitboxes, size_t index){
     return components::collision_component::hitbox_component(hitboxes, index);
@@ -91,4 +91,8 @@ components::owner_component component_builders::build_hud_owner_component(size_t
 }
 components::inventory_storage_component component_builders::build_hud_inventory_storage_component(){
     return components::inventory_storage_component();
+}
+
+components::hud_text_component component_builders::build_hud_text_component(std::string &text, float font_size, float spacing){
+    return components::hud_text_component(text, font_size, spacing);
 }

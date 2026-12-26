@@ -93,6 +93,9 @@ namespace items{
             size_t category_;
             std::string name_;
             Vector2 size_;
+            // will need exteneding to include a description 
+            // and expereince 
+            // and level threshold 
     };
     class item_encyclopedia{
         public: // * constructor and op overloads

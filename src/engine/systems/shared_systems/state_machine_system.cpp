@@ -42,7 +42,7 @@ void systems::state_machine_system::on_player_work_station(const events::player_
     transition(event.get_station_id(), state_machine_config::player_engaged);
 }
 
-
+// //fewfnio
 void systems::state_machine_system::on_started_path(const events::dog_started_path& event){
     transition(event.get_id(), dog_config::path_created);
 }

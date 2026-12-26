@@ -15,6 +15,9 @@ std::vector<size_t> components::interactor_component::get_interactions(){
 void components::interactor_component::interact_with(size_t entity_id){
     target_ = entity_id;
 }
+void components::interactor_component::set_interactions(const std::vector<size_t>& interactions){
+    interactions_ = interactions;
+}
 void components::interactor_component::stop_interacting(){
     target_ = std::nullopt;
 }

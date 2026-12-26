@@ -50,10 +50,10 @@ bool systems::interaction_system::establish_handhsake(size_t interactor_id, size
 }
 
 bool systems::interaction_system::in_reach(size_t interactor_id, size_t interactable_id){
-    auto* interactor = component_managers::entity_interactor_manager_.get_component(interactor_id);
-    auto* interactable = component_managers::entity_interactable_manager_.get_component(interactable_id);
-    auto* interactor_collision = component_managers::entity_collision_manager_.get_component(interactor_id);
-    auto* interactable_collision = component_managers::entity_collision_manager_.get_component(interactable_id);
+    auto interactor = component_managers::entity_interactor_manager_.get_component(interactor_id);
+    auto interactable = component_managers::entity_interactable_manager_.get_component(interactable_id);
+    auto interactor_collision = component_managers::entity_collision_manager_.get_component(interactor_id);
+    auto interactable_collision = component_managers::entity_collision_manager_.get_component(interactable_id);
     if(not (interactor and interactable and interactor_collision and interactable_collision)){ return false; }
 
     Rectangle interactor_box = interactor->get_interaction_box(
@@ -76,7 +76,7 @@ void systems::interaction_system::on_destroyed_entity(const events::remove_entit
 
 void systems::interaction_system::on_moved_entity(const events::move_entity& event){
     auto interactor_id = event.get_id();
-    auto* interactor = component_managers::entity_interactor_manager_.get_component(interactor_id);
+    auto interactor = component_managers::entity_interactor_manager_.get_component(interactor_id);
     if(interactor == nullptr){ return; }
 
     auto target = interactor->get_target();
@@ -96,7 +96,7 @@ void systems::interaction_system::on_moved_entity(const events::move_entity& eve
 }
 void systems::interaction_system::on_path_finished(const events::dog_completed_path& event){
     auto dog_id = event.get_id();
-    auto* interactor = component_managers::entity_interactor_manager_.get_component(dog_id);
+    auto interactor = component_managers::entity_interactor_manager_.get_component(dog_id);
     if(interactor == nullptr){
         debug::log("[interaction_system::on_path_finished] dog: " + std::to_string(dog_id)
             + " has no interactor component - no interaction");
@@ -224,33 +224,21 @@ void systems::interaction_system::waiter_counter_pickup(size_t waiter, size_t co
     // * 3. maybe the dog needs a carrier component, or maybe the food entity needs a "movement" component ?
     // * no, no ,no in the dog state, the dog will hold a food id, then the state update will take the dog position,
     // * and the update the food position's accordingly
-    // ! first state check guard, only perform this if not carrying !!!!!!!!
-    // ! cannot pick up if carrying ! must place  down instead !
-    auto waiter_state = component_managers::entity_state_machine_manager_.get_component(waiter);
-    if(not waiter_state){
-        debug::log("[waiter counter pickup interaction] no waiter state");
-        return;
-    }
-    if(waiter_state->get_machine().get_current_state()->get_state_id() == dog_config::waiter_carrying){
-        debug::log("[waiter counter pickup interaction] waiter is in the carrying state, cannot pickup");
-        return; 
-    }
-    auto* waiter_position = component_managers::entity_positional_manager_.get_component(waiter);
+    //// ! first state check guard, only perform this if not carrying !!!!!!!!
+    //// ! cannot pick up if carrying ! must place  down instead !
+    // ! now mitigated by the state machine, which specifies what interactions are available
+    auto waiter_position = component_managers::entity_positional_manager_.get_component(waiter);
     if(not waiter_position){ 
         debug::log("[waiter counter pickup interaction] no waiter position ");
         return; 
     }
 
-    auto food_opt = food_item_system::get_instance().take_item(counter);
-    if(not food_opt.has_value()){ 
+    auto food_entity_opt = food_item_system::get_instance().take_item(counter);
+    if(not food_entity_opt.has_value()){ 
         debug::log("[waiter counter pickup interaction] no food on the counter ");
         return; 
     }
-
-    auto dog_mouth_position = Vector2Add(waiter_position->get_position(), carrier_system::mouth_offset(waiter));
-    auto food_id = entity_lifespan_system::get_instance().create_food(food_opt.value(), dog_mouth_position);
-
-
+    auto food_id = food_entity_opt.value();
     // * update the carrier component
     auto waiter_carrier = component_managers::entity_carrier_manager_.get_component(waiter);
     if(waiter_carrier){
@@ -265,20 +253,9 @@ void systems::interaction_system::waiter_counter_pickup(size_t waiter, size_t co
 }
 void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_t counter, float delta){
     (void) delta;
-    // ! first guard ! check that is carrying ! cannot put down if not carrying ! 
+    //// ! first guard ! check that is carrying ! cannot put down if not carrying ! 
+    // ! now mitigated by the state machine, which specifies what interactions are available
     debug::log("waiter-counter place down interaction attempt");
-    auto waiter_state = component_managers::entity_state_machine_manager_.get_component(waiter);
-    if(not waiter_state){
-        debug::log("[waiter-counter place down interaction] - no waiter state");
-        return;
-    }
-    if(waiter_state->get_machine().get_current_state()->get_state_id() != dog_config::waiter_carrying){
-        debug::log("[waiter-counter place down interaction] - dog is not in carrying state");
-        debug::log("[waiter-counter place down interaction] - dog is " + std::to_string(waiter_state->get_machine().get_current_state()->get_state_id()));
-        debug::log("[waiter-counter place down interaction] - carrying is " + std::to_string(dog_config::waiter_carrying));
-        
-        return;
-    }
     // * 1. get the carried item
     auto waiter_carrier = component_managers::entity_carrier_manager_.get_component(waiter);
     if(not waiter_carrier) {
@@ -291,6 +268,7 @@ void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_
         return;
     }
     auto food_entity_id = food_entity_opt.value();
+
     // * 2. get the counter storage item
     auto counter_storage = component_managers::entity_food_storage_manager_.get_component(counter);
     if(not counter_storage){
@@ -315,15 +293,8 @@ void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_
 void systems::interaction_system::waiter_table_serve(size_t waiter, size_t table, float delta){
     (void) delta;
     debug::log("waiter table serve interaction attempt");
-    // ! again the waiter must be carrying to serve
-    auto waiter_state = component_managers::entity_state_machine_manager_.get_component(waiter);
-    if(not waiter_state or waiter_state->get_machine().get_current_state()->get_state_id() != dog_config::waiter_carrying){
-        debug::log("[waiter table serve attempt: ] - state is not carrying, cannot serve");
-        debug::log("[waiter table serve attempt: ] - state is " + std::to_string(waiter_state->get_machine().get_current_state()->get_state_id()));
-        debug::log("[waiter table serve attempt: ] - state should be " + std::to_string(dog_config::waiter_carrying));
-        return;
-    }
-    
+    //// ! again the waiter must be carrying to serve
+    // ! now mitigated by the state machine, which specifies what interactions are available
     // get the table
     auto table_position = component_managers::entity_positional_manager_.get_component(table);
     if(not table_position) {
@@ -347,8 +318,7 @@ void systems::interaction_system::waiter_table_serve(size_t waiter, size_t table
         + ", table: " + std::to_string(table)
         + ", dropped food: " + std::to_string(food)
         + ", carrier carrying: " + std::string(waiter_carrier->is_carrying() ? "yes" : "no")
-        + ", carried entity: " + (carried_after_drop.has_value() ? std::to_string(carried_after_drop.value()) : std::string("none"))
-        + ", state: " + std::to_string(waiter_state->get_machine().get_current_state()->get_state_id()));
+        + ", carried entity: " + (carried_after_drop.has_value() ? std::to_string(carried_after_drop.value()) : std::string("none")));
 
     movement_system::get_instance().update_position(food, food_place_position);
 }   

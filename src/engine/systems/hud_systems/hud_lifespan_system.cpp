@@ -3,10 +3,10 @@
 #include <string>
 #include "hud_systems/hud_systems.hpp"
 #include "menus.h"
-#include "system.h"
 #include "component_helpers.hpp"
 #include "hud_element_builders.hpp"
 #include <raylib.h>
+#include "system.h"
 size_t hud_systems::hud_lifespan_system::create_element(size_t owner, std::function<void(size_t)> build){
     if(component_managers::hud_manager_.get_component(owner) == nullptr){
         return static_cast<size_t>(game_config::empty_entity);
@@ -82,6 +82,10 @@ size_t hud_systems::hud_lifespan_system::create_shop_menu(){
 
     systems::menu_navigation_system::get_instance().add_root(menus::menu_ids::shop, root);
     return root;
+}
+size_t hud_systems::hud_lifespan_system::create_text(size_t owner, Vector2 position, std::string text, Font font, float font_size, float spacing,  Color tint){
+    return create_element(owner, 
+        [position, text, font, font_size, spacing, tint](size_t id) -> void {text_builders::build_text(id, position, text, font, font_size, spacing, tint);});
 }
 std::optional<size_t> hud_systems::hud_lifespan_system::request_button(size_t owner, size_t kind, Vector2 position, size_t subject){
     queries::create_hud_button_query query(owner, kind, position, subject);

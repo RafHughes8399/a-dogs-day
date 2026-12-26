@@ -98,3 +98,77 @@ so there are two phases
 
 maybe as well do issue 138 while we are at it.
 i think we need to work the other way around. sort it out for counters and then come back and do it for tables
+
+## Sub Issue 138 : Counters
+### The Storage Component Overhaul
+the storage compoennt needs the following
+- a capcity, which should inform placement 
+- and a position, which should inform where the item stored is drawn x 
+
+- and the head should be an item entity, there's that too. it stores the stakc of items with their food id that's fine x 
+- consider the component helper layer too that is how placement is actually called 
+
+
+ok these layers are in place
+
+
+## The interaction behaviour
+- adjust the pick up and place down interaction behaviours to match this new implementation
+- ok the fixi s partially there. now we need to cap the interactions performed with an interactor and interactee to one per interaction bout i suppose
+- place still neesd adjusting maybe i think but we can come back to that.
+
+mayeb not it is being desotryed, but perhaps make a note [done]
+what is happening:
+>the dog is picking up the food and then immediately placing it down
+
+why
+> the interaction system gathers all performable interactions and then performs them in the same frame
+
+and then we unifrom switch to queuing instead of exectugin 
+
+### The Hud Element and config
+- simple enough, read the stack size and render it. can be a pointer to avoid explicit updating. just care for dangling pointers. that should be fine because the hud component should clean itsself up before the entity components do
+- and while you're there fix up the config todo note
+
+- before we continue we need some solution for rendering this. i think making a 
+- maybe a text component ? and then its like an ascii keyed sprite sheet ?
+- so we make a sprite sheet  that goes 0 - 9
+- it is the test system that would manage loading, rendering, and 
+- and then you can scale for font size. ok 
+
+- so the text compoennt would store the raw string of the text that we need
+- and then you read reach character, map using the config index and then you get the sprite toredner. that is quite an expensive solution thought 
+
+
+i guess the easier way is to just make a text component which acts like a renderable component but it acts on a text class whose render behaviour just calls drawtextex. then you can choose font.
+
+the text class can be simple, just stores the string 
+and the text system to do the rendering
+
+sprite just stores the texture so text can just store the text
+and then renderable stores everything else so the text compoent should also store everything else and then 
+pass it in
+
+it should be strucutrally and behaviourally the same as sprite and renderable 
+
+so you have a text component for hud elements which is then render if in the camera frame ok simple enough
+
+lets start with that slice for now
+
+the following is needed for text setup
+- the text class with the string / char * of content 
+- the hud text component, and manager containing the size the fontt, the spacing and the tint
+
+and then to integrate it into the counter 
+- we require a new hud component for the counter
+- which then takes in the text element which is built currently with the text component and the positional component
+- on construction is supplied by the counters item position offset and items_.size()
+- then amend the take and place to adjust the hud text component. how can we align those. that can be handled by the text system 
+
+
+- we need the text builder
+- then the hud lifespan creator
+- then the hud element builder
+- then the hud element builder  is called by the entity lifespan create
+- i need the hud lifespan create layer still 
+## and then we go back to 123 and do it for table, sans hud element 

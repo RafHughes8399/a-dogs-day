@@ -4,6 +4,8 @@
 #include "raylib.h"
 #include <vector>
 
+#define DIRECTIONS 4
+
 namespace game_config {
     // * keyboard and mouse actions are separate enums, and `control`/`mouse_input`
     // * are separate structs, so a keyboard binding cannot carry a mouse action

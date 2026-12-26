@@ -2,6 +2,7 @@
 #define ENTITY_H
 
 #include "config/config.h"
+#include "config/game_config.h"
 #include "events.h"
 #include "events_interface.h"
 #include "hitbox.h"
@@ -19,7 +20,6 @@
 #include <queue>
 
 #include "component.h"
-
 // TODO (25 / 8 / 26) RENAME AFFTER REFACTOR IS COMPLETE, THIS IS TEMPOARARY WHILE THE REFFACTOR IS BEING INTERGRATED
 namespace ecs_entities {
     //**
@@ -33,7 +33,7 @@ namespace ecs_entities {
     void build_player(size_t player_id, size_t cursor_id);
     void build_dog(size_t id, Vector2 position,
         const std::vector<std::vector<sprite::sprite>>& sprites, hitbox::hitbox dog_hitbox,
-        size_t kind, float reach, std::vector<size_t> interactor_interactions = {});
+        size_t kind, float reach, state_machine::state_machine machine);
         void build_khiri(size_t id);
         void build_mack(size_t id);
 

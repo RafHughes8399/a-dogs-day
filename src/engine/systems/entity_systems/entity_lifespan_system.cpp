@@ -1,3 +1,4 @@
+#include "entity_systems/entity_systems.hpp"
 #include "system.h"
 #include <iostream>
 #include <string>
@@ -29,6 +30,7 @@ size_t systems::entity_lifespan_system::create_counter(size_t counter, Vector2 p
     auto id = create([](size_t id, size_t counter, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, counter, position); },
         counter, position, level_config::draw_layers::stations);
     // executed, never queued - dbs::cooking_system must see the counter this frame
+    hud_builders::build_counter_hud(id);
     events::counter_created created{id};
     event_interface::execute_event(created);
     return id;
@@ -92,7 +94,11 @@ size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2
     std::cout << "[entity_lifespan_system::create_waiter_dog] registered waiter id="
         << id << std::endl;
     return id;
-    }
+}
+
+size_t systems::entity_lifespan_system::on_create_food_entity_query(const queries::create_food_entity_query& query){
+    return create_food(query.get_food_id(), query.get_position());
+}
 
 // ---------------- id allocation ----------------
 size_t systems::entity_lifespan_system::next_id(){

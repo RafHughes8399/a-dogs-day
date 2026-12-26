@@ -59,9 +59,13 @@ namespace button_builders {
 namespace icon_builders{
     void build_recipe_icon(size_t id, Vector2 position, components::recipes_component* recipes);
 }
+namespace text_builders{
+    void build_text(size_t id, Vector2 position, std::string text, Font font, float font_size, float spacing, Color tint);
+}
 namespace hud_builders {
     void build_decoration_hud(size_t owner);
     void build_cooking_station_hud(size_t station_id);
+    void build_counter_hud(size_t counter_id);
 }
 namespace page_builders {
     void build_menu_page(size_t id, Rectangle frame);

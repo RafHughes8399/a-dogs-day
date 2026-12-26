@@ -2,10 +2,7 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "config/cafe_config.h"
-#include "factories.hpp"
-#include <cassert>
-#include <cmath>
-
+#include "debug_log_interface.h"
 void component_helpers::register_entity_positional_component(size_t entity_id, components::position_component component){
     component_managers::entity_positional_manager_.register_component(entity_id, std::move(component));
 }
@@ -84,6 +81,10 @@ void component_helpers::register_hud_owner_component(size_t hud_id, components::
 void component_helpers::register_hud_inventory_storage_component(size_t hud_id, components::inventory_storage_component component){
     component_managers::hud_inventory_storage_manager_.register_component(hud_id, std::move(component));
 }
+void component_helpers::register_hud_text_component(size_t hud_id, components::hud_text_component component){
+    component_managers::hud_text_manager_.register_component(hud_id, component);
+}
+
 void component_helpers::add_entity_positional_component(size_t entity_id, Vector2 position){
     register_entity_positional_component(entity_id,
         component_builders::build_entity_positional_component(position));
@@ -92,6 +93,14 @@ void component_helpers::add_entity_movement_component(size_t entity_id, Vector2 
     Vector2 direction_scalar, std::queue<path::path> paths){
     register_entity_movement_component(entity_id,
         component_builders::build_entity_movement_component(move_speed, direction_scalar, std::move(paths)));
+}
+bool component_helpers::set_entity_sprites(size_t entity_id, const std::vector<std::vector<sprite::sprite>>& sprites){
+    auto* renderable = component_managers::entity_renderable_manager_.get_component(entity_id);
+    if(renderable == nullptr or sprites.size() != renderable->num_bodies()){ return false; }
+    for(size_t i = 0; i < sprites.size(); ++i){
+        renderable->get_body(i)->set_sprites(sprites[i]);
+    }
+    return true;
 }
 void component_helpers::add_entity_renderable_component(size_t entity_id,
     std::vector<components::renderable_component::sprite_part>& sprite){
@@ -129,9 +138,9 @@ void component_helpers::add_entity_selectable_component(size_t entity_id, size_t
     register_entity_selectable_component(entity_id,
         component_builders::build_entity_selectable_component(kind));
 }
-void component_helpers::add_entity_food_storage_component(size_t entity_id){
+void component_helpers::add_entity_food_storage_component(size_t entity_id, size_t capacity, Vector2 storage_position){
     register_entity_food_storage_component(entity_id,
-        component_builders::build_entity_food_storage_component());
+        component_builders::build_entity_food_storage_component(capacity, storage_position));
 }
 void component_helpers::add_entity_food_component(size_t entity_id, size_t item_id){
     register_entity_food_component(entity_id,
@@ -165,9 +174,9 @@ void component_helpers::add_hud_positional_component(size_t hud_id, Vector2 posi
         component_builders::build_hud_positional_component(position));
 }
 void component_helpers::add_hud_renderable_component(size_t hud_id,
-    std::vector<components::renderable_component::sprite_part>& bodys){
+    std::vector<components::renderable_component::sprite_part>& bodies){
     register_hud_renderable_component(hud_id,
-        component_builders::build_hud_renderable_component(bodys));
+        component_builders::build_hud_renderable_component(bodies));
 }
 void component_helpers::add_hud_collision_component(size_t hud_id,
     components::collision_component::hitbox_component hitbox){
@@ -201,7 +210,10 @@ void component_helpers::add_hud_inventory_storage_component(size_t hud_id){
     register_hud_inventory_storage_component(hud_id,
         component_builders::build_hud_inventory_storage_component());
 }
-
+void component_helpers::add_hud_text_component(size_t hud_id, std::string text, Font font, float font_size, float spacing, Color tint){
+    // TODO EXTEND HUD TEXT COMPONENT BUILDER TO TAKE FONT AND COLOR ARG WHEN READY
+    register_hud_text_component(hud_id, component_builders::build_hud_text_component(text, font_size, spacing));
+}
 void component_helpers::create_offset_position_list(Rectangle box, std::array<std::optional<Vector2>, DIRECTIONS>& positions){
     // * a half edgeweight step lands on the centre of the neighbouring cell, the
     // * point furthest from either boundary - cell_at floors, so it resolves there
@@ -241,35 +253,27 @@ void component_helpers::set_active_index(size_t entity_id, size_t slot, size_t i
 }
 void component_helpers::add_stored_food(size_t entity_id, size_t slot, size_t food_id){
     auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
-    if(storage == nullptr){ return; }
+    if(storage == nullptr){
+        debug::log("[component_helpers::add_stored_food] entity: " + std::to_string(entity_id) + " has no food storage");
+        return;
+    }
+    debug::log("[component_helpers::add_stored_food] entity: " + std::to_string(entity_id)
+        + ", slot: " + std::to_string(slot) + ", item: " + std::to_string(food_id));
     storage->place(food_id);
-    update_food_sprite(entity_id, slot);
 }
 std::optional<size_t> component_helpers::take_stored_food(size_t entity_id, size_t slot){
     auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
-    if(storage == nullptr or storage->empty()){ return std::nullopt; }
+    if(storage == nullptr or storage->empty()){
+        debug::log("[component_helpers::take_stored_food] entity: " + std::to_string(entity_id)
+            + (storage == nullptr ? " has no food storage" : " storage is empty"));
+        return std::nullopt;
+    }
     auto food_id = storage->take();
-    update_food_sprite(entity_id, slot);
+    debug::log("[component_helpers::take_stored_food] entity: " + std::to_string(entity_id)
+        + ", slot: " + std::to_string(slot) + ", took item: " + std::to_string(food_id));
     return food_id;
 }
-void component_helpers::update_food_sprite(size_t entity_id, size_t slot){
-    auto* storage = component_managers::entity_food_storage_manager_.get_component(entity_id);
-    auto* renderable = component_managers::entity_renderable_manager_.get_component(entity_id);
-    if(storage == nullptr or renderable == nullptr){ return; }
-    if(storage->empty()){
-        renderable->remove_body(slot);
-        return;
-    }
-    auto food_id = storage->head().get_id();
-    if(food_id >= entity_config::foods_size){ return; }
-    std::vector<sprite::sprite> sprite = {factories::food_factory::get_instance().build_food_sprite(food_id, entity_config::food_draw_offset)};
-    auto sprite_part = component_builders::build_entity_sprite_part(sprite, 0);
-    if(renderable->get_body(slot) != nullptr){
-        renderable->set_body(slot, sprite_part);
-        return;
-    }
-    renderable->add_body(sprite_part);
-}
+
 // writes sprite and hitbox indices together. missing either component is fine
 void component_helpers::set_facing_index(size_t entity_id, size_t index){
     if(auto* renderable = component_managers::entity_renderable_manager_.get_component(entity_id)){
@@ -390,6 +394,9 @@ void component_helpers::unregister_hud_owner_component(size_t hud_id){
 void component_helpers::unregister_hud_inventory_storage_component(size_t hud_id){
     component_managers::hud_inventory_storage_manager_.unregister_component(hud_id);
 }
+void component_helpers::unregister_hud_text_component(size_t hud_id){
+    component_managers::hud_text_manager_.unregister_component(hud_id);
+}
 
 // blanket teardown - erase on a missing key is a no-op, so this is correct
 // for every entity kind without tracking what a builder registered
@@ -422,6 +429,7 @@ void component_helpers::unregister_all_hud_components(size_t hud_id){
     unregister_hud_recipe_icon_component(hud_id);
     unregister_hud_owner_component(hud_id);
     unregister_hud_inventory_storage_component(hud_id);
+    unregister_hud_text_component(hud_id);
 }
 
 // total components registered across every manager
@@ -457,6 +465,7 @@ size_t component_helpers::num_registered_hud_components(size_t hud_id){
     count += component_managers::hud_recipe_icon_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_owner_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_inventory_storage_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
+    count += component_managers::hud_text_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     return count;
 }
 
@@ -476,6 +485,7 @@ void component_helpers::clear_all_hud_components(){
     component_managers::hud_recipe_icon_manager_.clear();
     component_managers::hud_owner_manager_.clear();
     component_managers::hud_inventory_storage_manager_.clear();
+    component_managers::hud_text_manager_.clear();
 }
 void component_helpers::clear_all_entity_components(){
     component_managers::entity_positional_manager_.clear();

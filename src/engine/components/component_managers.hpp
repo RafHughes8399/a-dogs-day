@@ -82,6 +82,7 @@ extern component_manager<components::hidden_component> hud_hidden_manager_;
 extern component_manager<components::recipe_icon_component> hud_recipe_icon_manager_;
 extern component_manager<components::owner_component> hud_owner_manager_;
 extern component_manager<components::inventory_storage_component> hud_inventory_storage_manager_;
+extern component_manager<components::hud_text_component> hud_text_manager_;
 } // namespace component_managers
 
 #endif
