@@ -165,4 +165,10 @@ and then to integrate it into the counter
 - on construction is supplied by the counters item position offset and items_.size()
 - then amend the take and place to adjust the hud text component. how can we align those. that can be handled by the text system 
 
+
+- we need the text builder
+- then the hud lifespan creator
+- then the hud element builder
+- then the hud element builder  is called by the entity lifespan create
+- i need the hud lifespan create layer still 
 ## and then we go back to 123 and do it for table, sans hud element 

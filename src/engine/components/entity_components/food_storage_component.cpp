@@ -15,6 +15,9 @@ int components::food_storage_component::head_entity(){
 size_t components::food_storage_component::size() const{
     return items_.size();
 }
+size_t components::food_storage_component::total() const{
+    return items_.total();
+}
 size_t components::food_storage_component::take(){
     auto& h_item = head_item();
     auto h_id = h_item.get_id();

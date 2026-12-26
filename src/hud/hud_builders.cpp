@@ -1,7 +1,12 @@
+#include "component_managers.hpp"
+#include "config/entity_config.h"
 #include "hud_element_builders.hpp"
 #include "hud_layout.hpp"
 #include "hud_systems/hud_systems.hpp"
 #include "system.h"
+#include <raylib.h>
+#include <raymath.h>
+#include <string>
 
 void hud_builders::build_decoration_hud(size_t owner){
     auto* selectable = component_managers::entity_selectable_manager_.get_component(owner);
@@ -43,4 +48,21 @@ void hud_builders::build_cooking_station_hud(size_t station_id){
         Vector2{origin.x + 4, navigation_y});
     lifespan.request_button(station_id, hud_config::button_kinds::next_recipe_button,
         Vector2{origin.x + panel.width - navigation_size - 4, navigation_y});
+}
+
+void hud_builders::build_counter_hud(size_t counter_id){
+    // get the storage cmp 
+    auto storage_cmp = component_managers::entity_food_storage_manager_.get_component(counter_id);
+    if(not storage_cmp) {return;}
+    auto num_items = storage_cmp->total();
+    auto item_position = storage_cmp->get_item_position();
+    // food dimensions - font size, // TODO add this to a config 
+    auto font_size = 12;
+    auto spacing = 0;
+    auto text_offset = Vector2{entity_config::food_attributes[entity_config::attributes::frame_width] - font_size, entity_config::food_attributes[entity_config::attributes::frame_height] - font_size};
+    auto text_position = Vector2Add(item_position, text_offset);
+    // get the text and the position from the storage cmp
+    // get the font, size, spacing and colour from the config
+    // and create using the lifespan system
+    hud_systems::hud_lifespan_system::get_instance().create_text(counter_id, text_position, std::to_string(num_items), GetFontDefault(), font_size, spacing, WHITE);
 }

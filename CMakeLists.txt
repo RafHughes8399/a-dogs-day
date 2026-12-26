@@ -185,6 +185,7 @@ add_library(systems
   src/engine/systems/hud_systems/hud_spatial_system.cpp
   src/engine/systems/hud_systems/hover_system.cpp
   src/engine/systems/hud_systems/hud_lifespan_system.cpp
+  src/engine/systems/hud_systems/text_system.cpp
   src/engine/systems/shared_systems/hud_rendering_system.cpp)
 link_libraries(systems)
 add_library(animation src/rendering/animation.cpp src/rendering/animation_builders.cpp)
@@ -214,9 +215,15 @@ link_libraries(hitbox)
 add_library(texture src/rendering/texture.cpp)
 link_libraries(texture)
 
-add_library(entities src/entities/ecs_builders.cpp src/hud/button_builders.cpp src/hud/page_builders.cpp src/hud/hud_builders.cpp src/hud/icon_builders.cpp)
-link_libraries(entities)
 
+add_library(entities src/entities/ecs_builders.cpp)
+link_libraries(entities)
+add_library(hud_builders src/hud/button_builders.cpp 
+                      src/hud/page_builders.cpp 
+                      src/hud/hud_builders.cpp 
+                      src/hud/icon_builders.cpp
+                      src/hud/text_builders.cpp)
+link_libraries(hud_builders)
 add_library(render_layer src/engine/structures/render_layer.cpp)
 link_libraries(render_layer)
 
@@ -239,7 +246,7 @@ add_executable(${PROJECT_NAME} src/dog_days.cpp)
 target_link_libraries(${PROJECT_NAME} raylib)
 set(PROJECT_TARGETS
   raglib events queries states recipe components systems animation sprite item item_stack menu hud store hitbox texture
-  entities factories render_layer quadtree graph debug_log_interface debug_logger game colour_replacer colour-replacer ${PROJECT_NAME}
+  entities hud_builders factories render_layer quadtree graph debug_log_interface debug_logger game colour_replacer colour-replacer ${PROJECT_NAME}
 )
 foreach(target IN LISTS PROJECT_TARGETS)
   target_compile_options(${target} PRIVATE ${MY_COMPILE_OPTIONS})

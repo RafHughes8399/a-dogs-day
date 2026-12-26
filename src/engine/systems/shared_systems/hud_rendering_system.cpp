@@ -26,18 +26,22 @@ void hud_systems::hud_rendering_system::render(int frame){
         auto& hud_component = it->second;
         if(not hud_component.is_active()){ continue; }
 
+
         auto position_component = component_managers::entity_positional_manager_.get_component(id);
         if(not position_component){ continue; }
+        // * render active panels
         for(auto& panel : hud_component.get_panels()){
             auto position = GetWorldToScreen2D(
                 Vector2Add(position_component->get_position(), panel.get_offset()),
                 systems::rendering_system::get_instance().get_camera());
             panel.get_base().render(position, frame);
         }
+        // * render active frames 
         if(auto* storage = component_managers::hud_inventory_storage_manager_.get_component(id)){
             storage->render_frames(GetWorldToScreen2D(position_component->get_position(),
                 systems::rendering_system::get_instance().get_camera()), frame);
         }
+        // * otherwise render active elements in the hud component
         for(auto element : hud_component.get_elements()){
             auto* element_position = component_managers::hud_positional_manager_.get_component(element);
             auto* element_renderable = component_managers::hud_renderable_manager_.get_component(element);
@@ -46,6 +50,8 @@ void hud_systems::hud_rendering_system::render(int frame){
             if(element_hidden != nullptr and element_hidden->is_hidden()){ continue; }
             auto element_screen = GetWorldToScreen2D(element_position->get_position(),
                 systems::rendering_system::get_instance().get_camera());
+            
+            // * render active icons
             if(auto* icon = component_managers::hud_recipe_icon_manager_.get_component(element)){
                 auto& sprite = icon->get_sprite();
                 auto scale = hud_config::recipe_icon_width / sprite.get_animation().get_frame().width;

@@ -327,6 +327,7 @@ void ecs_entities::build_decoration(size_t id, Vector2 position,
         hitbox_builders::build_daft_pug_hitbox(position));
         component_helpers::add_entity_item_component(id, items::item_ref{entity_config::decoration_category, entity_config::decorations::daft_pug});
     }
+    // TODO move this function, wtf is it doing here 
 void ecs_entities::build_hud_root(size_t id, Vector2 position, sprite::nine_sprite& panel){
     component_helpers::add_entity_positional_component(id, position);
     component_helpers::add_hud_component(id, panel);
@@ -366,6 +367,9 @@ void ecs_entities::build_cooking_station(size_t id, Vector2 position,
         // TODO pending config changes
         auto storage_position = Vector2Add(position, Vector2{level_config::edge_weight * 0.4f, level_config::edge_weight * 0.25f});
         component_helpers::add_entity_food_storage_component(id, entity_config::counter_storage_capcity, storage_position);
+
+        // here build the hud text component for it. the overaching hud component should already exist 
+        
     }
         void ecs_entities::build_wooden_food_counter(size_t id, Vector2 position){
             build_counter(id, position, sprite_builders::build_wooden_food_counter_sprite());

@@ -662,6 +662,7 @@ class food_storage_component {
     items::food_item& head_item();
     int head_entity();
     size_t size() const;
+    size_t total() const;
     size_t take();
     Vector2 get_item_position() const;
     void set_head_entity(int entity);
@@ -697,6 +698,7 @@ class hud_text_component{
         size_t length();
         text::text& get_text();
 
+        void render(Vector2 position);
         void set_text(std::string& text);
 
     private: // * methods and fields
@@ -704,7 +706,7 @@ class hud_text_component{
         Font font_ = GetFontDefault(); // ! load font with a ttf file, for now just use get font default
         float font_size_;
         float spacing_;
-        Color tint = WHITE;
+        Color tint_ = WHITE;
 };
 
 } // namespace components

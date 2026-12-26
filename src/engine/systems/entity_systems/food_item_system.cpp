@@ -3,6 +3,7 @@
 #include "config/game_config.h"
 #include "entity_systems/entity_systems.hpp"
 #include "factories.hpp"
+#include "hud_systems/hud_systems.hpp"
 #include "system.h"
 #include "component_helpers.hpp"
 #include <optional>
@@ -26,8 +27,10 @@ std::optional<size_t> systems::food_item_system::take_item(size_t counter_id){
     // * 2 get the head entity
     auto head_entity = storage_cmp->head_entity();
     debug::log("[food_item_system::take_item] counter: " + std::to_string(counter_id));
+    // * and take the stored food
     auto food_id_opt = component_helpers::take_stored_food(counter_id,
         entity_config::counter_sprite_slots::counter_food);
+    hud_systems::text_system::get_instance().update_counter_text(counter_id);
     // * 2a. check if it exists 
     if(not food_id_opt.has_value() or head_entity == game_config::empty_entity){
         return std::nullopt;
@@ -46,14 +49,6 @@ std::optional<size_t> systems::food_item_system::take_item(size_t counter_id){
         storage_cmp->set_head_entity(game_config::empty_entity);
     }
     else{
-        // ! this is wrong for take, it should create a new entity not a new sprite
-        /**
-        auto food_sprite = factories::food_factory::get_instance().build_food_sprite(food_id);
-        std::vector<std::vector<sprite::sprite>> food_sprites = {
-            {food_sprite}
-        };
-        component_helpers::set_entity_sprites(head_entity, food_sprites);
-        */
         // * atp we take the entity so we need to create a new one for the new head
         auto new_head_entity = entity_lifespan_system::get_instance().create_food(food_id_opt.value(), storage_cmp->get_item_position());
         storage_cmp->set_head_entity(new_head_entity);
@@ -65,6 +60,7 @@ void systems::food_item_system::place_item(size_t counter_id, size_t item){
     debug::log("[food_item_system::place_item] counter: " + std::to_string(counter_id) + ", item: " + std::to_string(item));
     component_helpers::add_stored_food(counter_id,
         entity_config::counter_sprite_slots::counter_food, item);
+    hud_systems::text_system::get_instance().update_counter_text(counter_id);
 
     // and update the head of the component, if not there, create an entity, otherwise update the renderable cmp
     auto storage_cmp = component_managers::entity_food_storage_manager_.get_component(counter_id);

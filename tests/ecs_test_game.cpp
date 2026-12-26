@@ -295,7 +295,8 @@ namespace testing{
              + component_managers::hud_hoverable_manager_.size()
              + component_managers::hud_hidden_manager_.size()
              + component_managers::hud_owner_manager_.size()
-             + component_managers::hud_inventory_storage_manager_.size();
+             + component_managers::hud_inventory_storage_manager_.size()
+             + component_managers::hud_text_manager_.size();
     }
 
 

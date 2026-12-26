@@ -2,10 +2,7 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "config/cafe_config.h"
-#include "factories.hpp"
-#include <cassert>
-#include <cmath>
-
+#include "debug_log_interface.h"
 void component_helpers::register_entity_positional_component(size_t entity_id, components::position_component component){
     component_managers::entity_positional_manager_.register_component(entity_id, std::move(component));
 }
@@ -84,6 +81,10 @@ void component_helpers::register_hud_owner_component(size_t hud_id, components::
 void component_helpers::register_hud_inventory_storage_component(size_t hud_id, components::inventory_storage_component component){
     component_managers::hud_inventory_storage_manager_.register_component(hud_id, std::move(component));
 }
+void component_helpers::register_hud_text_component(size_t hud_id, components::hud_text_component component){
+    component_managers::hud_text_manager_.register_component(hud_id, component);
+}
+
 void component_helpers::add_entity_positional_component(size_t entity_id, Vector2 position){
     register_entity_positional_component(entity_id,
         component_builders::build_entity_positional_component(position));
@@ -209,7 +210,10 @@ void component_helpers::add_hud_inventory_storage_component(size_t hud_id){
     register_hud_inventory_storage_component(hud_id,
         component_builders::build_hud_inventory_storage_component());
 }
-
+void component_helpers::add_hud_text_component(size_t hud_id, std::string text, Font font, float font_size, float spacing, Color tint){
+    // TODO EXTEND HUD TEXT COMPONENT BUILDER TO TAKE FONT AND COLOR ARG WHEN READY
+    register_hud_text_component(hud_id, component_builders::build_hud_text_component(text, font_size, spacing));
+}
 void component_helpers::create_offset_position_list(Rectangle box, std::array<std::optional<Vector2>, DIRECTIONS>& positions){
     // * a half edgeweight step lands on the centre of the neighbouring cell, the
     // * point furthest from either boundary - cell_at floors, so it resolves there
@@ -390,6 +394,9 @@ void component_helpers::unregister_hud_owner_component(size_t hud_id){
 void component_helpers::unregister_hud_inventory_storage_component(size_t hud_id){
     component_managers::hud_inventory_storage_manager_.unregister_component(hud_id);
 }
+void component_helpers::unregister_hud_text_component(size_t hud_id){
+    component_managers::hud_text_manager_.unregister_component(hud_id);
+}
 
 // blanket teardown - erase on a missing key is a no-op, so this is correct
 // for every entity kind without tracking what a builder registered
@@ -422,6 +429,7 @@ void component_helpers::unregister_all_hud_components(size_t hud_id){
     unregister_hud_recipe_icon_component(hud_id);
     unregister_hud_owner_component(hud_id);
     unregister_hud_inventory_storage_component(hud_id);
+    unregister_hud_text_component(hud_id);
 }
 
 // total components registered across every manager
@@ -457,6 +465,7 @@ size_t component_helpers::num_registered_hud_components(size_t hud_id){
     count += component_managers::hud_recipe_icon_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_owner_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     count += component_managers::hud_inventory_storage_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
+    count += component_managers::hud_text_manager_.get_component(hud_id) != nullptr ? 1u : 0u;
     return count;
 }
 
@@ -476,6 +485,7 @@ void component_helpers::clear_all_hud_components(){
     component_managers::hud_recipe_icon_manager_.clear();
     component_managers::hud_owner_manager_.clear();
     component_managers::hud_inventory_storage_manager_.clear();
+    component_managers::hud_text_manager_.clear();
 }
 void component_helpers::clear_all_entity_components(){
     component_managers::entity_positional_manager_.clear();

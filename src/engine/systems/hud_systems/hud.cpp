@@ -9,6 +9,7 @@ void hud_systems::hud::update(float delta_time){
 }
 void hud_systems::hud::render(int frame){
     hud_rendering_.render(frame);
+    text_.render();
 }
 void hud_systems::hud::on_entity_selected(const events::entity_selected& event){
     if(auto* hud = component_managers::hud_manager_.get_component(event.get_id())){
