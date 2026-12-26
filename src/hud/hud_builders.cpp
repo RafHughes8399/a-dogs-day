@@ -59,7 +59,7 @@ void hud_builders::build_counter_hud(size_t counter_id){
     // food dimensions - font size, // TODO add this to a config 
     auto font_size = 12;
     auto spacing = 0;
-    auto text_offset = Vector2{entity_config::food_attributes[entity_config::attributes::frame_width] - font_size, entity_config::food_attributes[entity_config::attributes::frame_height] - font_size};
+    auto text_offset = Vector2{entity_config::food_frame.x - font_size, entity_config::food_frame.y - font_size};
     auto text_position = Vector2Add(item_position, text_offset);
     // get the text and the position from the storage cmp
     // get the font, size, spacing and colour from the config

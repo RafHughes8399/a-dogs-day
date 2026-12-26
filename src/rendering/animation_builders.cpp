@@ -113,15 +113,6 @@ std::vector<animation::animation> animation_builders::build_dog_tail_animations(
 }
 
 */
-std::vector<animation::animation> animation_builders::build_uniform_animations(float frame_width, float frame_height,
-    int rows, int frames){
-    std::vector<animation::animation> animations;
-    for(int row = 0; row < rows; ++row){
-        animations.push_back(animation::animation(frame_width, frame_height, row, frames,
-            animation_config::static_play_speed, true));
-    }
-    return animations;
-}
 std::vector<animation::animation> animation_builders::build_button_animations(float frame_width, float frame_height){
     return {
         {frame_width, frame_height, animation_config::base_row, animation_config::static_frames, animation_config::static_play_speed, true},

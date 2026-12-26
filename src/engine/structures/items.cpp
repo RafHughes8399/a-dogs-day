@@ -44,36 +44,16 @@ std::array<std::vector<items::item_definition>, entity_config::item_categories_s
 
 std::vector<items::item_definition> items::item_encyclopedia::build_decoration_definitions(){
     return std::vector<item_definition>{
-        item_definition("Test Decoration", 10, Vector2{
-            entity_config::test_decoration_attributes[entity_config::attributes::frame_width],
-            entity_config::test_decoration_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Conversation Pit", 10, Vector2{
-            entity_config::conversation_pit_attributes[entity_config::attributes::frame_width],
-            entity_config::conversation_pit_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Gargoyle Void", 10, Vector2{
-            entity_config::gargoyle_decoration_attributes[entity_config::attributes::frame_width],
-            entity_config::gargoyle_decoration_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Pavlov", 10, Vector2{
-            entity_config::pavlov_attributes[entity_config::attributes::frame_width],
-            entity_config::pavlov_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Polish Cow", 10, Vector2{
-            entity_config::polish_cow_attributes[entity_config::attributes::frame_width],
-            entity_config::polish_cow_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Dog Poker", 10, Vector2{
-            entity_config::poker_table_attributes[entity_config::attributes::frame_width],
-            entity_config::poker_table_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("One Dog Goes This Way", 10, Vector2{
-            entity_config::dog_painting_attributes[entity_config::attributes::frame_width],
-            entity_config::dog_painting_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Ficus Lytra", 10, Vector2{
-            entity_config::ficus_lytra_attributes[entity_config::attributes::frame_width],
-            entity_config::ficus_lytra_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Frangipani", 10, Vector2{
-            entity_config::frangipani_attributes[entity_config::attributes::frame_width],
-            entity_config::frangipani_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category),
-        item_definition("Daft Pug", 10, Vector2{
-            entity_config::daft_pug_attributes[entity_config::attributes::frame_width],
-            entity_config::daft_pug_attributes[entity_config::attributes::frame_height]}, entity_config::item_categories::decoration_category)
+        item_definition("Test Decoration", 10, entity_config::test_decoration_frame, entity_config::item_categories::decoration_category),
+        item_definition("Conversation Pit", 10, entity_config::conversation_pit_frame, entity_config::item_categories::decoration_category),
+        item_definition("Gargoyle Void", 10, entity_config::gargoyle_decoration_frame, entity_config::item_categories::decoration_category),
+        item_definition("Pavlov", 10, entity_config::pavlov_frame, entity_config::item_categories::decoration_category),
+        item_definition("Polish Cow", 10, entity_config::polish_cow_frame, entity_config::item_categories::decoration_category),
+        item_definition("Dog Poker", 10, entity_config::poker_table_frame, entity_config::item_categories::decoration_category),
+        item_definition("One Dog Goes This Way", 10, entity_config::dog_painting_frame, entity_config::item_categories::decoration_category),
+        item_definition("Ficus Lytra", 10, entity_config::ficus_lytra_frame, entity_config::item_categories::decoration_category),
+        item_definition("Frangipani", 10, entity_config::frangipani_frame, entity_config::item_categories::decoration_category),
+        item_definition("Daft Pug", 10, entity_config::daft_pug_frame, entity_config::item_categories::decoration_category)
     };
 }
 std::vector<items::item_definition> items::item_encyclopedia::build_station_definitions(){

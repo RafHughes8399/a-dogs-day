@@ -171,11 +171,11 @@ SCENARIO("building the cursor registers its components", "[ecs][components][curs
                 REQUIRE(collision->get_hitbox_component().get_hitboxes().size() == 1);
                 REQUIRE(collision->get_hitbox_component().get_hitbox_index() == 0);
             }
-            THEN("its hitbox is the size cursor_attributes asks for"){
+            THEN("its hitbox is the size cursor_frame asks for"){
                 auto* collision = component_managers::entity_collision_manager_.get_component(cursor_id);
                 auto box = collision->get_hitbox_component().get_hitbox().get_box();
-                REQUIRE(box.width == entity_config::cursor_attributes[entity_config::attributes::frame_width]);
-                REQUIRE(box.height == entity_config::cursor_attributes[entity_config::attributes::frame_height]);
+                REQUIRE(box.width == entity_config::cursor_frame.x);
+                REQUIRE(box.height == entity_config::cursor_frame.y);
             }
             THEN("it binds both mouse buttons"){
                 auto* mouse = component_managers::entity_mouse_input_manager_.get_component(cursor_id);
