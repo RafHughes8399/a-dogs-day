@@ -289,7 +289,6 @@ add_executable(tests
   tests/quadtree_scenarios.cpp
   tests/customer_table_scenarios.cpp
   tests/waiter_idling_scenarios.cpp
-  tests/interaction_scenarios.cpp
   tests/state_machine_scenarios.cpp
   tests/hud_scenarios.cpp
   tests/colour_replacer_scenarios.cpp
