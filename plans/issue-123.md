@@ -165,4 +165,4 @@ and then to integrate it into the counter
 - on construction is supplied by the counters item position offset and items_.size()
 - then amend the take and place to adjust the hud text component. how can we align those. that can be handled by the text system 
 
-## 
+## and then we go back to 123 and do it for table, sans hud element 

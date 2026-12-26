@@ -1,4 +1,5 @@
 #include "component_managers.hpp"
+#include "component.h"
 
 namespace component_managers {
 component_manager<components::carrier_component> entity_carrier_manager_;
@@ -27,4 +28,5 @@ component_manager<components::hidden_component> hud_hidden_manager_;
 component_manager<components::recipe_icon_component> hud_recipe_icon_manager_;
 component_manager<components::owner_component> hud_owner_manager_;
 component_manager<components::inventory_storage_component> hud_inventory_storage_manager_;
+component_manager<components::hud_text_component> hud_text_manager_;
 } // namespace component_managers

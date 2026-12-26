@@ -92,3 +92,7 @@ components::owner_component component_builders::build_hud_owner_component(size_t
 components::inventory_storage_component component_builders::build_hud_inventory_storage_component(){
     return components::inventory_storage_component();
 }
+
+components::hud_text_component component_builders::build_hud_text_component(std::string &text, float font_size, float spacing){
+    return components::hud_text_component(text, font_size, spacing);
+}

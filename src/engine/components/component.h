@@ -28,6 +28,7 @@
 #include "recipe.hpp"
 #include "sprite.h"
 #include "state_machine.h"
+#include "text.hpp"
 
 
 /**
@@ -672,6 +673,39 @@ class food_storage_component {
     int head_entity_;
     Vector2 item_position_;
 };
+class hud_text_component{
+    public: // * constructors and op overloads
+        ~hud_text_component() = default;
+        hud_text_component(std::string& text, float font_size, float spacing)
+        :text_(text), font_size_(font_size), spacing_(spacing){}
+        hud_text_component(char * text)
+        :text_(text){}
+        hud_text_component(text::text text)
+        :text_(text){}
+
+    hud_text_component(const hud_text_component& other) = default;
+    hud_text_component(hud_text_component&& other) = default;
+
+    hud_text_component& operator=(const hud_text_component& other) = default;
+    hud_text_component& operator=(hud_text_component&& other) = default;
+
+    public: // * methods
+        Color& get_tint();
+        float get_font_size();
+        float get_spacing(); 
+        Font& get_font();
+        size_t length();
+        text::text& get_text();
+
+        void set_text(std::string& text);
+
+    private: // * methods and fields
+        text::text text_;
+        Font font_ = GetFontDefault(); // ! load font with a ttf file, for now just use get font default
+        float font_size_;
+        float spacing_;
+        Color tint = WHITE;
+};
 
 } // namespace components
 
@@ -716,6 +750,8 @@ namespace component_builders{
     components::owner_component build_hud_owner_component(size_t owner);
     components::hoverable_component build_hud_hoverable_component(Vector2 scale);
     components::hidden_component build_hud_hidden_component(bool hidden);
+
+    components::hud_text_component build_hud_text_component(std::string& text, float font_size, float spacing);
 }
 
 #endif

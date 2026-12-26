@@ -155,7 +155,8 @@ add_library(components
   src/engine/components/hud_components/hoverable_component.cpp
   src/engine/components/hud_components/hidden_component.cpp
   src/engine/components/hud_components/owner_component.cpp
-  src/engine/components/hud_components/inventory_storage_component.cpp)
+  src/engine/components/hud_components/inventory_storage_component.cpp
+  src/engine/components/hud_components/hud_text_component.cpp)
 link_libraries(components)
 
 add_library(systems
@@ -191,6 +192,9 @@ link_libraries(animation)
 
 add_library(sprite src/rendering/sprite.cpp src/rendering/sprite_builders.cpp)
 link_libraries(sprite)
+
+add_library(text src/rendering/text.cpp)
+link_libraries(text)
 
 add_library(item src/engine/structures/items.cpp)
 link_libraries(item)
