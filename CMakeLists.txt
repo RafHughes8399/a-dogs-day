@@ -116,6 +116,10 @@ link_libraries(item_stack)
 add_library(recipe src/engine/structures/recipe.cpp)
 link_libraries(recipe)
 
+
+add_library(text src/rendering/text.cpp)
+link_libraries(text)
+
 add_library(factories
             src/entities/factories/dog_factory.cpp
             src/entities/factories/station_factory.cpp
@@ -194,8 +198,6 @@ link_libraries(animation)
 add_library(sprite src/rendering/sprite.cpp src/rendering/sprite_builders.cpp)
 link_libraries(sprite)
 
-add_library(text src/rendering/text.cpp)
-link_libraries(text)
 
 add_library(item src/engine/structures/items.cpp)
 link_libraries(item)
@@ -245,7 +247,7 @@ add_executable(${PROJECT_NAME} src/dog_days.cpp)
 
 target_link_libraries(${PROJECT_NAME} raylib)
 set(PROJECT_TARGETS
-  raglib events queries states recipe components systems animation sprite item item_stack menu hud store hitbox texture
+  raglib events queries states recipe components systems animation sprite text item item_stack menu hud store hitbox texture 
   entities hud_builders factories render_layer quadtree graph debug_log_interface debug_logger game colour_replacer colour-replacer ${PROJECT_NAME}
 )
 foreach(target IN LISTS PROJECT_TARGETS)
