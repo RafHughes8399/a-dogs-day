@@ -31,19 +31,11 @@ bool hud_systems::click_system::click(Vector2 position){
     defined_clicks_[clickable->get_action()](hud_id, clickable->get_payload());
     return true;
 }
-void hud_systems::click_system::select_recipe(size_t button, const components::click_payload& payload){
+void hud_systems::click_system::change_category(size_t button, const components::click_payload& payload){
     (void) button;
-    (void) payload;
-}
-void hud_systems::click_system::change_recipe(size_t button, const components::click_payload& payload){
-    auto* owner = component_managers::hud_owner_manager_.get_component(button);
-    auto* navigation = std::get_if<components::page_turn>(&payload);
-    if(owner == nullptr or navigation == nullptr){ return; }
-    auto* recipes = component_managers::entity_recipes_manager_.get_component(owner->get_owner());
-    if(recipes == nullptr or recipes->get_recipes().empty()){ return; }
-    if(navigation->get_direction() < 0){ recipes->previous_recipe(); }
-    else{ recipes->next_recipe(); }
-    hud_spatial_system::get_instance().refresh_hover();
+    auto* choice = std::get_if<components::category_choice>(&payload);
+    if(choice == nullptr){ return; }
+    systems::menu_navigation_system::get_instance().set_group(menus::menu_ids::inventory, choice->get_category());
 }
 void hud_systems::click_system::change_page(size_t button, const components::click_payload& payload){
     (void) button;
@@ -55,19 +47,15 @@ void hud_systems::click_system::change_page(size_t button, const components::cli
     }
     systems::menu_navigation_system::get_instance().next_page();
 }
-void hud_systems::click_system::change_category(size_t button, const components::click_payload& payload){
-    (void) button;
-    auto* choice = std::get_if<components::category_choice>(&payload);
-    if(choice == nullptr){ return; }
-    systems::menu_navigation_system::get_instance().set_group(menus::menu_ids::inventory, choice->get_category());
-}
-void hud_systems::click_system::select_item(size_t button, const components::click_payload& payload){
-    auto* choice = std::get_if<components::item_choice>(&payload);
-    if(not choice){ return; }
-    auto& item_ref = choice->get_ref();
-    std::unique_ptr<events::event> item_from_inventory = std::make_unique<events::item_from_inventory>(
-        item_ref.get_category(), item_ref.get_id(), button);
-    event_interface::queue_event(item_from_inventory);
+void hud_systems::click_system::change_recipe(size_t button, const components::click_payload& payload){
+    auto* owner = component_managers::hud_owner_manager_.get_component(button);
+    auto* navigation = std::get_if<components::page_turn>(&payload);
+    if(owner == nullptr or navigation == nullptr){ return; }
+    auto* recipes = component_managers::entity_recipes_manager_.get_component(owner->get_owner());
+    if(recipes == nullptr or recipes->get_recipes().empty()){ return; }
+    if(navigation->get_direction() < 0){ recipes->previous_recipe(); }
+    else{ recipes->next_recipe(); }
+    hud_spatial_system::get_instance().refresh_hover();
 }
 void hud_systems::click_system::move_decoration(size_t button, const components::click_payload& payload){
     (void) payload;
@@ -89,6 +77,18 @@ void hud_systems::click_system::move_decoration(size_t button, const components:
     // maybe here we find the path 
     std::unique_ptr<events::event> picked_up = std::make_unique<events::picked_up_decoration>(owner->get_owner());
     event_interface::execute_event(*picked_up);
+}
+void hud_systems::click_system::select_item(size_t button, const components::click_payload& payload){
+    auto* choice = std::get_if<components::item_choice>(&payload);
+    if(not choice){ return; }
+    auto& item_ref = choice->get_ref();
+    std::unique_ptr<events::event> item_from_inventory = std::make_unique<events::item_from_inventory>(
+        item_ref.get_category(), item_ref.get_id(), button);
+    event_interface::queue_event(item_from_inventory);
+}
+void hud_systems::click_system::select_recipe(size_t button, const components::click_payload& payload){
+    (void) button;
+    (void) payload;
 }
 void hud_systems::click_system::sell_decoration(size_t button, const components::click_payload& payload){
     (void) payload;

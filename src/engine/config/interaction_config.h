@@ -15,14 +15,17 @@ namespace interaction_config{
     };
 
     // * ---------------------- DOG INTERACTOR INTERACTIONS ------------------------- //
-    inline std::vector<size_t> waiter_dog_interactor = {
-        interactions::waiter_table_serve,
-        interactions::waiter_counter_pickup,
-        interactions::waiter_counter_place_down,
+    inline std::vector<size_t> waiter_dog_free_interactor = {
+        interactions::waiter_counter_pickup
     };
-    inline std::vector<size_t> customer_dog_interactor = {
+    inline std::vector<size_t> waiter_dog_carrying_interactor = {
+        interactions::waiter_table_serve,
+        interactions::waiter_counter_place_down
+    };
+    inline std::vector<size_t> customer_dog_walking_interactor = {
         interactions::customer_table_sit
     };
+    inline std::vector<size_t> empty_interactor = {};
 
     inline std::vector<size_t> player_dog_interactor =  {
         interactions::player_station_cook

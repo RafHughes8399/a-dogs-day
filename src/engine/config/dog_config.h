@@ -39,7 +39,7 @@ namespace dog_config{
     };
 
     inline const Vector2 dog_move_speed = {level_config::edge_weight, level_config::edge_weight};
-    inline const int eating_duration = game_config::frames * 10;
+    inline const int eating_duration_s = 10;
     inline const float customer_spawn_interval = 20.0f;
     inline const float dog_reach = level_config::edge_weight * 0.3f;
 

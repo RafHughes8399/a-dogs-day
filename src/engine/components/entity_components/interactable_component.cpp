@@ -1,17 +1,46 @@
 #include "component.h"
+#include "config/game_config.h"
 #include "debug_log_interface.h"
 #include "raglib.h"
 #include "system.h"
 #include <string>
+bool components::interactable_component::can_accept_interactor() const{
+    for(size_t i = 0; i < positions_.size(); ++i){
+        if(positions_[i].has_value() and not interactors_[i].has_value()){
+            return true;
+        }
+    }
+    return false;
+}
+bool components::interactable_component::claim(size_t interactor_id){
+    for(auto& interactor : interactors_){
+        if(interactor.has_value() and interactor.value() == interactor_id){
+            return false;
+        }
+    }
+    for(size_t i = 0; i < positions_.size(); ++i){
+        if(positions_[i].has_value() and not interactors_[i].has_value()){
+            interactors_[i] = interactor_id;
+            return true;
+        }
+    }
+    return false;
+}
+bool components::interactable_component::has_interactor() const{
+    for(size_t i = 0; i < interactors_.size(); ++i){
+        if(interactors_[i].has_value()) {return true;}
+    }
+    return false;
+}
+const std::array<std::optional<size_t>, DIRECTIONS>& components::interactable_component::get_interactors() const{
+    return interactors_;
+}
 
 Rectangle components::interactable_component::get_interaction_box(Rectangle box) const{
     return Rectangle{box.x - reach_,
                      box.y - reach_,
                      box.width + 2.0f * reach_,
                      box.height + 2.0f * reach_};
-}
-std::vector<size_t> components::interactable_component::get_interactions(){
-    return interactions_;
 }
 std::optional<Vector2> components::interactable_component::get_interaction_offset(Vector2 source, Vector2 own_position,
     size_t target_entity, size_t destination_entity) const{
@@ -57,41 +86,17 @@ std::optional<Vector2> components::interactable_component::get_interaction_offse
         : "[interactable_component::get_interaction_offset] no free interaction slot found");
     return closest_offset;
 }
-bool components::interactable_component::has_interactor() const{
-    for(size_t i = 0; i < interactors_.size(); ++i){
-        if(interactors_[i].has_value()) {return true;}
-    }
-    return false;
-}
-bool components::interactable_component::can_accept_interactor() const{
-    for(size_t i = 0; i < positions_.size(); ++i){
-        if(positions_[i].has_value() and not interactors_[i].has_value()){
-            return true;
-        }
-    }
-    return false;
-}
-bool components::interactable_component::claim(size_t interactor_id){
-    for(auto& interactor : interactors_){
-        if(interactor.has_value() and interactor.value() == interactor_id){
-            return false;
-        }
-    }
-    for(size_t i = 0; i < positions_.size(); ++i){
-        if(positions_[i].has_value() and not interactors_[i].has_value()){
-            interactors_[i] = interactor_id;
-            return true;
-        }
-    }
-    return false;
+std::vector<size_t> components::interactable_component::get_interactions(){
+    return interactions_;
 }
 void components::interactable_component::release(size_t interactor_id){
+    debug::log("[interactable_component::releasee] attempt release interactor: " + std::to_string(interactor_id));
     for(auto& interactor : interactors_){
+        debug::log("[interactable_component::releasee] check interactor: " + std::to_string(interactor.value_or(game_config::empty_entity)));
         if(interactor.has_value() and interactor.value() == interactor_id){
             interactor.reset();
+            debug::log("[interactable_component::releasee] release interactor: " + std::to_string(interactor.value_or(game_config::empty_entity)));
         }
     }
-}
-const std::array<std::optional<size_t>, DIRECTIONS>& components::interactable_component::get_interactors() const{
-    return interactors_;
+    debug::log("[interactable_component::releasee] released interactor: has interactor ? " + std::to_string(has_interactor()));
 }

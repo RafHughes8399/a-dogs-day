@@ -138,7 +138,7 @@ namespace textures{
         {lionel_head_left, lionel_head_right},
         {lionel_face_left, lionel_face_right}};
     class texture{
-        public:
+        public: // * constructor and op overloads
             ~texture() = default;
             texture(Texture2D texture)
             : texture_(texture) {}
@@ -147,15 +147,14 @@ namespace textures{
 
             texture& operator=(const texture& other) = default;
             texture& operator=(texture&& other) = default;
-
+        public: // * methods
             Texture2D get_texture();
-
-        private:
+        private: // * methods and fields
             Texture2D texture_;
     };
 
     class textures_map{
-        public:
+        public: // * constructor and op overloads
             ~textures_map() = default;
             // fill the map with the keys but empty textures, they are loaded when first used (for now (27/10) by the entity builder and level only )
             textures_map(){
@@ -168,13 +167,11 @@ namespace textures{
 
             textures_map& operator=(const textures_map& other) = default;
             textures_map& operator=(textures_map&& other) = default;
-
+        public: // * methods
             bool check_texture(int texture_id);
             Texture2D get_texture(int texture_id, const char* texture_path);
             void load_texture(int texture_id, Texture2D);            
-
-
-        private:
+        private: // * methods and fields
             std::map<int, std::unique_ptr<texture>> loaded_textures_;
     };
     extern textures_map textures_;

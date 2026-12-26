@@ -12,7 +12,7 @@ namespace render_layer{
     // same shape as layer, holding ids - a stale entry is skipped via a null
     // component lookup rather than dereferenced
     class ecs_layer{
-        public:
+        public: // * constructor and op overloads
             ~ecs_layer() = default;
             ecs_layer() = default;
             ecs_layer(const ecs_layer& other) = default;
@@ -20,14 +20,11 @@ namespace render_layer{
 
             ecs_layer& operator=(const ecs_layer& other) = default;
             ecs_layer& operator=(ecs_layer&& other) = default;
-
+        public: // * methods
             void add_entity(size_t entity_id);
-            void remove_entity(size_t entity_id);
-            void remove_entities(const std::vector<size_t>& entity_ids);
             void clear(){
                 entities_.clear();
             }
-
             template<typename UnaryPred>
             void draw(UnaryPred p, Vector2 frame_position, int frame, bool hitbox_debug = false){
                 for(auto entity_id : entities_){
@@ -63,6 +60,8 @@ namespace render_layer{
                     }
                 }
             }
+            void remove_entities(const std::vector<size_t>& entity_ids);
+            void remove_entity(size_t entity_id);
 #ifdef DOG_DAYS_TESTING
             size_t size() const{
                 return entities_.size();
@@ -71,7 +70,7 @@ namespace render_layer{
                 return std::find(entities_.begin(), entities_.end(), entity_id) != entities_.end();
             }
 #endif
-        private:
+        private: // * methods and fields
             std::vector<size_t> entities_;
     };
 }

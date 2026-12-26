@@ -27,7 +27,7 @@ bool colour_replacement::colour_order::operator()(const Color& lhs, const Color&
 }
 
 colour_replacement::colour_replacer::colour_replacer(std::string path, colour_map replacements, Color primary)
-: path_(std::move(path)), reslots_(std::move(replacements)), primary_(primary),
+: primary_(primary), reslots_(std::move(replacements)), path_(std::move(path)),
   image_(LoadImage(path_.c_str())), copy_(ImageCopy(image_)){}
 
 colour_replacement::colour_replacer::~colour_replacer(){
@@ -35,8 +35,29 @@ colour_replacement::colour_replacer::~colour_replacer(){
     UnloadImage(image_);
 }
 
+bool colour_replacement::colour_replacer::export_copy() const{
+    if(not is_loaded()){ return false; }
+    return ExportImage(copy_, get_output_path().c_str());
+}
+
 bool colour_replacement::colour_replacer::is_loaded() const{
     return IsImageValid(image_) and IsImageValid(copy_);
+}
+
+const Image& colour_replacement::colour_replacer::get_copy() const{
+    return copy_;
+}
+
+const Image& colour_replacement::colour_replacer::get_image() const{
+    return image_;
+}
+
+std::string colour_replacement::colour_replacer::get_output_path() const{
+    return suffixed_path(path_, get_suffix());
+}
+
+std::string colour_replacement::colour_replacer::get_suffix() const{
+    return colour_to_hex(primary_);
 }
 
 void colour_replacement::colour_replacer::replace(){
@@ -44,27 +65,6 @@ void colour_replacement::colour_replacer::replace(){
     for(const auto& [base, destination] : reslots_){
         ImageColorReplace(&copy_, base, destination);
     }
-}
-
-bool colour_replacement::colour_replacer::export_copy() const{
-    if(not is_loaded()){ return false; }
-    return ExportImage(copy_, get_output_path().c_str());
-}
-
-std::string colour_replacement::colour_replacer::get_suffix() const{
-    return colour_to_hex(primary_);
-}
-
-std::string colour_replacement::colour_replacer::get_output_path() const{
-    return suffixed_path(path_, get_suffix());
-}
-
-const Image& colour_replacement::colour_replacer::get_image() const{
-    return image_;
-}
-
-const Image& colour_replacement::colour_replacer::get_copy() const{
-    return copy_;
 }
 
 colour_replacement::colour_map colour_replacement::build_colour_map(const std::vector<Color>& bases,

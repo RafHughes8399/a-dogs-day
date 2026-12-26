@@ -8,30 +8,30 @@
 
 namespace shop {
     class item_definition {
-    public:
+    public: // * constructor and op overloads
         ~item_definition() = default;
         item_definition(size_t id, std::string name, int price, int level_requirement)
-        : id_(id), name_(std::move(name)), price_(price), level_requirement_(level_requirement){}
+        : level_requirement_(level_requirement), price_(price), id_(id), name_(std::move(name)){}
         item_definition(const item_definition& other) = default;
         item_definition(item_definition&& other) = default;
 
         item_definition& operator=(const item_definition& other) = default;
         item_definition& operator=(item_definition&& other) = default;
-
-        size_t get_id() const;
-        const std::string& get_name() const;
-        int get_price() const;
-        int get_level_requirement() const;
+    public: // * methods
         bool is_unlocked(int level) const;
-    private:
+        const std::string& get_name() const;
+        int get_level_requirement() const;
+        int get_price() const;
+        size_t get_id() const;
+    private: // * methods and fields
+        int level_requirement_;
+        int price_;
         size_t id_;
         std::string name_;
-        int price_;
-        int level_requirement_;
     };
 
     class shop {
-    public:
+    public: // * constructor and op overloads
         ~shop() = default;
         shop() = default;
         shop(const shop& other) = default;
@@ -39,11 +39,11 @@ namespace shop {
 
         shop& operator=(const shop& other) = default;
         shop& operator=(shop&& other) = default;
-
-        const std::vector<item_definition>& get_catalogue() const;
-        bool can_buy(size_t item_id, int level, int funds) const;
+    public: // * methods
         bool buy(size_t item_id, int level, int& funds);
-    private:
+        bool can_buy(size_t item_id, int level, int funds) const;
+        const std::vector<item_definition>& get_catalogue() const;
+    private: // * methods and fields
         std::vector<item_definition> catalogue_;
     };
 }

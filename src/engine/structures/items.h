@@ -11,7 +11,7 @@
 #include "sprite.h"
 namespace items{
     class item_ref{
-        public:
+        public: // * constructor and op overloads
             ~item_ref() = default;
             item_ref(size_t category, size_t id)
             :category_(category), id_(id){}
@@ -19,19 +19,19 @@ namespace items{
             item_ref(item_ref&& other) = default;
             item_ref& operator=(const item_ref& other) = default;
             item_ref& operator=(item_ref&& other) = default;
-
+            bool operator==(const item_ref& other) const = default;
+        public: // * methods
+            static item_ref unpack(size_t packed);
             size_t get_category() const;
             size_t get_id() const;
             size_t pack() const;
-            static item_ref unpack(size_t packed);
-            bool operator==(const item_ref& other) const = default;
-        private:
-            static const size_t id_bits = 16;
+        private: // * methods and fields
             size_t category_;
             size_t id_;
+            static const size_t id_bits = 16;
     };
     class food_item{
-        public:
+        public: // * constructor and op overloads
             ~food_item() = default;
             food_item(size_t item_id, std::uint8_t count = 1)
             :item_id_(item_id), count_(count){}
@@ -62,11 +62,12 @@ namespace items{
             friend bool operator==(const food_item& a, const food_item& b){
                 return a.item_id_ == b.item_id_ and a.count_ == b.count_;
             }
+        public: // * methods
+            bool is_full();
             size_t get_id();
             std::uint8_t get_count() const;
-            bool is_full();
             void adjust_count(size_t delta);
-        private:
+        private: // * methods and fields
             size_t item_id_;
             std::uint8_t count_;
     };
@@ -75,26 +76,29 @@ namespace items{
 
     // * new item with the id, the name and the price ? yeah
     class item_definition{
-        public:
+        public: // * constructor and op overloads
             ~item_definition() = default;
             item_definition(std::string name, int price, Vector2 size, size_t category)
-            :name_(std::move(name)), price_(price), size_(size), category_(category){}
+            :price_(price), category_(category), name_(std::move(name)), size_(size){}
 
             item_definition(const item_definition& other) = default;
             item_definition(item_definition&& other) = default;
-
+        public: // * methods
             const std::string& get_name() const;
             int get_price() const;
-            Vector2 get_size() const;
             size_t get_category() const;
-        private:
-            std::string name_;
+            Vector2 get_size() const;
+        private: // * methods and fields
             int price_;
-            Vector2 size_;
             size_t category_;
+            std::string name_;
+            Vector2 size_;
+            // will need exteneding to include a description 
+            // and expereince 
+            // and level threshold 
     };
     class item_encyclopedia{
-        public:
+        public: // * constructor and op overloads
             static item_encyclopedia& get_instance(){
                 static item_encyclopedia instance;
                 return instance;
@@ -105,36 +109,36 @@ namespace items{
 
             item_encyclopedia& operator=(const item_encyclopedia& other) = delete;
             item_encyclopedia& operator=(item_encyclopedia&& other) = delete;
-
+        public: // * methods
+            bool has_definition(const item_ref& ref) const;
             const item_definition& definition_of(const item_ref& ref) const;
             const item_definition& definition_of(size_t category, size_t id) const;
-            bool has_definition(const item_ref& ref) const;
-        private:
+        private: // * constructor
             item_encyclopedia()
             :catalogues_(build_catalogues()){}
-
+        private: // * methods and fields
             static std::array<std::vector<item_definition>, entity_config::item_categories_size> build_catalogues();
             static std::vector<item_definition> build_decoration_definitions();
             static std::vector<item_definition> build_station_definitions();
             const std::array<std::vector<item_definition>, entity_config::item_categories_size> catalogues_;
     };
     class inventory_layout{
-        public:
+        public: // * constructor and op overloads
             ~inventory_layout() = default;
             inventory_layout(Vector2 size, float scale)
-            :size_(size), scale_(scale){}
+            :scale_(scale), size_(size){}
 
             inventory_layout(const inventory_layout& other) = default;
             inventory_layout(inventory_layout&& other) = default;
 
             inventory_layout& operator=(const inventory_layout& other) = default;
             inventory_layout& operator=(inventory_layout&& other) = default;
-
-            Vector2 get_size() const;
+        public: // * methods
             float get_scale() const;
-        private:
-            Vector2 size_;
+            Vector2 get_size() const;
+        private: // * methods and fields
             float scale_;
+            Vector2 size_;
     };
     inventory_layout inventory_layout_of(const item_ref& ref);
 /**

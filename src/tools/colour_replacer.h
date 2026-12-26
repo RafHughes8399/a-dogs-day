@@ -11,13 +11,13 @@
 
 namespace colour_replacement{
     class colour_order{
-        public:
+        public: // * constructor and op overloads
             bool operator()(const Color& lhs, const Color& rhs) const;
     };
     using colour_map = std::map<Color, Color, colour_order>;
 
     class colour_replacer{
-        public:
+        public: // * constructor and op overloads
             colour_replacer(std::string path, colour_map replacements, Color primary);
             ~colour_replacer();
             colour_replacer(const colour_replacer& other) = delete;
@@ -25,18 +25,18 @@ namespace colour_replacement{
 
             colour_replacer& operator=(const colour_replacer& other) = delete;
             colour_replacer& operator=(colour_replacer&& other) = delete;
-
-            bool is_loaded() const;
-            void replace();
+        public: // * methods
             bool export_copy() const;
-            std::string get_suffix() const;
-            std::string get_output_path() const;
-            const Image& get_image() const;
+            bool is_loaded() const;
             const Image& get_copy() const;
-        private:
-            std::string path_;
-            colour_map reslots_;
+            const Image& get_image() const;
+            std::string get_output_path() const;
+            std::string get_suffix() const;
+            void replace();
+        private: // * methods and fields
             Color primary_;
+            colour_map reslots_;
+            std::string path_;
             Image image_;
             Image copy_;
     };

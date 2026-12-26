@@ -6,17 +6,17 @@
 
 namespace events{
 	class debug_log : public event{
-		public:
+		public: // * constructor and op overloads
 			debug_log(std::string message)
 			:event(ids::debug_log_id), message_(std::move(message)){}
-
-			static int get_static_type(){
-				return ids::debug_log_id;
-			}
+		public: // * methods
 			const std::string& get_message() const{
 				return message_;
 			}
-		private:
+			static int get_static_type(){
+				return ids::debug_log_id;
+			}
+		private: // * methods and fields
 			const std::string message_;
 	};
 }

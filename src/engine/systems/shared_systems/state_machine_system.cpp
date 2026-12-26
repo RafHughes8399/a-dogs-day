@@ -2,11 +2,49 @@
 #include "dog_events.h"
 #include "system.h"
 #include "component_managers.hpp"
-
-void systems::state_machine_system::update(float delta){
-    for(auto& [entity, component] : component_managers::entity_state_machine_manager_){
-        component.get_machine().update(entity, delta);
+void systems::state_machine_system::on_collected_food(const events::waiter_collected_food& event){
+    transition(event.get_waiter_id(), dog_config::food_collected, event.get_food_id());
+}
+void systems::state_machine_system::on_completed_path(const events::dog_completed_path& event){
+    transition(event.get_id(), dog_config::path_finished);
+}
+void systems::state_machine_system::on_customer_left(const events::customer_dog_left& event){
+    transition(event.get_customer_id(), dog_config::customer_leaving);
+}
+void systems::state_machine_system::on_finished_meal(const events::customer_finished_meal& event){
+    transition(event.get_customer_id(), dog_config::meal_finished);
+}
+void systems::state_machine_system::on_food_dropped(const events::food_dropped& event){
+    transition(event.get_waiter_id(), dog_config::food_dropped);
+}
+void systems::state_machine_system::on_interaction_finished(const events::interaction_finished& event){
+    debug::log("[state_machine_system::on_interaction_finished] CLEANUP - interactor: "
+        + std::to_string(event.get_interactor_id())
+        + ", interactee: " + std::to_string(event.get_interactee_id()));
+    transition(event.get_interactor_id(), dog_config::interaction_finished);
+    auto* interactable = component_managers::entity_interactable_manager_.get_component(event.get_interactee_id());
+    if(interactable and interactable->has_interactor()){
+        debug::log("[state_machine_system::on_interaction_finished] CLEANUP - interactee: "
+            + std::to_string(event.get_interactee_id())
+            + " still has an interactor, player_disengaged NOT sent");
+        return;
     }
+    transition(event.get_interactee_id(), state_machine_config::player_disengaged);
+}
+void systems::state_machine_system::on_order_served(const events::order_served& event){
+    transition(event.get_waiter_id(), dog_config::order_served);
+}
+void systems::state_machine_system::on_player_work_station(const events::player_work_station& event){
+    debug::log("[state_machine_system::on_player_work_station] START - interactor: "
+        + std::to_string(event.get_player_dog_id())
+        + ", interactee: " + std::to_string(event.get_station_id()));
+    transition(event.get_player_dog_id(), dog_config::player_work_station);
+    transition(event.get_station_id(), state_machine_config::player_engaged);
+}
+
+// //fewfnio
+void systems::state_machine_system::on_started_path(const events::dog_started_path& event){
+    transition(event.get_id(), dog_config::path_created);
 }
 
 void systems::state_machine_system::transition(size_t entity, int transition,
@@ -35,46 +73,8 @@ void systems::state_machine_system::transition(size_t entity, int transition,
         + ", state: " + std::to_string(previous) + " -> " + std::to_string(machine.current()));
 }
 
-
-void systems::state_machine_system::on_started_path(const events::dog_started_path& event){
-    transition(event.get_id(), dog_config::path_created);
-}
-void systems::state_machine_system::on_completed_path(const events::dog_completed_path& event){
-    transition(event.get_id(), dog_config::path_finished);
-}
-void systems::state_machine_system::on_player_work_station(const events::player_work_station& event){
-    debug::log("[state_machine_system::on_player_work_station] START - interactor: "
-        + std::to_string(event.get_player_dog_id())
-        + ", interactee: " + std::to_string(event.get_station_id()));
-    transition(event.get_player_dog_id(), dog_config::player_work_station);
-    transition(event.get_station_id(), state_machine_config::player_engaged);
-}
-void systems::state_machine_system::on_interaction_finished(const events::interaction_finished& event){
-    debug::log("[state_machine_system::on_interaction_finished] CLEANUP - interactor: "
-        + std::to_string(event.get_interactor_id())
-        + ", interactee: " + std::to_string(event.get_interactee_id()));
-    transition(event.get_interactor_id(), dog_config::interaction_finished);
-    auto* interactable = component_managers::entity_interactable_manager_.get_component(event.get_interactee_id());
-    if(interactable and interactable->has_interactor()){
-        debug::log("[state_machine_system::on_interaction_finished] CLEANUP - interactee: "
-            + std::to_string(event.get_interactee_id())
-            + " still has an interactor, player_disengaged NOT sent");
-        return;
+void systems::state_machine_system::update(float delta){
+    for(auto& [entity, component] : component_managers::entity_state_machine_manager_){
+        component.get_machine().update(entity, delta);
     }
-    transition(event.get_interactee_id(), state_machine_config::player_disengaged);
-}
-void systems::state_machine_system::on_order_served(const events::order_served& event){
-    transition(event.get_waiter_id(), dog_config::order_served);
-}
-void systems::state_machine_system::on_food_dropped(const events::food_dropped& event){
-    transition(event.get_waiter_id(), dog_config::food_dropped);
-}
-void systems::state_machine_system::on_collected_food(const events::waiter_collected_food& event){
-    transition(event.get_waiter_id(), dog_config::food_collected, event.get_food_id());
-}
-void systems::state_machine_system::on_finished_meal(const events::customer_finished_meal& event){
-    transition(event.get_customer_id(), dog_config::meal_finished);
-}
-void systems::state_machine_system::on_customer_left(const events::customer_dog_left& event){
-    transition(event.get_customer_id(), dog_config::customer_leaving);
 }

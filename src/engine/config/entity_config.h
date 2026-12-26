@@ -149,6 +149,7 @@ namespace entity_config{
     // * authored in left-facing space; the right-facing sprite mirrors x across
     // * the dog's across width. offset is measured from the left edge of the across width.
     struct dog_part{
+        public: // * methods and fields
         const float* attributes;
         Vector2 offset;
         const char* left_path;
@@ -356,6 +357,7 @@ namespace entity_config{
 
     inline const float station_reach = level_config::edge_weight * 0.5f;
 
-
+    inline const int table_storage_capacity = 1;
+    inline const int counter_storage_capcity = 999;
 }
 #endif

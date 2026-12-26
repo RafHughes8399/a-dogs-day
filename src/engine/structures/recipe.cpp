@@ -5,12 +5,11 @@
 #include "factories.hpp"
 #include "config/food_config.h"
 #include <string>
-void recipe::recipe::cook(float delta){
-    elapsed_ += game_config::cook_speed * delta;
-    if(elapsed_ >= duration_){complete();}
-}
 size_t recipe::recipe::get_food_id() const{
     return food_id_;
+}
+sprite::sprite& recipe::recipe::get_sprite(){
+    return sprite_;
 }
 void recipe::recipe::complete(){
     // ! need to emit some form of build event / call
@@ -20,8 +19,9 @@ void recipe::recipe::complete(){
     event_interface::queue_event(recipe_complete);
     debug::log("[recipe::complete] food: " + std::to_string(food_id_) + " - recipe_completed queued");
 }
-sprite::sprite& recipe::recipe::get_sprite(){
-    return sprite_;
+void recipe::recipe::cook(float delta){
+    elapsed_ += game_config::cook_speed * delta;
+    if(elapsed_ >= duration_){complete();}
 }
 std::vector<recipe::recipe> recipe_builders::build_recipes(const std::vector<size_t>& recipe_ids){
     auto recipes = std::vector<recipe::recipe>{};

@@ -5,16 +5,38 @@
 #include <algorithm>
 #include <raylib.h>
 #include <raymath.h>
+Camera2D& systems::rendering_system::get_camera(){
+    return camera_;
+}
+Vector2 systems::rendering_system::screen_to_world(Vector2 screen_position){
+    auto clamped = Vector2Clamp(screen_position, Vector2Zero(),
+        Vector2{level_config::screen_width, level_config::screen_height});
+    return GetScreenToWorld2D(clamped, camera_);
+}
+void systems::rendering_system::adjust_zoom(float zoom_delta){
+    camera_.zoom = Clamp(expf(logf(camera_.zoom) + zoom_delta), camera_config::zoom_min,  camera_config::zoom_max);
+    clamp_target();
+    recalibrate_view_frame();
+    events::camera_moved moved{};
+    event_interface::execute_event(moved);
+}
 
-
-// ---------------- helpers ----------------
-bool systems::rendering_system::is_entity_in_frame(size_t id, Rectangle view_frame){
-    auto* collision = component_managers::entity_collision_manager_.get_component(id);
-    // nothing to cull against - draw it rather than hide it
-    if(collision == nullptr){ return true; }
-
-    auto entity_box = collision->get_hitbox_component().get_hitbox().get_box();
-    return CheckCollisionRecs(view_frame, entity_box);
+void systems::rendering_system::clear(){
+    for(size_t layer = 0; layer < level_config::draw_layers::size; ++layer){
+        render_layers_[layer].clear();
+    }
+    camera_.offset = Vector2{level_config::screen_width / 2, level_config::screen_height / 2};
+    camera_.target = camera_.offset;
+    camera_.rotation = 0.0f;
+    camera_.zoom = 1.0f;
+    recalibrate_view_frame();
+}
+void systems::rendering_system::move_camera(Vector2 move_delta){
+    camera_.target = Vector2Add(camera_.target, move_delta);
+    clamp_target();
+    recalibrate_view_frame();
+    events::camera_moved moved{};
+    event_interface::execute_event(moved);
 }
 
 // ---------------- event handlers ----------------
@@ -29,6 +51,14 @@ void systems::rendering_system::on_destroyed_entity(const events::remove_entity&
     for(size_t layer = 0; layer < level_config::draw_layers::size; ++layer){
         render_layers_[layer].remove_entity(event.get_id());
     }
+}
+
+// ---------------- accessors  and modifiers ----------------
+void systems::rendering_system::recalibrate_view_frame(){
+    // Convert top-left and bottom-right screen corners to world space
+    Vector2 topLeft = GetScreenToWorld2D(Vector2Zero(), camera_);
+    Vector2 bottomRight = GetScreenToWorld2D({level_config::screen_width, level_config::screen_height}, camera_);
+    view_frame_ = {  topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y };
 }
 
 // ---------------- render and teardown ----------------
@@ -62,48 +92,18 @@ void systems::rendering_system::render_cursor(int frame){
     EndMode2D();
 }
 
-void systems::rendering_system::clear(){
-    for(size_t layer = 0; layer < level_config::draw_layers::size; ++layer){
-        render_layers_[layer].clear();
-    }
-    camera_.offset = Vector2{level_config::screen_width / 2, level_config::screen_height / 2};
-    camera_.target = camera_.offset;
-    camera_.rotation = 0.0f;
-    camera_.zoom = 1.0f;
-    recalibrate_view_frame();
-}
 
-// ---------------- accessors  and modifiers ----------------
-void systems::rendering_system::recalibrate_view_frame(){
-    // Convert top-left and bottom-right screen corners to world space
-    Vector2 topLeft = GetScreenToWorld2D(Vector2Zero(), camera_);
-    Vector2 bottomRight = GetScreenToWorld2D({level_config::screen_width, level_config::screen_height}, camera_);
-    view_frame_ = {  topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y };
+// ---------------- helpers ----------------
+bool systems::rendering_system::is_entity_in_frame(size_t id, Rectangle view_frame){
+    auto* collision = component_managers::entity_collision_manager_.get_component(id);
+    // nothing to cull against - draw it rather than hide it
+    if(collision == nullptr){ return true; }
+
+    auto entity_box = collision->get_hitbox_component().get_hitbox().get_box();
+    return CheckCollisionRecs(view_frame, entity_box);
 }
 void systems::rendering_system::clamp_target(){
     Vector2 half = Vector2Scale(camera_.offset, 1.0f / camera_.zoom);
     camera_.target.x = Clamp(camera_.target.x, half.x, level_config::world_x - half.x);
     camera_.target.y = Clamp(camera_.target.y, half.y, level_config::world_y - half.y);
-}
-void systems::rendering_system::move_camera(Vector2 move_delta){
-    camera_.target = Vector2Add(camera_.target, move_delta);
-    clamp_target();
-    recalibrate_view_frame();
-    events::camera_moved moved{};
-    event_interface::execute_event(moved);
-}
-void systems::rendering_system::adjust_zoom(float zoom_delta){
-    camera_.zoom = Clamp(expf(logf(camera_.zoom) + zoom_delta), camera_config::zoom_min,  camera_config::zoom_max);
-    clamp_target();
-    recalibrate_view_frame();
-    events::camera_moved moved{};
-    event_interface::execute_event(moved);
-}
-Camera2D& systems::rendering_system::get_camera(){
-    return camera_;
-}
-Vector2 systems::rendering_system::screen_to_world(Vector2 screen_position){
-    auto clamped = Vector2Clamp(screen_position, Vector2Zero(),
-        Vector2{level_config::screen_width, level_config::screen_height});
-    return GetScreenToWorld2D(clamped, camera_);
 }

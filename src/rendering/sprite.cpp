@@ -8,19 +8,14 @@ animation::animation& sprite::sprite::get_animation(){
 animation::animation& sprite::sprite::get_animation(size_t index){
     return animations_[index];
 }
+const Texture2D& sprite::sprite::get_texture(){
+    return sprite_texture_;
+}
 size_t sprite::sprite::get_animation_index() const{
     return animation_index_;
 }
 size_t sprite::sprite::num_animations() const{
     return animations_.size();
-}
-void sprite::sprite::set_animation(size_t index){
-    if(index < animations_.size()){
-        animation_index_ = index;
-    }
-}
-const Texture2D& sprite::sprite::get_texture(){
-    return sprite_texture_;
 }
 Vector2 sprite::sprite::get_draw_position_offset() const{
     return draw_position_offset_;
@@ -45,20 +40,25 @@ void sprite::sprite::render(Vector2 position, int frame, Vector2 scale, float ro
     Rectangle destination = {draw_position.x, draw_position.y, std::fabs(source.width) * scale.x, std::fabs(source.height) * scale.y};
     DrawTexturePro(sprite_texture_, source, destination, Vector2Zero(), rotation, tint);
 }
+void sprite::sprite::set_animation(size_t index){
+    if(index < animations_.size()){
+        animation_index_ = index;
+    }
+}
 
 
 
 //* ----------------------- nine_sprite ----------------------- *//
 
 sprite::nine_sprite::nine_sprite(Rectangle frame, Color tint, float corner_scale)
-    : corner_piece_(sprite_builders::build_nine_corner_piece()),
-    centre_piece_(sprite_builders::build_nine_centre_piece()),
-    vertical_piece_(sprite_builders::build_nine_vertical_piece()),
-    horizontal_piece_(sprite_builders::build_nine_horizontal_piece()),
+    : tint_(tint),
+    corner_scale_(corner_scale),
     frame_(frame),
-    tint_(tint),
-    scale_(Vector2One()),
-    corner_scale_(corner_scale){
+    centre_piece_(sprite_builders::build_nine_centre_piece()),
+    corner_piece_(sprite_builders::build_nine_corner_piece()),
+    horizontal_piece_(sprite_builders::build_nine_horizontal_piece()),
+    vertical_piece_(sprite_builders::build_nine_vertical_piece()),
+    scale_(Vector2One()){
         // * scale needs to be calculated
         // * IT DEPENDS ON THE BASE DIMENSIONS WE DEFINE AND THE FRAME THAT IS PASSED IN 
         // * THE CENTRE PEICE IS SCALED BY BOTH, THE CENTRE PIECE IS INDENTED BY THE CORNERS ON BOTH DIMENSIONS * 2
@@ -104,10 +104,10 @@ sprite::sprite& sprite::spriteset::get_sprite(){
 std::vector<sprite::sprite>& sprite::spriteset::get_sprites(){
     return sprites_;
 }
-void sprite::spriteset::set_index(size_t index){
-    current_ = index;
-}
 
 void sprite::spriteset::render(Vector2 position, int frame){
     sprites_[current_].render(position, frame);
+}
+void sprite::spriteset::set_index(size_t index){
+    current_ = index;
 }

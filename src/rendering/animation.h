@@ -13,45 +13,41 @@
 
 namespace animation{
     class animation{
-        public:
+        public: // * constructor and op overloads
             ~animation() = default;
             animation(float frame_width, float frame_height, int row, int frames, int play_speed, bool repeat)
-            : frame_(Rectangle{0.0f, frame_height * static_cast<float>(row), frame_width, frame_height}),
-            row_(row), frames_(frames), play_speed_(play_speed), repeat_(repeat){
+            : repeat_(repeat),
+            frames_(frames), play_speed_(play_speed), row_(row), frame_(Rectangle{0.0f, frame_height * static_cast<float>(row), frame_width, frame_height}){
             }
             animation(const animation& other) = default;
             animation(animation&& other)= default;
                 
             animation& operator=(const animation& other) = delete;
             animation& operator=(animation&& other) = delete;
-
+        public: // * methods
             bool playing();
             const Rectangle& get_frame() const;
             int get_current_frame(); 
+            int get_play_speed();
             int get_row();
-
+            int num_frames();
+            void advance(int frame);
             void goto_frame(const int frame);
             void next_frame(bool wrap = true);
-
-            void advance(int frame);
             void pause();
             void play(bool repeat = true);
-
-            int num_frames();
-            int get_play_speed();
-        private:
-        // the frame of the sprite sheet
-        Rectangle frame_;
-        // the row this animation occupies on the sheet
-        const int row_;
-        // num frames in the animation (columns)
-        const int frames_;
-        int play_speed_;
-
-        int current_frame_ = 0;
+        private: // * methods and fields
         bool is_playing_ = false;
         bool repeat_;
 
+        int current_frame_ = 0;
+        // num frames in the animation (columns)
+        const int frames_;
+        int play_speed_;
+        // the row this animation occupies on the sheet
+        const int row_;
+        // the frame of the sprite sheet
+        Rectangle frame_;
     };
 } // namespace name
 namespace animation_builders{

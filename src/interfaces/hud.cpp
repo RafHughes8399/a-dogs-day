@@ -26,6 +26,19 @@ hud::hud hud::hud_builder::build_player_hud(){
     player_hud.subscribe_edit_mode_events();
     return player_hud;
 }
+
+std::unique_ptr<hud::hud_element> hud::hud_builder::build_decoration_grid(){
+    auto draw_strategy = std::make_unique<hud_element::grid_draw>();
+    auto empty_handler_strategy = std::make_unique<hud_element::empty_handler_strategy>();
+    return std::make_unique<hud_element>(Rectangle {0, 0, level_config::screen_width, level_config::screen_height}, std::move(draw_strategy), std::move(empty_handler_strategy));
+}
+
+std::unique_ptr<hud::hud_element> hud::hud_builder::build_decoration_overlay(){
+    auto draw_strategy = std::make_unique<hud_element::rectangle_draw>(Rectangle{0,0,0,0}, WHITE);
+    // for now empty but should respond to a move event
+    auto empty_handler_strategy = std::make_unique<hud_element::empty_handler_strategy>();
+    return std::make_unique<hud_element>(Rectangle{0,0,0,0}, std::move(draw_strategy), std::move(empty_handler_strategy));
+}
 std::unique_ptr<hud::hud_element> hud::hud_builder::build_edit_wheel(){
     auto texture = textures::textures_.get_texture(textures::texture_keys::hud_edit_wheel, hud_config::cursor_edit_progres_wheel);
     auto sprite = sprite::sprite(
@@ -45,26 +58,16 @@ std::unique_ptr<hud::hud_element> hud::hud_builder::build_edit_wheel(){
         hud_config::edit_wheel_attributes[entity_config::attributes::frame_height]}, std::move(draw_strat), std::move(event_strat));       
 
 }
-
-std::unique_ptr<hud::hud_element> hud::hud_builder::build_decoration_grid(){
-    auto draw_strategy = std::make_unique<hud_element::grid_draw>();
-    auto empty_handler_strategy = std::make_unique<hud_element::empty_handler_strategy>();
-    return std::make_unique<hud_element>(Rectangle {0, 0, level_config::screen_width, level_config::screen_height}, std::move(draw_strategy), std::move(empty_handler_strategy));
-}
-
-std::unique_ptr<hud::hud_element> hud::hud_builder::build_decoration_overlay(){
-    auto draw_strategy = std::make_unique<hud_element::rectangle_draw>(Rectangle{0,0,0,0}, WHITE);
-    // for now empty but should respond to a move event
-    auto empty_handler_strategy = std::make_unique<hud_element::empty_handler_strategy>();
-    return std::make_unique<hud_element>(Rectangle{0,0,0,0}, std::move(draw_strategy), std::move(empty_handler_strategy));
-}
 // ---------------------------------- hud element ----------------------------- //
 Vector2 hud::hud_element::get_position(){
     return draw_strategy_->get_position();
 }
-void hud::hud_element::set_position(Vector2 position){
-    draw_strategy_->set_position(position);
-}
+// ------------------------------- draw strategies ------------------------------- //
+
+
+void hud::hud_element::draw(){
+    draw_strategy_->draw();
+}   
 // ------------------------------- draw strategies ------------------------------- //
 void hud::hud_element::sprite_draw::draw(){
 
@@ -86,12 +89,9 @@ void hud::hud_element::grid_draw::draw(){
         DrawLineEx({position_.x, static_cast<float>(y)}, {screen_w, static_cast<float>(y)}, hud_config::decoration_grid_thickness, hud_config::decoration_grid_highlight);
     }
 }
-// ------------------------------- draw strategies ------------------------------- //
-
-
-void hud::hud_element::draw(){
-    draw_strategy_->draw();
-}   
+void hud::hud_element::set_position(Vector2 position){
+    draw_strategy_->set_position(position);
+}
 // ---------------------------------- button --------------------------------- //
 /* void hud::button::on_menu_interact(const events::interact_menu& event){
     const hitbox::hitbox& hitbox = event.get_hitbox();
@@ -113,18 +113,6 @@ void hud::button::unsubscribe(){
 
 }
 
-// ---------------------------------- hud  ---------------------------------- //
-
-void hud::hud::subscribe_edit_mode_events(){
-    enter_edit_mode_handler_ = std::make_unique<events::event_handler<events::enter_edit_mode>>(
-        [this](const events::enter_edit_mode& event) -> void {on_enter_edit_mode(event);});
-    exit_edit_mode_handler_ = std::make_unique<events::event_handler<events::exit_edit_mode>>(
-        [this](const events::exit_edit_mode& event) -> void {on_exit_edit_mode(event);});
-    event_interface::subscribe<events::enter_edit_mode>(*enter_edit_mode_handler_);
-    event_interface::subscribe<events::exit_edit_mode>(*exit_edit_mode_handler_);
-    std::cout << "[hud] : edit-mode event subscribes (player hud)" << std::endl;
-}
-
 hud::hud::hud(hud&& other) noexcept(false)
     : index_(other.index_), elements_(std::move(other.elements_)),
       enter_edit_mode_handler_(nullptr), exit_edit_mode_handler_(nullptr){
@@ -137,6 +125,9 @@ hud::hud::hud(hud&& other) noexcept(false)
         other.exit_edit_mode_handler_.reset();
         subscribe_edit_mode_events();
     }
+}
+std::vector<std::unique_ptr<hud::hud_element>>& hud::hud::get_hud(){
+    return elements_[index_];
 }
 
 hud::hud& hud::hud::operator=(hud&& other) noexcept(false){
@@ -168,13 +159,8 @@ hud::hud& hud::hud::operator=(hud&& other) noexcept(false){
     return *this;
 }
 
-void hud::hud::on_enter_edit_mode(const events::enter_edit_mode& event){
-    (void) event;
-    index_ = hud_types::editing;
-}
-void hud::hud::on_exit_edit_mode(const events::exit_edit_mode& event){
-    (void) event;
-    index_ = hud_types::base;
+void hud::hud::add_element(std::unique_ptr<hud_element> element, size_t hud){
+    elements_[hud].push_back(std::move(element));
 }
 
 void hud::hud::buttons_subscribe(){
@@ -194,8 +180,16 @@ void hud::hud::buttons_unsubscribe(){
     }
 }
 
-void hud::hud::add_element(std::unique_ptr<hud_element> element, size_t hud){
-    elements_[hud].push_back(std::move(element));
+void hud::hud::on_enter_edit_mode(const events::enter_edit_mode& event){
+    (void) event;
+    index_ = hud_types::editing;
+}
+void hud::hud::on_exit_edit_mode(const events::exit_edit_mode& event){
+    (void) event;
+    index_ = hud_types::base;
+}
+void hud::hud::pick_hud(size_t index){
+    index_ = index;
 }
 
 void hud::hud::render(){
@@ -203,9 +197,15 @@ void hud::hud::render(){
         element->draw();
     }
 }
-std::vector<std::unique_ptr<hud::hud_element>>& hud::hud::get_hud(){
-    return elements_[index_];
-}
-void hud::hud::pick_hud(size_t index){
-    index_ = index;
+
+// ---------------------------------- hud  ---------------------------------- //
+
+void hud::hud::subscribe_edit_mode_events(){
+    enter_edit_mode_handler_ = std::make_unique<events::event_handler<events::enter_edit_mode>>(
+        [this](const events::enter_edit_mode& event) -> void {on_enter_edit_mode(event);});
+    exit_edit_mode_handler_ = std::make_unique<events::event_handler<events::exit_edit_mode>>(
+        [this](const events::exit_edit_mode& event) -> void {on_exit_edit_mode(event);});
+    event_interface::subscribe<events::enter_edit_mode>(*enter_edit_mode_handler_);
+    event_interface::subscribe<events::exit_edit_mode>(*exit_edit_mode_handler_);
+    std::cout << "[hud] : edit-mode event subscribes (player hud)" << std::endl;
 }

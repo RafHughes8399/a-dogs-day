@@ -1,98 +1,14 @@
+#include "entity_systems/entity_systems.hpp"
 #include "system.h"
 #include <iostream>
 #include <string>
 #include "component_helpers.hpp"
 #include "hud_element_builders.hpp"
-
-// ---------------- id allocation ----------------
-size_t systems::entity_lifespan_system::next_id(){
-    if(recycled_ids_.empty()){
-        return fresh_id_++;
-    }
-    auto entity_id = recycled_ids_.front();
-    recycled_ids_.pop();
-    return entity_id;
+size_t systems::entity_lifespan_system::create_bush(Vector2 position){
+    return create_cooking_station(entity_config::stations::bush, position);
 }
-
-// create() is a template - defined in system.h.
-
-void systems::entity_lifespan_system::recycle(size_t id){
-    recycled_ids_.push(id);
-}
-
-// ---------------- lifecycle ----------------
-void systems::entity_lifespan_system::destroy(size_t entity_id){
-    debug::log("[entity_lifespan_system::destroy, before] entity_id: " + std::to_string(entity_id));
-    hud_systems::hud_lifespan_system::get_instance().destroy_elements_of(entity_id);
-    // executed before the components go, so listeners can still read them
-    events::remove_entity removed{entity_id};
-    event_interface::execute_event(removed);
-
-    component_helpers::unregister_all_entity_components(entity_id);
-    component_helpers::unregister_all_hud_components(entity_id);
-    recycled_ids_.push(entity_id);
-    debug::log("[entity_lifespan_system::destroy, after] entity_id: " + std::to_string(entity_id)
-        + " components unregistered, id recycled");
-}
-
-// TODO (25 / 8 / 26) stub - the loop calls this every frame, nothing to do yet
-void systems::entity_lifespan_system::update(float delta){
-    (void) delta;
-    return;
-}
-size_t systems::entity_lifespan_system::create_customer_dog(){
-    auto id = create([](size_t id) -> void { factories::dog_factory::get_instance().build_customer_dog(id); },
-        level_config::draw_layers::dogs);
-    npc_system::get_instance().register_customer(id);
-    return id;
-}
-void systems::entity_lifespan_system::destroy_customer_dog(size_t entity_id){
-    destroy(entity_id);
-    npc_system::get_instance().unregister_customer(entity_id);
-}
-size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2 position){
-    std::cout << "[entity_lifespan_system::create_waiter_dog] enter waiter=" << waiter
-        << " position=(" << position.x << "," << position.y << ")" << std::endl;
-    auto id = create([](size_t waiter_type, size_t entity_id, Vector2 position) -> void {
-        std::cout << "[entity_lifespan_system::create_waiter_dog] build lambda"
-            << " waiter_type=" << waiter_type << " entity_id=" << entity_id << std::endl;
-        factories::dog_factory::get_instance().build_waiter_dog(waiter_type, entity_id, position); },
-        waiter, position, level_config::draw_layers::dogs);
-    std::cout << "[entity_lifespan_system::create_waiter_dog] create_entity announced id="
-        << id << std::endl;
-    npc_system::get_instance().register_waiter(id);
-    std::cout << "[entity_lifespan_system::create_waiter_dog] registered waiter id="
-        << id << std::endl;
-    return id;
-    }
-    void systems::entity_lifespan_system::destroy_waiter_dog(size_t entity_id){
-        destroy(entity_id);
-        npc_system::get_instance().unregister_waiter(entity_id);
-}
-size_t systems::entity_lifespan_system::create_table(size_t entity, Vector2 position){
-    auto id = create([](size_t id, size_t entity, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, entity, position); },
-        entity, position, level_config::draw_layers::stations);
-    npc_system::get_instance().register_table(id);
-    return id;
-}
-void systems::entity_lifespan_system::destroy_table(size_t id){
-    destroy(id);
-    npc_system::get_instance().unregister_table(id);
-}
-
-size_t systems::entity_lifespan_system::create_counter(size_t counter, Vector2 position){
-    auto id = create([](size_t id, size_t counter, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, counter, position); },
-        counter, position, level_config::draw_layers::stations);
-    // executed, never queued - dbs::cooking_system must see the counter this frame
-    events::counter_created created{id};
-    event_interface::execute_event(created);
-    return id;
-}
-void systems::entity_lifespan_system::destroy_counter(size_t id){
-    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
-    events::counter_destroyed destroyed{id};
-    event_interface::execute_event(destroyed);
-    destroy(id);
+size_t systems::entity_lifespan_system::create_chopping_board(Vector2 position){
+    return create_cooking_station(entity_config::stations::chopping_board, position);
 }
 
 size_t systems::entity_lifespan_system::create_cooking_station(size_t cooking_station, Vector2 position){
@@ -109,10 +25,150 @@ size_t systems::entity_lifespan_system::create_cooking_station(size_t cooking_st
         + ", position: " + raglib::vector_to_string(position));
     return id;
 }
+
+size_t systems::entity_lifespan_system::create_counter(size_t counter, Vector2 position){
+    auto id = create([](size_t id, size_t counter, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, counter, position); },
+        counter, position, level_config::draw_layers::stations);
+    // executed, never queued - dbs::cooking_system must see the counter this frame
+    hud_builders::build_counter_hud(id);
+    events::counter_created created{id};
+    event_interface::execute_event(created);
+    return id;
+}
+size_t systems::entity_lifespan_system::create_customer_dog(){
+    auto id = create([](size_t id) -> void { factories::dog_factory::get_instance().build_customer_dog(id); },
+        level_config::draw_layers::dogs);
+    npc_system::get_instance().register_customer(id);
+    return id;
+}
+
+size_t systems::entity_lifespan_system::create_decoration(size_t decoration, Vector2 position){
+    auto id = create([](size_t decoration, size_t entity_id, Vector2 position) -> void {
+        factories::decoration_factory::get_instance().build_decoration(decoration, entity_id, position); },
+        decoration, position, level_config::draw_layers::decoration);
+    return id;
+}
+size_t systems::entity_lifespan_system::create_espresso_station(Vector2 position){
+    return create_cooking_station(entity_config::stations::espresso_station, position);
+}
+
+size_t systems::entity_lifespan_system::create_food(size_t food, Vector2 position){
+    debug::log("[entity_lifespan_system, create food]: create food: " + std::to_string(food) + " at posiiton " + std::to_string(position.x) + ", " + std::to_string(position.y));
+    auto id = create([](size_t food, size_t entity_id, Vector2 position) -> void {
+        factories::food_factory::get_instance().build_food(food, entity_id, position); },
+        food, position, level_config::draw_layers::dogs);
+    return id;
+}
+size_t systems::entity_lifespan_system::create_mini_fridge(Vector2 position){
+    return create_cooking_station(entity_config::stations::mini_fridge, position);
+}
+size_t systems::entity_lifespan_system::create_oven(Vector2 position){
+    return create_cooking_station(entity_config::stations::oven, position);
+}
 size_t systems::entity_lifespan_system::create_station(size_t station, Vector2 position){
     if(entity_config::is_table_station(station)){ return create_table(station, position); }
     if(entity_config::is_counter_station(station)){ return create_counter(station, position); }
     return create_cooking_station(station, position);
+}
+size_t systems::entity_lifespan_system::create_stove(Vector2 position){
+    return create_cooking_station(entity_config::stations::stove, position);
+}
+size_t systems::entity_lifespan_system::create_table(size_t entity, Vector2 position){
+    auto id = create([](size_t id, size_t entity, Vector2 position) -> void { factories::station_factory::get_instance().build_station(id, entity, position); },
+        entity, position, level_config::draw_layers::stations);
+    events::table_created created{id};
+    event_interface::execute_event(created);
+    return id;
+}
+size_t systems::entity_lifespan_system::create_waiter_dog(size_t waiter, Vector2 position){
+    std::cout << "[entity_lifespan_system::create_waiter_dog] enter waiter=" << waiter
+        << " position=(" << position.x << "," << position.y << ")" << std::endl;
+    auto id = create([](size_t waiter_type, size_t entity_id, Vector2 position) -> void {
+        std::cout << "[entity_lifespan_system::create_waiter_dog] build lambda"
+            << " waiter_type=" << waiter_type << " entity_id=" << entity_id << std::endl;
+        factories::dog_factory::get_instance().build_waiter_dog(waiter_type, entity_id, position); },
+        waiter, position, level_config::draw_layers::dogs);
+    std::cout << "[entity_lifespan_system::create_waiter_dog] create_entity announced id="
+        << id << std::endl;
+    npc_system::get_instance().register_waiter(id);
+    std::cout << "[entity_lifespan_system::create_waiter_dog] registered waiter id="
+        << id << std::endl;
+    return id;
+}
+
+size_t systems::entity_lifespan_system::on_create_food_entity_query(const queries::create_food_entity_query& query){
+    return create_food(query.get_food_id(), query.get_position());
+}
+
+// ---------------- id allocation ----------------
+size_t systems::entity_lifespan_system::next_id(){
+    if(recycled_ids_.empty()){
+        return fresh_id_++;
+    }
+    auto entity_id = recycled_ids_.front();
+    recycled_ids_.pop();
+    return entity_id;
+}
+
+// ---------------- lifecycle ----------------
+void systems::entity_lifespan_system::destroy(size_t entity_id){
+    debug::log("[entity_lifespan_system::destroy, before] entity_id: " + std::to_string(entity_id));
+    hud_systems::hud_lifespan_system::get_instance().destroy_elements_of(entity_id);
+    // executed before the components go, so listeners can still read them
+    events::remove_entity removed{entity_id};
+    event_interface::execute_event(removed);
+
+    component_helpers::unregister_all_entity_components(entity_id);
+    component_helpers::unregister_all_hud_components(entity_id);
+    recycled_ids_.push(entity_id);
+    debug::log("[entity_lifespan_system::destroy, after] entity_id: " + std::to_string(entity_id)
+        + " components unregistered, id recycled");
+}
+void systems::entity_lifespan_system::destroy_cooking_station(size_t id){
+    debug::log("[entity_lifespan_system::destroy_cooking_station] removing cooking station id: "
+        + std::to_string(id));
+    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
+    events::cook_station_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
+    destroy(id);
+}
+void systems::entity_lifespan_system::destroy_counter(size_t id){
+    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
+    events::counter_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
+    destroy(id);
+}
+void systems::entity_lifespan_system::destroy_customer_dog(size_t entity_id){
+    destroy(entity_id);
+    npc_system::get_instance().unregister_customer(entity_id);
+}
+void systems::entity_lifespan_system::destroy_decoration(size_t id){
+    debug::log("[entity_lifespan_system::destroy_decoration] id: " + std::to_string(id));
+    destroy(id);
+}
+void systems::entity_lifespan_system::destroy_food(size_t id){
+    destroy(id);
+}
+void systems::entity_lifespan_system::destroy_station(size_t id){
+    auto* item = component_managers::entity_item_manager_.get_component(id);
+    if(item == nullptr){
+        destroy(id);
+        return;
+    }
+    auto station = item->get_ref().get_id();
+    if(entity_config::is_table_station(station)){ destroy_table(id); return; }
+    if(entity_config::is_counter_station(station)){ destroy_counter(id); return; }
+    if(entity_config::is_cooking_station(station)){ destroy_cooking_station(id); return; }
+    destroy(id);
+}
+void systems::entity_lifespan_system::destroy_table(size_t id){
+    events::table_destroyed destroyed{id};
+    event_interface::execute_event(destroyed);
+    destroy(id);
+}
+    void systems::entity_lifespan_system::destroy_waiter_dog(size_t entity_id){
+        destroy(entity_id);
+        npc_system::get_instance().unregister_waiter(entity_id);
 }
 void systems::entity_lifespan_system::on_item_from_inventory(const events::item_from_inventory& event){
     items::item_ref ref{event.get_category(), event.get_item_id()};
@@ -143,63 +199,15 @@ void systems::entity_lifespan_system::on_item_from_inventory(const events::item_
         + " for category: " + std::to_string(ref.get_category()) + ", id: " + std::to_string(ref.get_id())
         + ", handed to cursor " + std::to_string(cursor));
 }
-void systems::entity_lifespan_system::destroy_station(size_t id){
-    auto* item = component_managers::entity_item_manager_.get_component(id);
-    if(item == nullptr){
-        destroy(id);
-        return;
-    }
-    auto station = item->get_ref().get_id();
-    if(entity_config::is_table_station(station)){ destroy_table(id); return; }
-    if(entity_config::is_counter_station(station)){ destroy_counter(id); return; }
-    if(entity_config::is_cooking_station(station)){ destroy_cooking_station(id); return; }
-    destroy(id);
-}
-void systems::entity_lifespan_system::destroy_cooking_station(size_t id){
-    debug::log("[entity_lifespan_system::destroy_cooking_station] removing cooking station id: "
-        + std::to_string(id));
-    // executed before destroy() unregisters components, so dbs::cooking_system can still read them
-    events::cook_station_destroyed destroyed{id};
-    event_interface::execute_event(destroyed);
-    destroy(id);
-}
-size_t systems::entity_lifespan_system::create_stove(Vector2 position){
-    return create_cooking_station(entity_config::stations::stove, position);
-}
-size_t systems::entity_lifespan_system::create_oven(Vector2 position){
-    return create_cooking_station(entity_config::stations::oven, position);
-}
-size_t systems::entity_lifespan_system::create_espresso_station(Vector2 position){
-    return create_cooking_station(entity_config::stations::espresso_station, position);
-}
-size_t systems::entity_lifespan_system::create_mini_fridge(Vector2 position){
-    return create_cooking_station(entity_config::stations::mini_fridge, position);
-}
-size_t systems::entity_lifespan_system::create_bush(Vector2 position){
-    return create_cooking_station(entity_config::stations::bush, position);
-}
-size_t systems::entity_lifespan_system::create_chopping_board(Vector2 position){
-    return create_cooking_station(entity_config::stations::chopping_board, position);
+
+// create() is a template - defined in system.h.
+
+void systems::entity_lifespan_system::recycle(size_t id){
+    recycled_ids_.push(id);
 }
 
-size_t systems::entity_lifespan_system::create_food(size_t food, Vector2 position){
-    debug::log("[entity_lifespan_system, create food]: create food: " + std::to_string(food) + " at posiiton " + std::to_string(position.x) + ", " + std::to_string(position.y));
-    auto id = create([](size_t food, size_t entity_id, Vector2 position) -> void {
-        factories::food_factory::get_instance().build_food(food, entity_id, position); },
-        food, position, level_config::draw_layers::dogs);
-    return id;
-}
-void systems::entity_lifespan_system::destroy_food(size_t id){
-    destroy(id);
-}
-
-size_t systems::entity_lifespan_system::create_decoration(size_t decoration, Vector2 position){
-    auto id = create([](size_t decoration, size_t entity_id, Vector2 position) -> void {
-        factories::decoration_factory::get_instance().build_decoration(decoration, entity_id, position); },
-        decoration, position, level_config::draw_layers::decoration);
-    return id;
-}
-void systems::entity_lifespan_system::destroy_decoration(size_t id){
-    debug::log("[entity_lifespan_system::destroy_decoration] id: " + std::to_string(id));
-    destroy(id);
+// TODO (25 / 8 / 26) stub - the loop calls this every frame, nothing to do yet
+void systems::entity_lifespan_system::update(float delta){
+    (void) delta;
+    return;
 }

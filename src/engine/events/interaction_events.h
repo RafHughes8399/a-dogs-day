@@ -12,11 +12,11 @@
 
 namespace events{
 	class player_work_station : public event{
-		public:
+		public: // * constructor and op overloads
 			player_work_station(size_t player_dog_id_, size_t station_id)
 			: event(ids::player_work_station_id), player_dog_id_(player_dog_id_),
 			station_id_(station_id){}
-
+		public: // * methods
 			static int get_static_type(){
 				return ids::player_work_station_id;
 			}
@@ -26,29 +26,29 @@ namespace events{
 			size_t get_station_id() const{
 				return station_id_;
 			}
-		private:
+		private: // * methods and fields
 			const size_t player_dog_id_;
 			const size_t station_id_;
 	};
 
 	class interaction_finished : public event{
-		public:
+		public: // * constructor and op overloads
 			interaction_finished(size_t interactor_id, size_t interactee_id)
-			: event(ids::interaction_finished_id), interactor_id_(interactor_id),
-			interactee_id_(interactee_id){}
-
+			: event(ids::interaction_finished_id), interactee_id_(interactee_id),
+			interactor_id_(interactor_id){}
+		public: // * methods
 			static int get_static_type(){
 				return ids::interaction_finished_id;
-			}
-			size_t get_interactor_id() const{
-				return interactor_id_;
 			}
 			size_t get_interactee_id() const{
 				return interactee_id_;
 			}
-		private:
-			const size_t interactor_id_;
+			size_t get_interactor_id() const{
+				return interactor_id_;
+			}
+		private: // * methods and fields
 			const size_t interactee_id_;
+			const size_t interactor_id_;
 	};
 }
 #endif

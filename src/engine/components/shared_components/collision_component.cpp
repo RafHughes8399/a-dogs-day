@@ -1,8 +1,4 @@
 #include "component.h"
-
-std::vector<hitbox::hitbox>& components::collision_component::hitbox_component::get_hitboxes(){
-    return hitboxes_;
-}
 hitbox::hitbox& components::collision_component::hitbox_component::get_hitbox(){
     return hitboxes_[hitbox_index_];
 }
@@ -11,6 +7,10 @@ size_t components::collision_component::hitbox_component::get_hitbox_index() con
 }
 size_t components::collision_component::hitbox_component::num_hitboxes() const{
     return hitboxes_.size();
+}
+
+std::vector<hitbox::hitbox>& components::collision_component::hitbox_component::get_hitboxes(){
+    return hitboxes_;
 }
 void components::collision_component::hitbox_component::set_index(size_t index){
     hitbox_index_ = index;

@@ -12,6 +12,12 @@
 Camera2D& game::game::get_camera(){
     return rendering_.get_camera();
 }
+
+void game::game::debug(float delta){
+    (void) delta;
+    debug::logger::get_instance().render();
+    return;
+}
 void game::game::init(){
     // toggle subscribes the log handler, so it has to come first or every step
     // below logs into nothing
@@ -57,9 +63,6 @@ void game::game::init(){
     debug::log("[game::init, build counter]: id " + std::to_string(counter) + " with food items:  " + std::to_string(food_items));
     // this is injected here for testing purposes. not possible in the real game
     lifespan_.create_counter(entity_config::stations::wooden_food_counter, Vector2{level_config::edge_weight * 20, level_config::edge_weight * 10});
-    lifespan_.create_table(entity_config::stations::dining_table, Vector2{level_config::edge_weight * 6, level_config::edge_weight * 6});
-    lifespan_.create_table(entity_config::stations::tiled_table,Vector2{level_config::edge_weight * 10, level_config::edge_weight * 8});
-    lifespan_.create_table(entity_config::stations::test_table,Vector2{level_config::edge_weight * 20, level_config::edge_weight * 8});
 
     std::array<size_t, 4> coloured_tables = {
         entity_config::stations::tiled_table_orange, entity_config::stations::tiled_table_red,
@@ -141,6 +144,15 @@ void game::game::init(){
     return;
 }
 
+void game::game::render(float delta){
+    (void) delta;
+    rendering_.render(frame_count_);
+    hud_.render(frame_count_);
+    rendering_.render_cursor(frame_count_);
+    DrawFPS(25, 25);
+    return;
+}
+
 void game::game::update(float delta){
     debug::logger::get_instance().set_frame(frame_count_);
     events::global_dispatcher_.process_events(delta);
@@ -162,20 +174,5 @@ void game::game::update(float delta){
     if(frame_count_ == game_config::twenty_seconds){
         frame_count_ = 0;
     }
-    return;
-}
-
-void game::game::render(float delta){
-    (void) delta;
-    rendering_.render(frame_count_);
-    hud_.render(frame_count_);
-    rendering_.render_cursor(frame_count_);
-    DrawFPS(25, 25);
-    return;
-}
-
-void game::game::debug(float delta){
-    (void) delta;
-    debug::logger::get_instance().render();
     return;
 }
