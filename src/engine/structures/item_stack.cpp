@@ -45,13 +45,15 @@ size_t item_stack::item_stack::total() const{
     }
     return count;
 }
-void item_stack::item_stack::place(size_t item_id){
+bool item_stack::item_stack::place(size_t item_id){
     if(can_place_item()){
         push(item_id);
+        return true;
     }
     else{
         debug::log("[item_stack::place] REJECTED item: " + std::to_string(item_id)
             + ", stack full, slots: " + std::to_string(size()) + "/" + std::to_string(capcity_));
+        return false;
     }
 }void item_stack::item_stack::pop(){
     debug::log("[item_stack::pop] slots before: " + std::to_string(size()));

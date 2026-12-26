@@ -281,44 +281,54 @@ void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_
         return;
     }
     // * 3. place the item oin the stroage component
-    food_item_system::get_instance().place_item(counter, food->get_item_id());
-    // * 4. clean up the carrier component
-    waiter_carrier->drop();
-    // * 5 destroy the food and tranision the state
-    entity_lifespan_system::get_instance().destroy_food(food_entity_id);
-    std::unique_ptr<events::event> dropped = std::make_unique<events::food_dropped>(waiter);
-    event_interface::queue_event(dropped);
-    // need to do the state transition out of carrying and destroy the food entity
+    auto placed = food_item_system::get_instance().place_item(counter, food->get_item_id());
+    if(placed){
+        // * 4. clean up the carrier component, destroy the food and tranision the state if placed
+        waiter_carrier->drop();
+        entity_lifespan_system::get_instance().destroy_food(food_entity_id);
+        std::unique_ptr<events::event> dropped = std::make_unique<events::food_dropped>(waiter);
+        event_interface::queue_event(dropped);
+
+    }
 }
 void systems::interaction_system::waiter_table_serve(size_t waiter, size_t table, float delta){
     (void) delta;
     debug::log("waiter table serve interaction attempt");
-    //// ! again the waiter must be carrying to serve
-    // ! now mitigated by the state machine, which specifies what interactions are available
-    // get the table
+    // // ! again the waiter must be carrying to serve
+    //  ! now mitigated by the state machine, which specifies what interactions are available
+
+    // * 1 get the table
     auto table_position = component_managers::entity_positional_manager_.get_component(table);
     if(not table_position) {
         debug::log("[waiter table serve attempt: ] - no table position");
         return;
     }
-    
-    auto food_place_position = Vector2Add(table_position->get_position(), entity_config::food_draw_offset);
-    
+    // * 2 waiter drops the food
     auto waiter_carrier = component_managers::entity_carrier_manager_.get_component(waiter);
     if(not waiter_carrier or not waiter_carrier->is_carrying()){ 
         debug::log("[waiter table serve attempt: ] - no waiter carrier, or waiter is not carrying");
         return;
     }
-    auto food = waiter_carrier->get_carried_entity().value();
-    waiter_carrier->drop();
-    std::unique_ptr<events::event> served = std::make_unique<events::order_served>(waiter, table);
-    event_interface::queue_event(served);
+    auto food_entity_id = waiter_carrier->get_carried_entity().value();
+    
+    // * 3 waiter attempts to  place the food onto the table storage component
+    auto food_cmp = component_managers::entity_food_manager_.get_component(food_entity_id);
+    if(not food_cmp) {return;}
+    auto food_id = food_cmp->get_item_id();
+    
+    // * 3a if placed, drop, destroy and emit serve
+    auto placed = food_item_system::get_instance().place_item(table, food_id);
+    if(placed){
+        waiter_carrier->drop();
+        entity_lifespan_system::get_instance().destroy_food(food_entity_id);
+        std::unique_ptr<events::event> served = std::make_unique<events::order_served>(waiter, table);
+        event_interface::queue_event(served);
+    }
+
     auto carried_after_drop = waiter_carrier->get_carried_entity();
     debug::log("[waiter table serve attempt: ] - post drop, waiter: " + std::to_string(waiter)
         + ", table: " + std::to_string(table)
-        + ", dropped food: " + std::to_string(food)
+        + ", dropped food: " + std::to_string(food_entity_id)
         + ", carrier carrying: " + std::string(waiter_carrier->is_carrying() ? "yes" : "no")
         + ", carried entity: " + (carried_after_drop.has_value() ? std::to_string(carried_after_drop.value()) : std::string("none")));
-
-    movement_system::get_instance().update_position(food, food_place_position);
 }   

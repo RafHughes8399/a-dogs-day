@@ -659,6 +659,7 @@ class food_storage_component {
     food_storage_component& operator=(food_storage_component&& other) = default;
   public: // * methods
     bool empty() const;
+    bool place(size_t item_id);
     items::food_item& head_item();
     int head_entity();
     size_t size() const;
@@ -666,7 +667,6 @@ class food_storage_component {
     size_t take();
     Vector2 get_item_position() const;
     void set_head_entity(int entity);
-    void place(size_t item_id);
     
   private: // * methods and fields
     void update_head(int new_head);

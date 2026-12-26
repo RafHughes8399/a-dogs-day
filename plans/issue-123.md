@@ -172,3 +172,5 @@ and then to integrate it into the counter
 - then the hud element builder  is called by the entity lifespan create
 - i need the hud lifespan create layer still 
 ## and then we go back to 123 and do it for table, sans hud element 
+
+qol 

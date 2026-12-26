@@ -33,11 +33,10 @@ size_t components::food_storage_component::take(){
 Vector2 components::food_storage_component::get_item_position() const{
     return item_position_;
 }
-void components::food_storage_component::place(size_t food_id){
+bool components::food_storage_component::place(size_t food_id){
     debug::log("[food_storage_component::place] item: " + std::to_string(food_id)
         + ", slots before: " + std::to_string(items_.size()) + ", head entity: " + std::to_string(head_entity_));
-    items_.push(food_id);
-    debug::log("[food_storage_component::place] slots after: " + std::to_string(items_.size()));
+    return items_.place(food_id);
 }
 
 void components::food_storage_component::set_head_entity(int entity){

@@ -34,6 +34,7 @@ namespace item_stack{
         public: // * methods
             bool can_place_item() const;
             bool empty() const;
+            bool place(size_t item_id);
             items::food_item& head();
             size_t get_capacity();
             // size is the number of item objects - does not consider count 
@@ -42,7 +43,6 @@ namespace item_stack{
             size_t take();
             // total is the number of total items - does consider count
             size_t total() const;
-            void place(size_t item_id);
             void pop();
             void push(size_t item_id);
 

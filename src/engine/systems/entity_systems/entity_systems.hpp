@@ -560,8 +560,8 @@ namespace systems{
         food_item_system& operator=(food_item_system&& other) = default;
     public: // * methods
         // * current shape is to return the size_t of the created item entity
+        bool place_item(size_t counter_id, size_t item);
         std::optional<size_t> take_item(size_t counter_id);
-        void place_item(size_t counter_id, size_t item);
     private: // * constructor
             food_item_system() = default;
             // don't think i need to track the counters 

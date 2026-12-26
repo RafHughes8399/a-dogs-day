@@ -56,9 +56,9 @@ std::optional<size_t> systems::food_item_system::take_item(size_t counter_id){
     return head;
 }
 
-void systems::food_item_system::place_item(size_t counter_id, size_t item){
+bool systems::food_item_system::place_item(size_t counter_id, size_t item){
     debug::log("[food_item_system::place_item] counter: " + std::to_string(counter_id) + ", item: " + std::to_string(item));
-    component_helpers::add_stored_food(counter_id,
+    auto added = component_helpers::add_stored_food(counter_id,
         entity_config::counter_sprite_slots::counter_food, item);
     hud_systems::text_system::get_instance().update_counter_text(counter_id);
 
@@ -69,13 +69,15 @@ void systems::food_item_system::place_item(size_t counter_id, size_t item){
         + ", renderable cmp: " + std::string(renderable_cmp ? "yes" : "no"));
     if(not storage_cmp or not renderable_cmp) {
         debug::log("[food_item_system::place_item] head entity update SKIPPED by early return");
-        return;
+        return false;
     }
     auto head_entity = storage_cmp->head_entity();
     auto head_food_id = storage_cmp->head_item().get_id();
     debug::log("[food_item_system::place_item] head entity: " + std::to_string(head_entity)
         + ", head item: " + std::to_string(head_food_id));
-
+    
+    // if not added, dont be adding yk
+    if(not added) {return added;}
 
     // ! don't worry the placed entity is destroyed in the interaction_system leg of this chain 
     if(head_entity == game_config::empty_entity){
@@ -90,4 +92,5 @@ void systems::food_item_system::place_item(size_t counter_id, size_t item){
         };
         component_helpers::set_entity_sprites(head_entity, food_sprites);
     }
+    return added;
 }
