@@ -19,9 +19,9 @@
     std::vector<sprite::sprite> build_mack_sprites(){
         std::vector<sprite::sprite> sprites;
         sprites.push_back(sprite_builders::build_dog_sprite(textures::mack_left,
-            entity_config::mack_left_path, entity_config::mack_across_attributes));
+            entity_config::mack_left_path, entity_config::mack_across_frame));
         sprites.push_back(sprite_builders::build_dog_sprite(textures::mack_right,
-            entity_config::mack_right_path, entity_config::mack_across_attributes));
+            entity_config::mack_right_path, entity_config::mack_across_frame));
         return sprites;
     }
 
@@ -62,17 +62,17 @@ void ecs_entities::build_dog(size_t id, Vector2 position,
         initial_state ? initial_state->get_interactions() : interaction_config::empty_interactor);
 }
     void ecs_entities::build_khiri(size_t id){
-        auto tail_width = entity_config::khiri_tail_attributes[entity_config::frame_width];
-        auto body_width = entity_config::khiri_body_attributes[entity_config::frame_width];
-        auto head_width = entity_config::khiri_head_attributes[entity_config::frame_width];
+        auto tail_width = entity_config::khiri_tail_frame.x;
+        auto body_width = entity_config::khiri_body_frame.x;
+        auto head_width = entity_config::khiri_head_frame.x;
 
-        auto head_left = sprite_builders::build_dog_part_sprite(textures::khiri_head_left, entity_config::khiri_head_left_path, entity_config::khiri_head_attributes, Vector2Zero());
-        auto body_left = sprite_builders::build_dog_part_sprite(textures::khiri_body_left, entity_config::khiri_body_left_path, entity_config::khiri_body_attributes, {head_width - 8, 0});
-        auto tail_left = sprite_builders::build_dog_part_sprite(textures::khiri_tail_left, entity_config::khiri_tail_left_path, entity_config::khiri_tail_attributes, {head_width + body_width - 8, 0});
+        auto head_left = sprite_builders::build_dog_part_sprite(textures::khiri_head_left, entity_config::khiri_head_left_path, entity_config::khiri_head_frame, Vector2Zero());
+        auto body_left = sprite_builders::build_dog_part_sprite(textures::khiri_body_left, entity_config::khiri_body_left_path, entity_config::khiri_body_frame, {head_width - 8, 0});
+        auto tail_left = sprite_builders::build_dog_part_sprite(textures::khiri_tail_left, entity_config::khiri_tail_left_path, entity_config::khiri_tail_frame, {head_width + body_width - 8, 0});
 
-        auto tail_right = sprite_builders::build_dog_part_sprite(textures::khiri_tail_right, entity_config::khiri_tail_right_path, entity_config::khiri_tail_attributes, Vector2Zero());
-        auto body_right = sprite_builders::build_dog_part_sprite(textures::khiri_body_right, entity_config::khiri_body_right_path, entity_config::khiri_body_attributes, {tail_width, 0});
-        auto head_right = sprite_builders::build_dog_part_sprite(textures::khiri_head_right, entity_config::khiri_head_right_path, entity_config::khiri_head_attributes, {tail_width + body_width - 8, 0});
+        auto tail_right = sprite_builders::build_dog_part_sprite(textures::khiri_tail_right, entity_config::khiri_tail_right_path, entity_config::khiri_tail_frame, Vector2Zero());
+        auto body_right = sprite_builders::build_dog_part_sprite(textures::khiri_body_right, entity_config::khiri_body_right_path, entity_config::khiri_body_frame, {tail_width, 0});
+        auto head_right = sprite_builders::build_dog_part_sprite(textures::khiri_head_right, entity_config::khiri_head_right_path, entity_config::khiri_head_frame, {tail_width + body_width - 8, 0});
 
         std::vector<std::vector<sprite::sprite>> sprites = {
             {tail_left, tail_right},
@@ -86,17 +86,17 @@ void ecs_entities::build_dog(size_t id, Vector2 position,
             state_machine_builders::build_player_state_machine());
     }
     void ecs_entities::build_mack(size_t id){
-        auto tail_width = entity_config::mack_tail_attributes[entity_config::frame_width];
-        auto body_width = entity_config::mack_body_attributes[entity_config::frame_width];
-        auto head_width = entity_config::mack_head_attributes[entity_config::frame_width];
+        auto tail_width = entity_config::mack_tail_frame.x;
+        auto body_width = entity_config::mack_body_frame.x;
+        auto head_width = entity_config::mack_head_frame.x;
 
-        auto head_left = sprite_builders::build_dog_part_sprite(textures::mack_head_left, entity_config::mack_head_left_path, entity_config::mack_head_attributes, {0, -2});
-        auto body_left = sprite_builders::build_dog_part_sprite(textures::mack_body_left, entity_config::mack_body_left_path, entity_config::mack_body_attributes, {head_width - 12, 0});
-        auto tail_left = sprite_builders::build_dog_part_sprite(textures::mack_tail_left, entity_config::mack_tail_left_path, entity_config::mack_tail_attributes, {head_width + body_width - 12, 0});
+        auto head_left = sprite_builders::build_dog_part_sprite(textures::mack_head_left, entity_config::mack_head_left_path, entity_config::mack_head_frame, {0, -2});
+        auto body_left = sprite_builders::build_dog_part_sprite(textures::mack_body_left, entity_config::mack_body_left_path, entity_config::mack_body_frame, {head_width - 12, 0});
+        auto tail_left = sprite_builders::build_dog_part_sprite(textures::mack_tail_left, entity_config::mack_tail_left_path, entity_config::mack_tail_frame, {head_width + body_width - 12, 0});
 
-        auto tail_right = sprite_builders::build_dog_part_sprite(textures::mack_tail_right, entity_config::mack_tail_right_path, entity_config::mack_tail_attributes, Vector2Zero());
-        auto body_right = sprite_builders::build_dog_part_sprite(textures::mack_body_right, entity_config::mack_body_right_path, entity_config::mack_body_attributes, {tail_width, 0});
-        auto head_right = sprite_builders::build_dog_part_sprite(textures::mack_head_right, entity_config::mack_head_right_path, entity_config::mack_head_attributes, {tail_width + body_width - 12, 0});
+        auto tail_right = sprite_builders::build_dog_part_sprite(textures::mack_tail_right, entity_config::mack_tail_right_path, entity_config::mack_tail_frame, Vector2Zero());
+        auto body_right = sprite_builders::build_dog_part_sprite(textures::mack_body_right, entity_config::mack_body_right_path, entity_config::mack_body_frame, {tail_width, 0});
+        auto head_right = sprite_builders::build_dog_part_sprite(textures::mack_head_right, entity_config::mack_head_right_path, entity_config::mack_head_frame, {tail_width + body_width - 12, 0});
 
         std::vector<std::vector<sprite::sprite>> sprites = {
             {tail_left, tail_right},
@@ -125,17 +125,17 @@ void ecs_entities::build_customer_dog(size_t id, Vector2 position,
     // build duck_hunt_dog();
     //  */
     void ecs_entities::build_tex(size_t id, Vector2 position){
-        auto tail_width = entity_config::mack_tail_attributes[entity_config::frame_width];
-        auto body_width = entity_config::mack_body_attributes[entity_config::frame_width];
-        auto head_width = entity_config::mack_head_attributes[entity_config::frame_width];
+        auto tail_width = entity_config::mack_tail_frame.x;
+        auto body_width = entity_config::mack_body_frame.x;
+        auto head_width = entity_config::mack_head_frame.x;
 
-        auto head_left = sprite_builders::build_dog_part_sprite(textures::mack_head_left, entity_config::mack_head_left_path, entity_config::mack_head_attributes, Vector2Zero());
-        auto body_left = sprite_builders::build_dog_part_sprite(textures::mack_body_left, entity_config::mack_body_left_path, entity_config::mack_body_attributes, {head_width, 0});
-        auto tail_left = sprite_builders::build_dog_part_sprite(textures::mack_tail_left, entity_config::mack_tail_left_path, entity_config::mack_tail_attributes, {head_width + body_width, 0});
+        auto head_left = sprite_builders::build_dog_part_sprite(textures::mack_head_left, entity_config::mack_head_left_path, entity_config::mack_head_frame, Vector2Zero());
+        auto body_left = sprite_builders::build_dog_part_sprite(textures::mack_body_left, entity_config::mack_body_left_path, entity_config::mack_body_frame, {head_width, 0});
+        auto tail_left = sprite_builders::build_dog_part_sprite(textures::mack_tail_left, entity_config::mack_tail_left_path, entity_config::mack_tail_frame, {head_width + body_width, 0});
 
-        auto tail_right = sprite_builders::build_dog_part_sprite(textures::mack_tail_right, entity_config::mack_tail_right_path, entity_config::mack_tail_attributes, Vector2Zero());
-        auto body_right = sprite_builders::build_dog_part_sprite(textures::mack_body_right, entity_config::mack_body_right_path, entity_config::mack_body_attributes, {tail_width, 0});
-        auto head_right = sprite_builders::build_dog_part_sprite(textures::mack_head_right, entity_config::mack_head_right_path, entity_config::mack_head_attributes, {tail_width + body_width, 0});
+        auto tail_right = sprite_builders::build_dog_part_sprite(textures::mack_tail_right, entity_config::mack_tail_right_path, entity_config::mack_tail_frame, Vector2Zero());
+        auto body_right = sprite_builders::build_dog_part_sprite(textures::mack_body_right, entity_config::mack_body_right_path, entity_config::mack_body_frame, {tail_width, 0});
+        auto head_right = sprite_builders::build_dog_part_sprite(textures::mack_head_right, entity_config::mack_head_right_path, entity_config::mack_head_frame, {tail_width + body_width, 0});
 
         std::vector<std::vector<sprite::sprite>> sprites = {
             {tail_left, tail_right},
@@ -146,17 +146,17 @@ void ecs_entities::build_customer_dog(size_t id, Vector2 position,
             hitbox_builders::build_dog_across_hitbox(position));
     }
     void ecs_entities::build_garfield(size_t id, Vector2 position){
-        auto tail_width = entity_config::khiri_tail_attributes[entity_config::frame_width];
-        auto body_width = entity_config::khiri_body_attributes[entity_config::frame_width];
-        auto head_width = entity_config::khiri_head_attributes[entity_config::frame_width];
+        auto tail_width = entity_config::khiri_tail_frame.x;
+        auto body_width = entity_config::khiri_body_frame.x;
+        auto head_width = entity_config::khiri_head_frame.x;
 
-        auto head_left = sprite_builders::build_dog_part_sprite(textures::khiri_head_left, entity_config::khiri_head_left_path, entity_config::khiri_head_attributes, Vector2Zero());
-        auto body_left = sprite_builders::build_dog_part_sprite(textures::khiri_body_left, entity_config::khiri_body_left_path, entity_config::khiri_body_attributes, {head_width, 0});
-        auto tail_left = sprite_builders::build_dog_part_sprite(textures::khiri_tail_left, entity_config::khiri_tail_left_path, entity_config::khiri_tail_attributes, {head_width + body_width, 0});
+        auto head_left = sprite_builders::build_dog_part_sprite(textures::khiri_head_left, entity_config::khiri_head_left_path, entity_config::khiri_head_frame, Vector2Zero());
+        auto body_left = sprite_builders::build_dog_part_sprite(textures::khiri_body_left, entity_config::khiri_body_left_path, entity_config::khiri_body_frame, {head_width, 0});
+        auto tail_left = sprite_builders::build_dog_part_sprite(textures::khiri_tail_left, entity_config::khiri_tail_left_path, entity_config::khiri_tail_frame, {head_width + body_width, 0});
 
-        auto tail_right = sprite_builders::build_dog_part_sprite(textures::khiri_tail_right, entity_config::khiri_tail_right_path, entity_config::khiri_tail_attributes, Vector2Zero());
-        auto body_right = sprite_builders::build_dog_part_sprite(textures::khiri_body_right, entity_config::khiri_body_right_path, entity_config::khiri_body_attributes, {tail_width, 0});
-        auto head_right = sprite_builders::build_dog_part_sprite(textures::khiri_head_right, entity_config::khiri_head_right_path, entity_config::khiri_head_attributes, {tail_width + body_width, 0});
+        auto tail_right = sprite_builders::build_dog_part_sprite(textures::khiri_tail_right, entity_config::khiri_tail_right_path, entity_config::khiri_tail_frame, Vector2Zero());
+        auto body_right = sprite_builders::build_dog_part_sprite(textures::khiri_body_right, entity_config::khiri_body_right_path, entity_config::khiri_body_frame, {tail_width, 0});
+        auto head_right = sprite_builders::build_dog_part_sprite(textures::khiri_head_right, entity_config::khiri_head_right_path, entity_config::khiri_head_frame, {tail_width + body_width, 0});
 
         std::vector<std::vector<sprite::sprite>> sprites = {
             {tail_left, tail_right},
@@ -189,17 +189,17 @@ void ecs_entities::build_waiter_dog(size_t id, Vector2 position,
 }
 
     void ecs_entities::build_gianluca(size_t id, Vector2 position){
-        auto tail_width = entity_config::gianluca_tail_attributes[entity_config::frame_width];
-        auto body_width = entity_config::gianluca_body_attributes[entity_config::frame_width];
-        auto head_width = entity_config::gianluca_head_attributes[entity_config::frame_width] - 5;
+        auto tail_width = entity_config::gianluca_tail_frame.x;
+        auto body_width = entity_config::gianluca_body_frame.x;
+        auto head_width = entity_config::gianluca_head_frame.x - 5;
 
-        auto head_left = sprite_builders::build_dog_part_sprite(textures::gianluca_head_left, entity_config::gianluca_head_left_path, entity_config::gianluca_head_attributes, Vector2Zero());
-        auto body_left = sprite_builders::build_dog_part_sprite(textures::gianluca_body_left, entity_config::gianluca_body_left_path, entity_config::gianluca_body_attributes, {head_width, 0});
-        auto tail_left = sprite_builders::build_dog_part_sprite(textures::gianluca_tail_left, entity_config::gianluca_tail_left_path, entity_config::gianluca_tail_attributes, {head_width + body_width, 0});
+        auto head_left = sprite_builders::build_dog_part_sprite(textures::gianluca_head_left, entity_config::gianluca_head_left_path, entity_config::gianluca_head_frame, Vector2Zero());
+        auto body_left = sprite_builders::build_dog_part_sprite(textures::gianluca_body_left, entity_config::gianluca_body_left_path, entity_config::gianluca_body_frame, {head_width, 0});
+        auto tail_left = sprite_builders::build_dog_part_sprite(textures::gianluca_tail_left, entity_config::gianluca_tail_left_path, entity_config::gianluca_tail_frame, {head_width + body_width, 0});
 
-        auto tail_right = sprite_builders::build_dog_part_sprite(textures::gianluca_tail_right, entity_config::gianluca_tail_right_path, entity_config::gianluca_tail_attributes, Vector2Zero());
-        auto body_right = sprite_builders::build_dog_part_sprite(textures::gianluca_body_right, entity_config::gianluca_body_right_path, entity_config::gianluca_body_attributes, {tail_width, 0});
-        auto head_right = sprite_builders::build_dog_part_sprite(textures::gianluca_head_right, entity_config::gianluca_head_right_path, entity_config::gianluca_head_attributes, {tail_width + body_width, 0});
+        auto tail_right = sprite_builders::build_dog_part_sprite(textures::gianluca_tail_right, entity_config::gianluca_tail_right_path, entity_config::gianluca_tail_frame, Vector2Zero());
+        auto body_right = sprite_builders::build_dog_part_sprite(textures::gianluca_body_right, entity_config::gianluca_body_right_path, entity_config::gianluca_body_frame, {tail_width, 0});
+        auto head_right = sprite_builders::build_dog_part_sprite(textures::gianluca_head_right, entity_config::gianluca_head_right_path, entity_config::gianluca_head_frame, {tail_width + body_width, 0});
 
         std::vector<std::vector<sprite::sprite>> sprites = {
             {tail_left, tail_right},
@@ -209,17 +209,17 @@ void ecs_entities::build_waiter_dog(size_t id, Vector2 position,
         build_waiter_dog(id, position, sprites, hitbox_builders::build_gianluca_hitbox(position));
     }
     void ecs_entities::build_lionel(size_t id, Vector2 position){
-        auto tail_width = entity_config::lionel_tail_attributes[entity_config::frame_width];
-        auto body_width = entity_config::lionel_body_attributes[entity_config::frame_width];
-        auto head_width = entity_config::lionel_head_attributes[entity_config::frame_width];
+        auto tail_width = entity_config::lionel_tail_frame.x;
+        auto body_width = entity_config::lionel_body_frame.x;
+        auto head_width = entity_config::lionel_head_frame.x;
 
-        auto head_left = sprite_builders::build_dog_part_sprite(textures::lionel_head_left, entity_config::lionel_head_left_path, entity_config::lionel_head_attributes, Vector2Zero());
-        auto body_left = sprite_builders::build_dog_part_sprite(textures::lionel_body_left, entity_config::lionel_body_left_path, entity_config::lionel_body_attributes, {head_width - 21, 0});
-        auto tail_left = sprite_builders::build_dog_part_sprite(textures::lionel_tail_left, entity_config::lionel_tail_left_path, entity_config::lionel_tail_attributes, {head_width - 21 + body_width - 3, 0});
+        auto head_left = sprite_builders::build_dog_part_sprite(textures::lionel_head_left, entity_config::lionel_head_left_path, entity_config::lionel_head_frame, Vector2Zero());
+        auto body_left = sprite_builders::build_dog_part_sprite(textures::lionel_body_left, entity_config::lionel_body_left_path, entity_config::lionel_body_frame, {head_width - 21, 0});
+        auto tail_left = sprite_builders::build_dog_part_sprite(textures::lionel_tail_left, entity_config::lionel_tail_left_path, entity_config::lionel_tail_frame, {head_width - 21 + body_width - 3, 0});
 
-        auto tail_right = sprite_builders::build_dog_part_sprite(textures::lionel_tail_right, entity_config::lionel_tail_right_path, entity_config::lionel_tail_attributes, Vector2Zero());
-        auto body_right = sprite_builders::build_dog_part_sprite(textures::lionel_body_right, entity_config::lionel_body_right_path, entity_config::lionel_body_attributes, {tail_width - 3, 0});
-        auto head_right = sprite_builders::build_dog_part_sprite(textures::lionel_head_right, entity_config::lionel_head_right_path, entity_config::lionel_head_attributes, {tail_width + body_width -21, 0});
+        auto tail_right = sprite_builders::build_dog_part_sprite(textures::lionel_tail_right, entity_config::lionel_tail_right_path, entity_config::lionel_tail_frame, Vector2Zero());
+        auto body_right = sprite_builders::build_dog_part_sprite(textures::lionel_body_right, entity_config::lionel_body_right_path, entity_config::lionel_body_frame, {tail_width - 3, 0});
+        auto head_right = sprite_builders::build_dog_part_sprite(textures::lionel_head_right, entity_config::lionel_head_right_path, entity_config::lionel_head_frame, {tail_width + body_width -21, 0});
 
         std::vector<std::vector<sprite::sprite>> sprites = {
             {tail_left, tail_right},
@@ -271,7 +271,7 @@ void ecs_entities::build_decoration(size_t id, Vector2 position,
 }
     void ecs_entities::build_test_decoration(size_t id, Vector2 position){
         build_decoration(id, position,
-            sprite_builders::build_test_decoration_sprite(entity_config::test_decoration_attributes),
+            sprite_builders::build_test_decoration_sprite(entity_config::test_decoration_frame),
             hitbox_builders::build_test_decoration_hitbox(position));
         component_helpers::add_entity_selectable_component(id,
             entity_config::selectable_kinds::decoration_kind);

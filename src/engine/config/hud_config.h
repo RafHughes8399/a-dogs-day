@@ -39,8 +39,7 @@ namespace hud_config{
     inline const Rectangle menu_frame = Rectangle{400.0f, 400.0f, 200.0f, 200.0f};
     inline const float page_nav_button_size = 20;
     inline const float page_nav_button_art_size = 32.0f;
-    inline const float page_nav_button_attributes[entity_config::attributes::size] = {
-        page_nav_button_art_size, page_nav_button_art_size, 1.0f, 1.0f};
+    inline const Vector2 page_nav_button_frame = {page_nav_button_art_size, page_nav_button_art_size};
     inline const float page_nav_button_scale = page_nav_button_size / page_nav_button_art_size;
     inline const float recipe_nav_button_scale = 0.35f;
     inline const float recipe_nav_button_size = page_nav_button_art_size * recipe_nav_button_scale;
@@ -91,7 +90,7 @@ namespace hud_config{
     inline const char* sell_decoration_path = "../sprites/hud/sell-decoration.png";
     inline const char* previous_page_navigation_path = "../sprites/hud/previous-page.png";
     inline const char* next_page_navigation_path = "../sprites/hud/next-page.png";
-    inline const float edit_wheel_attributes[entity_config::attributes::size] = {35.0f, 35.0f, static_cast<float>(game_config::hold_duration),  1.0f}; // for now, pending animation play speed implementation , frames is 90
+    inline const Vector2 edit_wheel_frame = {35.0f, 35.0f};
 
     inline const float nine_sprite_corner_width = level_config::edge_weight * 0.5;
     inline const float nine_sprite_corner_height = level_config::edge_weight * 0.5;
@@ -107,9 +106,6 @@ namespace hud_config{
     inline const Vector2 top_right_corner_offset = {};
     inline const Vector2 bottom_left_corner_offset = {};
     inline const Vector2 bottom_right_corner_offset = {};
-
-    inline const float nine_sprite_frames = 1.0f;
-    inline const float nine_sprite_animations = 1.0f;
 
     inline const char* nine_sprite_corner_path = "../sprites/hud/nine_sprite_corner.png";
     inline const char* nine_sprite_centre_path = "../sprites/hud/nine_sprite_centre.png";
@@ -137,7 +133,6 @@ namespace hud_config{
     inline const int decoration_hud_button_count = 3;
     inline const float decoration_hud_min_height = decoration_hud_button_count * decoration_hud_button_size
         + (decoration_hud_button_count + 1) * decoration_hud_button_buffer;
-    inline const float decoration_button_attributes[entity_config::attributes::size] = {
-        decoration_hud_button_size, decoration_hud_button_size, 1.0f, 1.0f};
+    inline const Vector2 decoration_button_frame = {decoration_hud_button_size, decoration_hud_button_size};
 }
 #endif

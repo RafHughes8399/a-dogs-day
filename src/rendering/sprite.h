@@ -17,11 +17,6 @@ namespace sprite{
     class sprite{
         public: // * constructor and op overloads
             ~sprite() = default;
-            sprite(Texture2D texture, float frame_width, float frame_height, float frames, float animations, Vector2 draw_position_offset = Vector2Zero())
-                : animations_(animation_builders::build_uniform_animations(frame_width, frame_height,
-                    static_cast<int>(animations), static_cast<int>(frames))),
-                sprite_texture_(texture),
-                draw_position_offset_(draw_position_offset){}
             sprite(Texture2D texture, std::vector<animation::animation> animations,
                 Vector2 draw_position_offset = Vector2Zero())
                 : animations_(std::move(animations)),
@@ -131,15 +126,16 @@ namespace sprite{
     // sprite_builder::build_background();
 }
 namespace sprite_builders{
-    sprite::sprite build_sprite(Texture2D texture, float frame_width, float frame_height, float frames, float animations,
+    sprite::sprite build_sprite(Texture2D texture, Vector2 frame, std::vector<animation::animation> animations,
         Vector2 draw_position_offset = Vector2Zero());
     sprite::sprite build_cursor_sprite();
     sprite::sprite build_background_sprite();
-    // every dog sprite is the same four attribute lookups off a cached texture
+    // every dog sprite is a frame size off a cached texture
     sprite::sprite build_dog_sprite(int texture_key, const char* path,
-        const float attributes[entity_config::attributes::size],
-        Vector2 draw_position_offset = Vector2Zero());
-    sprite::sprite build_dog_part_sprite(int texture_key, const char* path, const float attributes[entity_config::attributes::size], Vector2 draw_position_offset =  Vector2Zero());
+        Vector2 frame,
+        Vector2 draw_position_offset = Vector2Zero(), std::vector<animation::animation> animations = {});
+    sprite::sprite build_dog_part_sprite(int texture_key, const char* path, Vector2 frame, Vector2 draw_position_offset =  Vector2Zero(),
+        std::vector<animation::animation> animations = {});
     // one inner vector per dog_sprite_slots entry, each {left, right}
     std::vector<std::vector<sprite::sprite>> build_dog_part_layers(
         const entity_config::dog_part parts[entity_config::dog_sprite_slots_size],
@@ -148,12 +144,12 @@ namespace sprite_builders{
     std::vector<sprite::sprite> build_gianluca_sprites();
     std::vector<sprite::sprite> build_lionel_sprites();
     // decorations, stations and food all draw off the test_decoration sheet and
-    // differ only by their attribute block
-    sprite::sprite build_test_decoration_sprite(const float attributes[entity_config::attributes::size]);
+    // differ only by their frame size
+    sprite::sprite build_test_decoration_sprite(Vector2 frame);
     
     // *-------------------- deocration sprites --------------------* //
-    sprite::sprite build_decoration_sprite(size_t texture_id, const char* decoration_path, const float attributes[entity_config::attributes::size],
-        Vector2 draw_position_offset = Vector2Zero());
+    sprite::sprite build_decoration_sprite(size_t texture_id, const char* decoration_path, Vector2 frame,
+        std::vector<animation::animation> animations, Vector2 draw_position_offset = Vector2Zero());
     sprite::sprite build_conversation_pit();
     sprite::sprite build_pavlov();
     sprite::sprite build_polish_cow();
@@ -185,7 +181,7 @@ namespace sprite_builders{
     sprite::sprite build_chopping_board_sprite();
 
     // * ------------------------ food sprites -------------------- * //
-    sprite::sprite build_food_sprite(size_t texture_id, const char* decoration_path, const float attributes[entity_config::attributes::size]);
+    sprite::sprite build_food_sprite(size_t texture_id, const char* decoration_path, Vector2 frame);
     sprite::sprite build_lasagna_sprite();
     sprite::sprite build_espresso_sprite();
     sprite::sprite build_cutlets_sprite();
@@ -197,7 +193,7 @@ namespace sprite_builders{
     sprite::sprite build_sandvich_sprite();
 
     // * ------------------------------- button spirtes ------------------------- * //
-    sprite::sprite build_button_sprite(size_t texutre_id, const char* button_path, const float attributes[entity_config::attributes::size]);
+    sprite::sprite build_button_sprite(size_t texutre_id, const char* button_path, Vector2 frame);
     sprite::sprite build_move_decoration_button_sprite();
     sprite::sprite build_sell_decoration_button_sprite();
     sprite::sprite build_to_storage_decoration_button_sprite();

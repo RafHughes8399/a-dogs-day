@@ -36,7 +36,7 @@ namespace hitbox{
 } // namespace hitbox
 
 namespace hitbox_builders{
-    hitbox::hitbox build_hitbox(Vector2 position, float frame_width, float frame_height);
+    hitbox::hitbox build_hitbox(Vector2 position, Vector2 frame);
 
     hitbox::hitbox build_cursor_hitbox(Vector2 position);
     hitbox::hitbox build_paw_mark_hitbox(Vector2 position);

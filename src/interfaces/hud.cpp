@@ -41,21 +41,17 @@ std::unique_ptr<hud::hud_element> hud::hud_builder::build_decoration_overlay(){
 }
 std::unique_ptr<hud::hud_element> hud::hud_builder::build_edit_wheel(){
     auto texture = textures::textures_.get_texture(textures::texture_keys::hud_edit_wheel, hud_config::cursor_edit_progres_wheel);
-    auto sprite = sprite::sprite(
-        texture,
-        hud_config::edit_wheel_attributes[entity_config::attributes::frame_width],            
-        hud_config::edit_wheel_attributes[entity_config::attributes::frame_height],            
-        hud_config::edit_wheel_attributes[entity_config::attributes::frames],            
-        hud_config::edit_wheel_attributes[entity_config::attributes::animations]        
-    );
+    auto sprite = sprite_builders::build_sprite(texture, hud_config::edit_wheel_frame,
+        {animation::animation(hud_config::edit_wheel_frame.x, hud_config::edit_wheel_frame.y, animation_config::base_row,
+            game_config::hold_duration, animation_config::static_play_speed, true)});
     auto cursor_position = GetMousePosition();
 
     auto draw_strat = std::make_unique<hud_element::sprite_draw>(sprite, cursor_position);
     auto event_strat = std::make_unique<hud_element::edit_wheel_strategy>(draw_strat->get_sprite(), draw_strat->get_position_ptr());
 
 
-    return std::make_unique<hud_element>(Rectangle{cursor_position.x, cursor_position.y, hud_config::edit_wheel_attributes[entity_config::attributes::frame_width],            
-        hud_config::edit_wheel_attributes[entity_config::attributes::frame_height]}, std::move(draw_strat), std::move(event_strat));       
+    return std::make_unique<hud_element>(Rectangle{cursor_position.x, cursor_position.y, hud_config::edit_wheel_frame.x,            
+        hud_config::edit_wheel_frame.y}, std::move(draw_strat), std::move(event_strat));       
 
 }
 // ---------------------------------- hud element ----------------------------- //
