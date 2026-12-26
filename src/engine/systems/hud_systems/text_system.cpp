@@ -16,10 +16,11 @@ void hud_systems::text_system::update_counter_text(size_t counter_id){
     auto hud = component_managers::hud_manager_.get_component(counter_id);
     if(not storage or not hud){ return; }
 
-    auto count = std::to_string(storage->total());
+    auto count = storage->total();
+    auto count_str = count == 0 ? "" : std::to_string(count);
     for(auto element : hud->get_elements()){
         if(auto text = component_managers::hud_text_manager_.get_component(element)){
-            text->set_text(count);
+            text->set_text(count_str);
         }
     }
 }

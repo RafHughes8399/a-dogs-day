@@ -64,5 +64,5 @@ void hud_builders::build_counter_hud(size_t counter_id){
     // get the text and the position from the storage cmp
     // get the font, size, spacing and colour from the config
     // and create using the lifespan system
-    hud_systems::hud_lifespan_system::get_instance().create_text(counter_id, text_position, std::to_string(num_items), GetFontDefault(), font_size, spacing, WHITE);
+    hud_systems::hud_lifespan_system::get_instance().create_text(counter_id, text_position, num_items == 0 ? "" : std::to_string(num_items), GetFontDefault(), font_size, spacing, WHITE);
 }
