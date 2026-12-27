@@ -479,7 +479,7 @@ SCENARIO("every food has its own recipe button builder", "[hud][button]"){
                 CAPTURE(food);
                 REQUIRE(clickable != nullptr);
                 REQUIRE(clickable->get_action() == hud_config::click_actions::select_recipe);
-                auto* choice = std::get_if<components::recipe_choice>(&clickable->get_payload());
+                auto* choice = std::get_if<type_config::recipe_choice>(&clickable->get_payload());
                 REQUIRE(choice != nullptr);
                 REQUIRE(choice->get_food_id() == food);
                 REQUIRE(component_managers::hud_renderable_manager_.get_component(id) != nullptr);
@@ -1151,7 +1151,7 @@ SCENARIO("a full inventory page spills onto a second page that can be reached", 
             for(auto element : hud->get_elements()){
                 auto* clickable = component_managers::hud_clickable_manager_.get_component(element);
                 if(clickable == nullptr or clickable->get_action() != hud_config::click_actions::change_page){ continue; }
-                auto* turn = std::get_if<components::page_turn>(&clickable->get_payload());
+                auto* turn = std::get_if<type_config::page_turn>(&clickable->get_payload());
                 if(turn != nullptr and turn->get_direction() > 0){ next_button = static_cast<int>(element); }
             }
             REQUIRE(next_button != -1);

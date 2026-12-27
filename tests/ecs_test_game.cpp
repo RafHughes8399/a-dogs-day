@@ -307,7 +307,7 @@ namespace testing{
         auto* component = component_managers::entity_state_machine_manager_.get_component(entity_id);
         if(component == nullptr){ return std::nullopt; }
 
-        auto* carrying = dynamic_cast<state::carrying_state*>(component->get_machine().get_current_state());
+        auto* carrying = dynamic_cast<entity_states::carrying_state*>(component->get_machine().get_current_state());
         return carrying != nullptr ? carrying->get_carried_item() : std::nullopt;
     }
     std::optional<size_t> ecs_test_game::food_item_of(size_t entity_id){

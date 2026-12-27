@@ -42,4 +42,8 @@ either or can be implemented but its an xor. they just need to adjust the animat
 - extend the events emitted by the interaction system and listend by the state machine system to carry the station too so the buttons can be accessed and transitioned also
 - for the on_click behaviours have them call the state's click behaviour
 
+- click payload may need to go into a type config file so both state and click system can use it
+
 ## more details for each step if needed:
+
+actually, we dont even have to override the click behaviour, we can just ungregister and register the clickable and hoverable components and trigger the animation change. its that simple 

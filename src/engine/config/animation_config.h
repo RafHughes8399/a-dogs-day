@@ -137,12 +137,16 @@ namespace animation_config{
     // * BUTTON ANIMATIONS *//
 
     inline const int button_animations = 2;
+    inline const int greyscale_button_animations = button_animations + 1;
     inline const int hover_frames = 1;
     inline const int hover_row = 1;
 
+    
     inline const int click_frames = 5;
     inline const int click_row = 2;
-
+    
+    inline const int greyscale_frames = 1;
+    inline const int grescale_row = 3; 
     // * FOOD ANIMATIONS * //
     inline const int food_animations  = 2;
     inline const int food_eaten_frames = 4;

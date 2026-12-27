@@ -47,7 +47,7 @@ namespace component_helpers{
     void add_hud_collision_component(size_t hud_id,
         components::collision_component::hitbox_component hitbox);
     void add_hud_state_machine_component(size_t hud_id, state_machine::state_machine machine);
-    void add_hud_clickable_component(size_t hud_id, size_t action, components::click_payload payload = {});
+    void add_hud_clickable_component(size_t hud_id, size_t action, type_config::click_payload payload = {});
     void add_hud_hoverable_component(size_t hud_id, Vector2 scale);
     void add_hud_hidden_component(size_t hud_id, bool hidden = false);
     void add_hud_recipe_icon_component(size_t hud_id, components::recipes_component* recipes);

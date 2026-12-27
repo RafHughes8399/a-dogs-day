@@ -141,15 +141,15 @@ namespace hud_systems{
             defined_clicks_[hud_config::click_actions::change_category] = change_category;
         }
     private: // * methods and fields
-        static void change_category(size_t button, const components::click_payload& payload);
-        static void change_page(size_t button, const components::click_payload& payload);
-        static void change_recipe(size_t button, const components::click_payload& payload);
-        static void move_decoration(size_t button, const components::click_payload& payload);
-        static void select_item(size_t button, const components::click_payload& payload);
-        static void select_recipe(size_t button, const components::click_payload& payload);
-        static void sell_decoration(size_t button, const components::click_payload& payload);
-        static void store_item(size_t button, const components::click_payload& payload);
-        std::array<std::function<void(size_t, const components::click_payload&)>, hud_config::click_actions::size> defined_clicks_;
+        static void change_category(size_t button, const type_config::click_payload& payload);
+        static void change_page(size_t button, const type_config::click_payload& payload);
+        static void change_recipe(size_t button, const type_config::click_payload& payload);
+        static void move_decoration(size_t button, const type_config::click_payload& payload);
+        static void select_item(size_t button, const type_config::click_payload& payload);
+        static void select_recipe(size_t button, const type_config::click_payload& payload);
+        static void sell_decoration(size_t button, const type_config::click_payload& payload);
+        static void store_item(size_t button, const type_config::click_payload& payload);
+        std::array<std::function<void(size_t, const type_config::click_payload&)>, hud_config::click_actions::size> defined_clicks_;
     };
     // owns hud entity creation/destruction - the hud-side counterpart to
     // systems::entity_lifespan_system, which is the sole id allocator both sides

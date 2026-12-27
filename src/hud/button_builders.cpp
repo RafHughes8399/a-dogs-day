@@ -7,7 +7,7 @@
 #include "sprite.h"
 
 void button_builders::build_button(size_t id, Vector2 position, sprite::sprite& sprite, hitbox::hitbox& hitbox,
-    size_t action, components::click_payload payload, Vector2 scale, Vector2 offset){
+    size_t action, type_config::click_payload payload, Vector2 scale, Vector2 offset){
     component_helpers::add_hud_positional_component(id, position);
 
     std::vector<sprite::sprite> sprites{sprite};
@@ -27,7 +27,7 @@ void button_builders::build_recipe_button(size_t id, Vector2 position, size_t fo
     auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y,
         hud_config::recipe_icon_width, hud_config::recipe_icon_height});
     build_button(id, position, sprite, hitbox, hud_config::click_actions::select_recipe,
-        components::recipe_choice{food}, Vector2{icon_scale, icon_scale});
+        type_config::recipe_choice{food}, Vector2{icon_scale, icon_scale});
 }
 void button_builders::build_recipe_button(size_t food, size_t id, Vector2 position){
     switch(food){
@@ -183,20 +183,20 @@ void button_builders::build_inventory_item_button(size_t id, Vector2 position, s
     auto sprite = sprite_builders::build_item_sprite(ref.get_category(), ref.get_id());
     auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y, size.x * scale, size.y * scale});
     build_button(id, position, sprite, hitbox, hud_config::click_actions::select_item,
-        components::item_choice{ref}, Vector2{scale, scale});
+        type_config::item_choice{ref}, Vector2{scale, scale});
 }
 void button_builders::build_inventory_category_button(size_t id, Vector2 position, size_t category){
     auto sprite = sprite_builders::build_to_storage_decoration_button_sprite();
     auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y,
         hud_config::inventory_category_button_size, hud_config::inventory_category_button_size});
     build_button(id, position, sprite, hitbox, hud_config::click_actions::change_category,
-        components::category_choice{category});
+        type_config::category_choice{category});
 }
 void button_builders::build_page_navigation_button(size_t id, Vector2 position, sprite::sprite& sprite, int direction){
     auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y,
         hud_config::page_nav_button_size, hud_config::page_nav_button_size});
     build_button(id, position, sprite, hitbox, hud_config::click_actions::change_page,
-        components::page_turn{direction},
+        type_config::page_turn{direction},
         Vector2{hud_config::page_nav_button_scale, hud_config::page_nav_button_scale});
 }
 void button_builders::build_next_page_navigation_button(size_t id, Vector2 position){
@@ -211,7 +211,7 @@ void button_builders::build_recipe_navigation_button(size_t id, Vector2 position
     auto hitbox = hitbox::hitbox(Rectangle{position.x, position.y,
         hud_config::recipe_nav_button_size, hud_config::recipe_nav_button_size});
     build_button(id, position, sprite, hitbox, hud_config::click_actions::change_recipe,
-        components::page_turn{direction},
+        type_config::page_turn{direction},
         Vector2{hud_config::recipe_nav_button_scale, hud_config::recipe_nav_button_scale});
 }
 void button_builders::build_previous_recipe_button(size_t id, Vector2 position){

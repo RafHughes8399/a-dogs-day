@@ -5,7 +5,7 @@
 #include "ecs_test_game.h"
 #include "events.h"
 #include "events_interface.h"
-#include "state_machine.h"
+#include "states/state_machine.h"
 #include "system.h"
 
 // -----------------------------------------------------------------------------
@@ -124,7 +124,7 @@ SCENARIO("the waiter machine goes straight from idle to carrying", "[state_machi
             THEN("it carries what it was handed"){
                 REQUIRE(machine.current() == dog_config::waiter_carrying);
                 REQUIRE(machine.get_current_state()->get_state_id() == dog_config::waiter_carrying);
-                auto* carrying = dynamic_cast<state::carrying_state*>(machine.get_current_state());
+                auto* carrying = dynamic_cast<entity_states::carrying_state*>(machine.get_current_state());
                 REQUIRE(carrying != nullptr);
                 REQUIRE(carrying->get_carried_item().has_value());
                 REQUIRE(carrying->get_carried_item().value() == 42);
@@ -156,7 +156,7 @@ SCENARIO("the waiter machine goes straight from idle to carrying", "[state_machi
 
             THEN("the carried item is let go"){
                 machine.transition(0, dog_config::food_collected, 7);
-                auto* carrying = dynamic_cast<state::carrying_state*>(machine.get_current_state());
+                auto* carrying = dynamic_cast<entity_states::carrying_state*>(machine.get_current_state());
                 REQUIRE(carrying != nullptr);
                 REQUIRE(carrying->get_carried_item().value() == 7);
             }
@@ -209,7 +209,7 @@ SCENARIO("the waiter machine separates standing still from walking idle", "[stat
 
             THEN("it carries it"){
                 REQUIRE(machine.current() == dog_config::waiter_carrying);
-                auto* carrying = dynamic_cast<state::carrying_state*>(machine.get_current_state());
+                auto* carrying = dynamic_cast<entity_states::carrying_state*>(machine.get_current_state());
                 REQUIRE(carrying != nullptr);
                 REQUIRE(carrying->get_carried_item().value() == 42);
             }

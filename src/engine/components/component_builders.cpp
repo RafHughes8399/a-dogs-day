@@ -83,7 +83,7 @@ components::hoverable_component component_builders::build_hud_hoverable_componen
 components::hidden_component component_builders::build_hud_hidden_component(bool hidden){
     return components::hidden_component(hidden);
 }
-components::clickable_component component_builders::build_hud_clickable_component(size_t action, components::click_payload payload){
+components::clickable_component component_builders::build_hud_clickable_component(size_t action, type_config::click_payload payload){
     return components::clickable_component(action, payload);
 }
 components::owner_component component_builders::build_hud_owner_component(size_t owner){

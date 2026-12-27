@@ -1,0 +1,33 @@
+#ifndef BUTTON_STATES_H
+#define BUTTON_STATES_H
+#include "config/animation_config.h"
+#include "config/type_config.h"
+#include "state.h"
+namespace button_states{
+
+    class enabled_state : public state::button_state{
+        public : // * constructor and op overloads
+            ~enabled_state() override = default;
+            enabled_state(size_t state_id, size_t action, type_config::click_payload payload = {})
+            :button_state(state_id, animation_config::base_row), button_action_(action), click_payload_(payload){}
+            
+        public : // * methods
+            void transition_to(size_t entity, std::optional<size_t> payload) override;
+            private : // * fields
+                size_t button_action_;
+                type_config::click_payload click_payload_;
+            
+        };
+        class disabled_state : public state::button_state{
+            public : // * constructor and op overloads
+            ~disabled_state() override = default;
+            disabled_state(size_t state_id)
+            :button_state(state_id, animation_config::grescale_row){}
+            
+            public : // * methods
+            void transition_to(size_t entity, std::optional<size_t> payload) override;
+        private : // * fields
+
+    };
+}
+#endif

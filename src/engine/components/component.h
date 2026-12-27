@@ -27,7 +27,7 @@
 #include "raymath.h"
 #include "recipe.hpp"
 #include "sprite.h"
-#include "state_machine.h"
+#include "states/state_machine.h"
 #include "text.hpp"
 
 
@@ -79,47 +79,10 @@ private: // * methods and fields
     Vector2 previous_position_;
     Vector2* current_position_;
 };
-class recipe_choice{
-    public: // * constructor and op overloads
-        explicit recipe_choice(size_t food_id)
-        : food_id_(food_id){}
-    public: // * methods
-        size_t get_food_id() const;
-    private: // * methods and fields
-        size_t food_id_;
-};
-class page_turn{
-    public: // * constructor and op overloads
-        explicit page_turn(int direction)
-        : direction_(direction){}
-    public: // * methods
-        int get_direction() const;
-    private: // * methods and fields
-        int direction_;
-};
-class category_choice{
-    public: // * constructor and op overloads
-        explicit category_choice(size_t category)
-        : category_(category){}
-    public: // * methods
-        size_t get_category() const;
-    private: // * methods and fields
-        size_t category_;
-};
-class item_choice{
-    public: // * constructor and op overloads
-        explicit item_choice(items::item_ref ref)
-        : ref_(ref){}
-    public: // * methods
-        const items::item_ref& get_ref() const;
-    private: // * methods and fields
-        items::item_ref ref_;
-};
-using click_payload = std::variant<std::monostate, recipe_choice, page_turn, item_choice, category_choice>;
 class clickable_component{
     public: // * constructor and op overloads
         ~clickable_component() = default;
-        clickable_component(size_t action, click_payload payload = {})
+        clickable_component(size_t action, type_config::click_payload payload = {})
         : payload_(payload), action_(action){}
         clickable_component(const clickable_component& other) = default;
         clickable_component(clickable_component&& other) = default;
@@ -127,10 +90,10 @@ class clickable_component{
         clickable_component& operator=(const clickable_component& other) = default;
         clickable_component& operator=(clickable_component&& other) = default;
     public: // * methods
-        const click_payload& get_payload() const;
+        const type_config::click_payload& get_payload() const;
         size_t get_action() const;
     private: // * methods and fields
-        click_payload payload_;
+        type_config::click_payload payload_;
         size_t action_;
 };
 class hoverable_component{
@@ -748,7 +711,7 @@ namespace component_builders{
     components::collision_component build_hud_collision_component(
         components::collision_component::hitbox_component hitbox);
     components::state_machine_component build_hud_state_machine_component(state_machine::state_machine machine);
-    components::clickable_component build_hud_clickable_component(size_t action, components::click_payload payload = {});
+    components::clickable_component build_hud_clickable_component(size_t action, type_config::click_payload payload = {});
     components::owner_component build_hud_owner_component(size_t owner);
     components::hoverable_component build_hud_hoverable_component(Vector2 scale);
     components::hidden_component build_hud_hidden_component(bool hidden);
