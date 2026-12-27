@@ -30,6 +30,8 @@ namespace events{
 	// an enum ID for event types
 	enum ids{
 		animation_finished_id = 1,
+		button_disabled_id,
+		button_enabled_id,
 		camera_moved_id,
 		cancel_paths_to_id,
 		cook_station_created_id,

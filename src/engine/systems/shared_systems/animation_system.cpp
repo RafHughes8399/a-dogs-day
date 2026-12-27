@@ -28,6 +28,7 @@ void systems::animation_system::on_play_animation(const events::play_animation& 
     auto sprite_ptr = event.get_sprite_ptr();
     create_animation(event.get_animation_id(), event.get_renderable_id(), sprite_ptr);
     // switch anim index to target
+    // ! odd comment this should be verified 
 }
 
 void systems::animation_system::update(float, int frame_n){

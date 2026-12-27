@@ -1,5 +1,8 @@
 #ifndef ENTITY_STATES_H
 #define ENTITY_STATES_H
+#include "config/animation_config.h"
+#include "config/dog_config.h"
+#include "config/state_machine_config.h"
 #include "state.h"
 namespace entity_states{
         class idle_state : public state::interaction_state{
@@ -14,8 +17,8 @@ namespace entity_states{
     class stationary_state : public state::interaction_state{
         public: // * constructor and op overloads
             ~stationary_state() override = default;
-            stationary_state(size_t state_id, size_t animation, const std::vector<size_t>& interactions)
-            : interaction_state(state_id, animation, interactions){}
+            stationary_state(const std::vector<size_t>& interactions)
+            : interaction_state(dog_config::waiter_stationary, animation_config::shared::idle, interactions){}
         public: // * methods
             void update(size_t entity, float delta) override;
     };
@@ -32,8 +35,8 @@ namespace entity_states{
     class sitting_state : public state::interaction_state{
         public: // * constructor and op overloads
             ~sitting_state() override = default;
-            sitting_state(size_t state_id, size_t animation, const std::vector<size_t>& interactions)
-            : interaction_state(state_id, animation, interactions){}
+            sitting_state(const std::vector<size_t>& interactions)
+            : interaction_state(dog_config::customer_sitting, animation_config::shared::sitting, interactions){}
         public: // * methods
             void update(size_t entity, float delta) override;
     };
@@ -41,8 +44,8 @@ namespace entity_states{
     class interacting_state : public state::interaction_state{
         public: // * constructor and op overloads
             ~interacting_state() override = default;
-            interacting_state(size_t state_id, size_t animation, const std::vector<size_t>& interactions)
-            : interaction_state(state_id, animation, interactions){}
+            interacting_state(const std::vector<size_t>& interactions)
+            : interaction_state(dog_config::player_interacting, animation_config::shared::interacting, interactions){}
         public: // * methods
             void update(size_t entity, float delta) override;
     };
@@ -50,8 +53,8 @@ namespace entity_states{
     class carrying_state : public state::interaction_state{
         public: // * constructor and op overloads
             ~carrying_state() override = default;
-            carrying_state(size_t state_id, size_t animation, const std::vector<size_t>& interactions)
-            : interaction_state(state_id, animation, interactions), carried_item_(std::nullopt), 
+            carrying_state(const std::vector<size_t>& interactions)
+            : interaction_state(dog_config::waiter_carrying, animation_config::shared::carrying, interactions), carried_item_(std::nullopt), 
             previous_dog_position_(Vector2Zero()){}
         public: // * methods
             std::optional<size_t> get_carried_item() const;
@@ -66,8 +69,8 @@ namespace entity_states{
     class eating_state : public state::interaction_state{
         public: // * constructor and op overloads
             ~eating_state() override = default;
-            eating_state(size_t state_id, size_t animation, const std::vector<size_t>& interactions)
-            : interaction_state(state_id, animation, interactions), elapsed_(0.0f){}
+            eating_state(const std::vector<size_t>& interactions)
+            : interaction_state(dog_config::customer_eating, animation_config::shared::eating, interactions), elapsed_(0.0f){}
         public: // * methods
             float get_elapsed() const;
             void transition_to(size_t entity, std::optional<size_t> payload) override;
@@ -78,8 +81,8 @@ namespace entity_states{
     class station_active_state : public state::state{
         public: // * constructor and op overloads
             ~station_active_state() override = default;
-            station_active_state(size_t state_id, size_t animation)
-            : state(state_id, animation){}
+            station_active_state()
+            : state(state_machine_config::station_active, animation_config::station::active){}
         public: // * methods
             void update(size_t entity, float delta) override;
     };

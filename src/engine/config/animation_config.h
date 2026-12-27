@@ -146,7 +146,7 @@ namespace animation_config{
     inline const int click_row = 2;
     
     inline const int greyscale_frames = 1;
-    inline const int grescale_row = 3; 
+    inline const int greyscale_row = 3; 
     // * FOOD ANIMATIONS * //
     inline const int food_animations  = 2;
     inline const int food_eaten_frames = 4;
