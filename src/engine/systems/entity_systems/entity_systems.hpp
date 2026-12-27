@@ -549,7 +549,6 @@ namespace systems{
             // * defined_interactions_ is declared with, indexed by
             // * the interaction_config::interactions enum
 
-            static void disable_station_buttons(size_t station);
             // customer holds the table's slot, sits for a while, then releases and leaves
             static void customer_table_sit(size_t interactor, size_t interactee, float delta);
             static void player_station_cook(size_t interactor, size_t interactee, float delta);
