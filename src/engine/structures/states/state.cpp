@@ -7,9 +7,11 @@
 #include "config/config.h"
 #include "events.h"
 #include "events_interface.h"
+#include <memory>
 #include <string>
 #include "entity_states.hpp"
 #include "button_states.hpp"
+#include "animation_events.h"
 // * ----------------- parent state implementation --------------------- * //
 size_t state::state::get_animation() const{
     return animation_;
@@ -128,8 +130,15 @@ void button_states::enabled_state::transition_to(size_t entity, std::optional<si
     if(not component_managers::hud_clickable_manager_.get_component(entity)){
         component_helpers::add_hud_clickable_component(entity, button_action_, click_payload_);
     }
+    auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(entity);
+    if(not hud_renderable_cmp) {return;}
+    auto sprite_part = hud_renderable_cmp->get_body(0); // TODO clean up magic number, i know its zero but there should be a cleaner way. but that's not so necessary right now
+                                                                    // maybe a config setup can specify the indices  for each ty 
+    auto sprite_ptr = sprite_part->get_sprite_ptr();
+    std::unique_ptr<events::event> change_animation = std::make_unique<events::change_animation>(entity, animation_, sprite_ptr);
+    event_interface::queue_event(change_animation);
     // and set the animation, not necessarily playing an animation, just setting one
-
+    
     // like we need to distinguish between playing and pausin. but that can come later with the art i suppose, focus on this for now
 }
 
@@ -139,5 +148,13 @@ void button_states::disabled_state::transition_to(size_t entity, std::optional<s
     // * transitioning to this state means unregsitering the clickable and hoverable components
     component_helpers::unregister_hud_clickable_component(entity);
     component_helpers::unregister_hud_hoverable_component(entity);
+    // * and change the animation
+    auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(entity);
+    if(not hud_renderable_cmp) {return;}
+    auto sprite_part = hud_renderable_cmp->get_body(0); // TODO clean up magic number, i know its zero but there should be a cleaner way. but that's not so necessary right now
+                                                                    // maybe a config setup can specify the indices  for each ty 
+    auto sprite_ptr = sprite_part->get_sprite_ptr();
+    std::unique_ptr<events::event> change_animation = std::make_unique<events::change_animation>(entity, animation_, sprite_ptr);
+    event_interface::queue_event(change_animation);
 }
 

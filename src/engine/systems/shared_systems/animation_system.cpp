@@ -1,3 +1,4 @@
+#include "animation_events.h"
 #include "component_managers.hpp"
 #include "entity_systems/entity_systems.hpp"
 #include "system.h"
@@ -10,6 +11,13 @@ void systems::animation_system::change_animation(sprite::sprite* sprite_ptr, siz
 }
 void systems::animation_system::clear(){
     current_animations_.clear();
+}
+void systems::animation_system::on_change_animation(const events::change_animation& event){
+    auto entity_renderable_cmp = component_managers::entity_renderable_manager_.get_component(event.get_entity_id());
+    auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(event.get_entity_id());
+    if(not entity_renderable_cmp and not hud_renderable_cmp) {return;}
+    destroy_animations(event.get_entity_id());
+    change_animation(event.get_sprite_ptr(), event.get_animation_index());
 }
 void systems::animation_system::on_destroyed_entity(const events::remove_entity& event){
     destroy_animations(event.get_id());

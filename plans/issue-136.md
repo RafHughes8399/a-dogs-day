@@ -47,3 +47,16 @@ either or can be implemented but its an xor. they just need to adjust the animat
 ## more details for each step if needed:
 
 actually, we dont even have to override the click behaviour, we can just ungregister and register the clickable and hoverable components and trigger the animation change. its that simple 
+
+what's left 
+- the greyscale art
+- the button event wiring and the on button for the state machine transition 
+- the button state machine component
+- the set animation for the animation machine, although might not be completely necessary ?, if we assume the play loop but that could very easily bloat the animation systme if it just has to loop through 1 frame aniamtsion rather than just setting the naimation
+- adjusting the sprite builders for the sell and store buttons to give the appropraite anim config, and only they should be given the state machine component
+
+
+## bug cleanup
+- not triggering on player station interaction
+- i suppose the cleaner appraoch is that when an interactable takes on an interactor. it should check for hud compoentns and disable nay that it can. THAT IS THE CLEANER MORE SIMPLE APPROACH
+- cook stations should only have one interaction slot and it should be from the left

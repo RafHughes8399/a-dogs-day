@@ -294,14 +294,19 @@ sprite::sprite sprite_builders::build_button_sprite(size_t texture_id, const cha
         animation_builders::build_button_animations(
             frame.x, frame.y));
 }
+sprite::sprite sprite_builders::build_greyscale_button_sprite(size_t texture_id, const char *button_path, Vector2 frame){
+    return sprite::sprite(textures::textures_.get_texture(static_cast<int>(texture_id), button_path),
+        animation_builders::build_greyscale_button_animations(
+            frame.x, frame.y));
+}
 sprite::sprite sprite_builders::build_move_decoration_button_sprite(){
     return build_button_sprite(textures::move_decoration_button, hud_config::move_decoration_path, hud_config::decoration_button_frame);
 }
 sprite::sprite sprite_builders::build_sell_decoration_button_sprite(){
-    return build_button_sprite(textures::sell_decoration_button, hud_config::sell_decoration_path, hud_config::decoration_button_frame);
+    return build_greyscale_button_sprite(textures::sell_decoration_button, hud_config::sell_decoration_path, hud_config::decoration_button_frame);
 }
 sprite::sprite sprite_builders::build_to_storage_decoration_button_sprite(){
-    return build_button_sprite(textures::to_storage_button, hud_config::store_item_path, hud_config::decoration_button_frame);
+    return build_greyscale_button_sprite(textures::to_storage_button, hud_config::store_item_path, hud_config::decoration_button_frame);
 }
 sprite::sprite sprite_builders::build_next_page_button_sprite(){
     return sprite_builders::build_button_sprite(textures::next_page_button, hud_config::next_page_navigation_path, hud_config::page_nav_button_frame);

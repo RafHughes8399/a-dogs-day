@@ -32,7 +32,7 @@ namespace state{
             virtual void transition_to(size_t entity, std::optional<size_t> payload = std::nullopt);
             virtual void transition_from(size_t entity);
             virtual void update(size_t entity, float delta) = 0;
-        private: // * methods and fields
+        protected: // * methods and fields
             const size_t animation_;
             const size_t state_id_;
     };

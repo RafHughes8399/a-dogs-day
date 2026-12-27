@@ -33,7 +33,6 @@ namespace component_helpers{
     void register_hud_owner_component(size_t hud_id, components::owner_component component);
     void register_hud_inventory_storage_component(size_t hud_id, components::inventory_storage_component component);
     void register_hud_text_component(size_t hud_id, components::hud_text_component component);
-
     void add_entity_positional_component(size_t entity_id, Vector2 position);
     void add_entity_movement_component(size_t entity_id, Vector2 move_speed,
         Vector2 direction_scalar = level_config::direction_scalars[level_config::directions::right],

@@ -83,5 +83,28 @@ namespace events{
 		const size_t renderable_id_;
 		const size_t target_animation_id_;
 	};
+	class change_animation : public event{
+		public: // * constructor and op overloads
+			change_animation(size_t entity, size_t animation_index, sprite::sprite* sprite_ptr)
+			: event(ids::change_animation_id), entity_id_(entity), animation_index_(animation_index), sprite_ptr_(sprite_ptr){}
+		public: // * methods
+		static int get_static_type(){
+			return ids::change_animation_id;
+		}
+		size_t get_entity_id() const{
+			return entity_id_;
+		}
+		size_t get_animation_index() const{
+			return animation_index_;
+		}
+		sprite::sprite* get_sprite_ptr() const{
+			return sprite_ptr_;
+		}
+		private: // *  fields
+			const size_t entity_id_;
+			const size_t animation_index_;
+			sprite::sprite* sprite_ptr_;
+	};
+
 }
 #endif

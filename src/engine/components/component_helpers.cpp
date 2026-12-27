@@ -84,7 +84,6 @@ void component_helpers::register_hud_inventory_storage_component(size_t hud_id, 
 void component_helpers::register_hud_text_component(size_t hud_id, components::hud_text_component component){
     component_managers::hud_text_manager_.register_component(hud_id, component);
 }
-
 void component_helpers::add_entity_positional_component(size_t entity_id, Vector2 position){
     register_entity_positional_component(entity_id,
         component_builders::build_entity_positional_component(position));

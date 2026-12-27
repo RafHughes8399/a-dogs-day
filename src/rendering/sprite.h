@@ -194,6 +194,7 @@ namespace sprite_builders{
 
     // * ------------------------------- button spirtes ------------------------- * //
     sprite::sprite build_button_sprite(size_t texutre_id, const char* button_path, Vector2 frame);
+    sprite::sprite build_greyscale_button_sprite(size_t texture_id, const char* button_path, Vector2 frame);
     sprite::sprite build_move_decoration_button_sprite();
     sprite::sprite build_sell_decoration_button_sprite();
     sprite::sprite build_to_storage_decoration_button_sprite();

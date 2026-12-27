@@ -171,10 +171,14 @@ void button_builders::build_move_decoration_button(size_t id, Vector2 position){
 void button_builders::build_sell_decoration_button(size_t id, Vector2 position){
     auto sprite = sprite_builders::build_sell_decoration_button_sprite();
     build_decoration_button(id, position, sprite, hud_config::click_actions::sell_decoration);
+    component_helpers::add_hud_state_machine_component(id,
+        state_machine_builders::build_button_state_machine(hud_config::click_actions::sell_decoration));
 }
 void button_builders::build_to_storage_decoration_button(size_t id, Vector2 position){
     auto sprite = sprite_builders::build_to_storage_decoration_button_sprite();
     build_decoration_button(id, position, sprite, hud_config::click_actions::store_item);
+    component_helpers::add_hud_state_machine_component(id,
+        state_machine_builders::build_button_state_machine(hud_config::click_actions::store_item));
 }
 void button_builders::build_inventory_item_button(size_t id, Vector2 position, size_t packed_item){
     auto ref = items::item_ref::unpack(packed_item);

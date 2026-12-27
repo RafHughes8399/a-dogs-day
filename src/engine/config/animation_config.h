@@ -141,8 +141,8 @@ namespace animation_config{
     inline const int hover_frames = 1;
     inline const int hover_row = 1;
 
-    
-    inline const int click_frames = 5;
+
+    inline const int click_frames = 1; // FOR NOW ART IS ONE BUT WILL UPDATE
     inline const int click_row = 2;
     
     inline const int greyscale_frames = 1;

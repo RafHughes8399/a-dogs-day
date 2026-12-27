@@ -181,13 +181,24 @@ void systems::interaction_system::update(float delta){
 
 // * ----------------------------------------------------- INTERACTIONS ------------------------------------------------------- * // 
 
+void systems::interaction_system::disable_station_buttons(size_t station){
+    // TODO extract the element checks to a button helper
+    if(auto hud = component_managers::hud_manager_.get_component(station)){
+        for(auto element : hud->get_elements()){
+            std::unique_ptr<events::event> disabled = std::make_unique<events::button_disabled>(element);
+            event_interface::queue_event(disabled);
+        }
+    }
+}
 void systems::interaction_system::customer_table_sit(size_t interactor, size_t interactee, float delta){
+    disable_station_buttons(interactee);
     (void) delta;
     debug::log("customer table sit interaction attempt");
     std::unique_ptr<events::event> work_station = std::make_unique<events::player_work_station>(interactor, interactee);
     event_interface::queue_event(work_station);
 }
 void systems::interaction_system::player_station_cook(size_t player_dog, size_t cook_station, float delta){
+    disable_station_buttons(cook_station);
     (void) delta;
     debug::log("player-cook station work interaction attempt");
     // need to state transition the player and the cook station
@@ -214,6 +225,7 @@ void systems::interaction_system::player_station_cook(size_t player_dog, size_t 
 }
 
 void systems::interaction_system::waiter_counter_pickup(size_t waiter, size_t counter, float delta){
+    disable_station_buttons(counter);
     (void) delta;
     debug::log("waiter counter pickup interaction attempt");
     // two things to do:
@@ -252,6 +264,7 @@ void systems::interaction_system::waiter_counter_pickup(size_t waiter, size_t co
     event_interface::queue_event(collected);
 }
 void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_t counter, float delta){
+    disable_station_buttons(counter);
     (void) delta;
     //// ! first guard ! check that is carrying ! cannot put down if not carrying ! 
     // ! now mitigated by the state machine, which specifies what interactions are available
@@ -292,6 +305,7 @@ void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_
     }
 }
 void systems::interaction_system::waiter_table_serve(size_t waiter, size_t table, float delta){
+    disable_station_buttons(table);
     (void) delta;
     debug::log("waiter table serve interaction attempt");
     // // ! again the waiter must be carrying to serve

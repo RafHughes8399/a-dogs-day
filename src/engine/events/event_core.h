@@ -34,6 +34,7 @@ namespace events{
 		button_enabled_id,
 		camera_moved_id,
 		cancel_paths_to_id,
+		change_animation_id,
 		cook_station_created_id,
 		cook_station_destroyed_id,
 		counter_created_id,
