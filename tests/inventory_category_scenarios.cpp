@@ -23,7 +23,7 @@ namespace {
         for(auto element : hud->get_elements()){
             auto* clickable = component_managers::hud_clickable_manager_.get_component(element);
             if(clickable == nullptr or clickable->get_action() != hud_config::click_actions::change_category){ continue; }
-            auto* choice = std::get_if<components::category_choice>(&clickable->get_payload());
+            auto* choice = std::get_if<type_config::category_choice>(&clickable->get_payload());
             if(choice != nullptr and choice->get_category() == category){ return element; }
         }
         return std::nullopt;
@@ -337,7 +337,7 @@ SCENARIO("a stored station lands on the station pages and leaves the map", "[hud
                 for(auto element : component_managers::hud_manager_.get_component(station_head)->get_elements()){
                     auto* clickable = component_managers::hud_clickable_manager_.get_component(element);
                     if(clickable == nullptr or clickable->get_action() != hud_config::click_actions::select_item){ continue; }
-                    auto* choice = std::get_if<components::item_choice>(&clickable->get_payload());
+                    auto* choice = std::get_if<type_config::item_choice>(&clickable->get_payload());
                     if(choice != nullptr and choice->get_ref() == items::item_ref{entity_config::station_category, station}){ found = true; }
                 }
                 REQUIRE(found);

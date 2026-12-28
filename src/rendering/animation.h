@@ -83,7 +83,9 @@ namespace animation_builders{
     */
     animation::animation build_button_hover_animation(float frame_width, float frame_height);
     animation::animation build_button_click_animation(float frame_width, float frame_height);
+    animation::animation build_button_greyscale_animation(float frame_width, float frame_height);
     std::vector<animation::animation> build_button_animations(float frame_width, float frame_height);
+    std::vector<animation::animation> build_greyscale_button_animations(float frame_width, float frame_height);
 
     std::vector<animation::animation> build_food_animations(float frame_width, float frame_height);
     animation::animation build_food_eaten_animation(float frame_width, float frame_height);

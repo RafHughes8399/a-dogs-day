@@ -1,10 +1,13 @@
 #ifndef ENTITY_SYSTEMS_HPP
 #define ENTITY_SYSTEMS_HPP
+#include "animation_events.h"
 #include "component.h"
 #include "component_managers.hpp"
 #include "config/config.h"
 #include "entity.h"
 #include "entity_events.h"
+#include "button_events.hpp"
+#include "event_core.h"
 #include "events.h"
 #include "dog_systems/dog_behavioural_systems.h"
 #include "factories.hpp"
@@ -51,6 +54,7 @@ namespace systems{
                 event_interface::unsubscribe<events::remove_entity>(remove_entity_handler_);
                 event_interface::unsubscribe<events::play_animation>(play_animation_handler_);
                 event_interface::unsubscribe<events::pause_animation>(pause_animation_handler_);
+                event_interface::unsubscribe<events::change_animation>(change_animation_handler_);
             }
             animation_system(const animation_system& other) = delete;
             animation_system(animation_system&& other) = delete;
@@ -61,18 +65,21 @@ namespace systems{
         public: // * methods
             void change_animation(sprite::sprite* sprite_ptr, size_t animation_index);
             void clear();
+            void on_change_animation(const events::change_animation& event);
             void on_destroyed_entity(const events::remove_entity& event);
             void on_pause_animaition(const events::pause_animation& event);
             void on_play_animation(const events::play_animation& event);
             void update(float delta, int frame_n);
         private: // * constructor
             animation_system()
-            : pause_animation_handler_([this](const events::pause_animation& event) -> void {on_pause_animaition(event);}),
+            : change_animation_handler_([this](const events::change_animation& event) -> void {on_change_animation(event);}),
+            pause_animation_handler_([this](const events::pause_animation& event) -> void {on_pause_animaition(event);}),
             play_animation_handler_([this](const events::play_animation& event) -> void {on_play_animation(event);}),
             remove_entity_handler_([this](const events::remove_entity& event) -> void {on_destroyed_entity(event);}){
                 event_interface::subscribe<events::remove_entity>(remove_entity_handler_);
                 event_interface::subscribe<events::play_animation>(play_animation_handler_);
                 event_interface::subscribe<events::pause_animation>(pause_animation_handler_);
+                event_interface::subscribe<events::change_animation>(change_animation_handler_);
             }
         private: // * methods and fields
             animation* find_animation(const size_t animation_id, const size_t renderable_id);
@@ -82,6 +89,7 @@ namespace systems{
             std::vector<animation> current_animations_;
 
             // * handlers *
+            events::event_handler<events::change_animation> change_animation_handler_;
             events::event_handler<events::pause_animation> pause_animation_handler_;
             events::event_handler<events::play_animation> play_animation_handler_;
             events::event_handler<events::remove_entity> remove_entity_handler_;
@@ -117,11 +125,15 @@ namespace systems{
                 event_interface::unsubscribe<events::dog_completed_path>(completed_path_handler_);
                 event_interface::unsubscribe<events::player_work_station>(player_work_station_handler_);
                 event_interface::unsubscribe<events::interaction_finished>(interaction_finished_handler_);
+                event_interface::unsubscribe<events::interaction_started>(interaction_started_handler_);
                 event_interface::unsubscribe<events::order_served>(order_served_handler_);
                 event_interface::unsubscribe<events::food_dropped>(food_dropped_handler_);
                 event_interface::unsubscribe<events::waiter_collected_food>(collected_food_handler_);
                 event_interface::unsubscribe<events::customer_finished_meal>(finished_meal_handler_);
                 event_interface::unsubscribe<events::customer_dog_left>(customer_left_handler_);
+                event_interface::unsubscribe<events::button_disabled>(button_disabled_handler_);
+                event_interface::unsubscribe<events::button_enabled>(button_enabled_handler_);
+                event_interface::unsubscribe<events::create_hud_element>(created_hud_element_handler_);
             }
             state_machine_system(const state_machine_system& other) = delete;
             state_machine_system(state_machine_system&& other) = delete;
@@ -131,15 +143,20 @@ namespace systems{
         public: // * methods
             void clear(){
             }
+            void on_button_disabled(const events::button_disabled& event);
+            void on_button_enabled(const events::button_enabled& event);
             void on_collected_food(const events::waiter_collected_food& event);
             void on_completed_path(const events::dog_completed_path& event);
+            void on_created_hud_element(const events::create_hud_element& event);
             void on_customer_left(const events::customer_dog_left& event);
             void on_finished_meal(const events::customer_finished_meal& event);
             void on_food_dropped(const events::food_dropped& event);
             void on_interaction_finished(const events::interaction_finished& event);
+            void on_interaction_started(const events::interaction_started& event);
             void on_order_served(const events::order_served& event);
             void on_player_work_station(const events::player_work_station& event);
             void on_started_path(const events::dog_started_path& event);
+
             void transition(size_t entity, int transition,
                 std::optional<size_t> payload = std::nullopt);
             void update(float delta);
@@ -158,18 +175,26 @@ namespace systems{
             started_path_handler_([this](const events::dog_started_path& event) -> void {on_started_path(event);}),
             food_dropped_handler_([this](const events::food_dropped& event) -> void {on_food_dropped(event);}),
             interaction_finished_handler_([this](const events::interaction_finished& event) -> void {on_interaction_finished(event);}),
+            interaction_started_handler_([this](const events::interaction_started& event) -> void {on_interaction_started(event);}),
             order_served_handler_([this](const events::order_served& event) -> void {on_order_served(event);}),
             player_work_station_handler_([this](const events::player_work_station& event) -> void {on_player_work_station(event);}),
-            collected_food_handler_([this](const events::waiter_collected_food& event) -> void {on_collected_food(event);}){
+            collected_food_handler_([this](const events::waiter_collected_food& event) -> void {on_collected_food(event);}),
+            button_disabled_handler_([this](const events::button_disabled& event) -> void {on_button_disabled(event);}),
+            button_enabled_handler_([this](const events::button_enabled& event) -> void {on_button_enabled(event);}),
+            created_hud_element_handler_([this](const events::create_hud_element& event) -> void {on_created_hud_element(event);}){
                 event_interface::subscribe<events::dog_started_path>(started_path_handler_);
                 event_interface::subscribe<events::dog_completed_path>(completed_path_handler_);
                 event_interface::subscribe<events::player_work_station>(player_work_station_handler_);
                 event_interface::subscribe<events::interaction_finished>(interaction_finished_handler_);
+                event_interface::subscribe<events::interaction_started>(interaction_started_handler_);
                 event_interface::subscribe<events::order_served>(order_served_handler_);
                 event_interface::subscribe<events::food_dropped>(food_dropped_handler_);
                 event_interface::subscribe<events::waiter_collected_food>(collected_food_handler_);
                 event_interface::subscribe<events::customer_finished_meal>(finished_meal_handler_);
                 event_interface::subscribe<events::customer_dog_left>(customer_left_handler_);
+                event_interface::subscribe<events::button_disabled>(button_disabled_handler_);
+                event_interface::subscribe<events::button_enabled>(button_enabled_handler_);
+                event_interface::subscribe<events::create_hud_element>(created_hud_element_handler_);
             }
         private: // * methods and fields
 
@@ -180,9 +205,13 @@ namespace systems{
             events::event_handler<events::dog_started_path> started_path_handler_;
             events::event_handler<events::food_dropped> food_dropped_handler_;
             events::event_handler<events::interaction_finished> interaction_finished_handler_;
+            events::event_handler<events::interaction_started> interaction_started_handler_;
             events::event_handler<events::order_served> order_served_handler_;
             events::event_handler<events::player_work_station> player_work_station_handler_;
             events::event_handler<events::waiter_collected_food> collected_food_handler_;
+            events::event_handler<events::button_disabled> button_disabled_handler_;
+            events::event_handler<events::button_enabled> button_enabled_handler_;
+            events::event_handler<events::create_hud_element> created_hud_element_handler_;
     };
 
     class collision_system{
@@ -499,7 +528,8 @@ namespace systems{
                     customer_table_sit,
                     waiter_table_serve,
                     waiter_counter_pickup,
-                    waiter_counter_place_down
+                    waiter_counter_place_down,
+                    player_station_cook
                 };
             }
 #endif

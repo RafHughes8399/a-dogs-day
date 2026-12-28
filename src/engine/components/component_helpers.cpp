@@ -84,7 +84,6 @@ void component_helpers::register_hud_inventory_storage_component(size_t hud_id, 
 void component_helpers::register_hud_text_component(size_t hud_id, components::hud_text_component component){
     component_managers::hud_text_manager_.register_component(hud_id, component);
 }
-
 void component_helpers::add_entity_positional_component(size_t entity_id, Vector2 position){
     register_entity_positional_component(entity_id,
         component_builders::build_entity_positional_component(position));
@@ -187,7 +186,7 @@ void component_helpers::add_hud_state_machine_component(size_t hud_id, state_mac
     register_hud_state_machine_component(hud_id,
         component_builders::build_hud_state_machine_component(std::move(machine)));
 }
-void component_helpers::add_hud_clickable_component(size_t hud_id, size_t action, components::click_payload payload){
+void component_helpers::add_hud_clickable_component(size_t hud_id, size_t action, type_config::click_payload payload){
     register_hud_clickable_component(hud_id,
         component_builders::build_hud_clickable_component(action, payload));
 }

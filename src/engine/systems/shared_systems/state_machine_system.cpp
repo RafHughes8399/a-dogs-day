@@ -1,12 +1,32 @@
 #include "config/config.h"
+#include "events_interface.h"
+#include <memory>
+#include "config/state_machine_config.h"
 #include "dog_events.h"
+#include "button_events.hpp"
+#include "entity_systems/entity_systems.hpp"
+#include "interaction_events.h"
+#include "states/button_states.hpp"
 #include "system.h"
 #include "component_managers.hpp"
+
+void systems::state_machine_system::on_button_disabled(const events::button_disabled& event){
+    transition(event.get_button_id(), state_machine_config::button_state_transitions::button_disabled);
+}
+void systems::state_machine_system::on_button_enabled(const events::button_enabled& event){
+    transition(event.get_button_id(), state_machine_config::button_state_transitions::button_enabled);
+}
 void systems::state_machine_system::on_collected_food(const events::waiter_collected_food& event){
     transition(event.get_waiter_id(), dog_config::food_collected, event.get_food_id());
 }
 void systems::state_machine_system::on_completed_path(const events::dog_completed_path& event){
     transition(event.get_id(), dog_config::path_finished);
+}
+void systems::state_machine_system::on_created_hud_element(const events::create_hud_element& event){
+    auto interactable = component_managers::entity_interactable_manager_.get_component(event.get_owner());
+    if(not interactable or not interactable->has_interactor()) {return;}
+    std::unique_ptr<events::event> disabled = std::make_unique<events::button_disabled>(event.get_id());
+    event_interface::queue_event(disabled);
 }
 void systems::state_machine_system::on_customer_left(const events::customer_dog_left& event){
     transition(event.get_customer_id(), dog_config::customer_leaving);
@@ -30,6 +50,20 @@ void systems::state_machine_system::on_interaction_finished(const events::intera
         return;
     }
     transition(event.get_interactee_id(), state_machine_config::player_disengaged);
+    // TODO extract the element checks to a button helper
+    if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
+        for(auto element : hud->get_elements()){
+            transition(element, state_machine_config::button_state_transitions::button_enabled);
+            
+        }
+    }
+}
+void systems::state_machine_system::on_interaction_started(const events::interaction_started& event){
+    if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
+        for(auto element : hud->get_elements()){
+            transition(element, state_machine_config::button_state_transitions::button_disabled);
+        }
+    }
 }
 void systems::state_machine_system::on_order_served(const events::order_served& event){
     transition(event.get_waiter_id(), dog_config::order_served);
@@ -50,7 +84,10 @@ void systems::state_machine_system::on_started_path(const events::dog_started_pa
 void systems::state_machine_system::transition(size_t entity, int transition,
     std::optional<size_t> payload){
     auto* component = component_managers::entity_state_machine_manager_.get_component(entity);
-    if(component == nullptr){
+    if(not component){
+        component = component_managers::hud_state_machine_manager_.get_component(entity);
+    }
+    if(not component){
         debug::log("[state_machine_system::transition] entity: " + std::to_string(entity)
             + ", transition: " + std::to_string(transition)
             + " - NO STATE MACHINE, skipped");

@@ -33,7 +33,6 @@ namespace component_helpers{
     void register_hud_owner_component(size_t hud_id, components::owner_component component);
     void register_hud_inventory_storage_component(size_t hud_id, components::inventory_storage_component component);
     void register_hud_text_component(size_t hud_id, components::hud_text_component component);
-
     void add_entity_positional_component(size_t entity_id, Vector2 position);
     void add_entity_movement_component(size_t entity_id, Vector2 move_speed,
         Vector2 direction_scalar = level_config::direction_scalars[level_config::directions::right],
@@ -47,7 +46,7 @@ namespace component_helpers{
     void add_hud_collision_component(size_t hud_id,
         components::collision_component::hitbox_component hitbox);
     void add_hud_state_machine_component(size_t hud_id, state_machine::state_machine machine);
-    void add_hud_clickable_component(size_t hud_id, size_t action, components::click_payload payload = {});
+    void add_hud_clickable_component(size_t hud_id, size_t action, type_config::click_payload payload = {});
     void add_hud_hoverable_component(size_t hud_id, Vector2 scale);
     void add_hud_hidden_component(size_t hud_id, bool hidden = false);
     void add_hud_recipe_icon_component(size_t hud_id, components::recipes_component* recipes);

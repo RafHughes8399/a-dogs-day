@@ -129,10 +129,10 @@ add_library(factories
             src/entities/factories/menu_factory.cpp)
 link_libraries(factories)
 add_library(states
-  src/engine/structures/state.cpp
-  src/engine/structures/state_builders.cpp
-  src/engine/structures/state_machine.cpp
-  src/engine/structures/state_machine_builders.cpp)
+  src/engine/structures/states/state.cpp
+  src/engine/structures/states/state_builders.cpp
+  src/engine/structures/states/state_machine.cpp
+  src/engine/structures/states/state_machine_builders.cpp)
 link_libraries(states)
 
 add_library(components

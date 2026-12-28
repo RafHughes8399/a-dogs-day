@@ -13,5 +13,16 @@ namespace state_machine_config{
         player_engaged = events::ids::player_engaged_id,
         player_disengaged = events::ids::player_disengaged_id
     };
+
+
+    enum button_states{
+        enabled = 0,
+        disabled,
+        button_states_size
+    };
+    enum button_state_transitions{
+        button_enabled = events::ids::button_enabled_id,
+        button_disabled = events::ids::button_disabled_id
+    };
 }
 #endif

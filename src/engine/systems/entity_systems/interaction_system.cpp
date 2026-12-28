@@ -46,6 +46,9 @@ bool systems::interaction_system::establish_handhsake(size_t interactor_id, size
     if(not interactable->can_accept_interactor()){return false;}
     if(not interactable->claim(interactor_id)){return false;}
     interactor->interact_with(interactable_id);
+    // disable the uhd elements, meaning fire the state transitions
+    std::unique_ptr<events::event> interaction_started = std::make_unique<events::interaction_started>(interactor_id, interactable_id);
+    event_interface::queue_event(interaction_started);
     return true;
 }
 

@@ -15,7 +15,8 @@
 #include <vector>
 
 #include "state.h"
-
+#include "entity_states.hpp"
+#include "button_states.hpp"
 namespace state_machine{
     class edge{
         public: // * constructor and op overloads
@@ -86,5 +87,6 @@ namespace state_machine_builders{
     state_machine::state_machine build_customer_state_machine();
     state_machine::state_machine build_waiter_state_machine();
     state_machine::state_machine build_cooking_station_state_machine();
+    state_machine::state_machine build_button_state_machine(size_t button_action);
 }
 #endif

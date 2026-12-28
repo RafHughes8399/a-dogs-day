@@ -127,6 +127,16 @@ animation::animation animation_builders::build_button_click_animation(float fram
     return {frame_width, frame_height, animation_config::click_row, animation_config::click_frames, animation_config::button_play_speeds, true};
 }
 
+animation::animation animation_builders::build_button_greyscale_animation(float frame_width, float frame_height){
+    return {frame_width, frame_height, animation_config::greyscale_row, animation_config::greyscale_frames, animation_config::static_play_speed, true};
+}
+
+std::vector<animation::animation> animation_builders::build_greyscale_button_animations(float frame_width, float frame_height){
+    auto animations = build_button_animations(frame_width, frame_height);
+    animations.push_back(build_button_greyscale_animation(frame_width, frame_height));
+    return animations;
+}
+
 std::vector<animation::animation> animation_builders::build_food_animations(float frame_width, float frame_height){
     return {
     {frame_width, frame_height, animation_config::base_row, animation_config::static_frames, animation_config::static_play_speed, true},

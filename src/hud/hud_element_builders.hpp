@@ -12,7 +12,7 @@
 
 namespace button_builders {
     void build_button(size_t id, Vector2 position, sprite::sprite& sprite, hitbox::hitbox& hitbox,
-        size_t action, components::click_payload payload = {},
+        size_t action, type_config::click_payload payload = {},
         Vector2 scale = Vector2One(), Vector2 offset = Vector2Zero());
     void build_decoration_button(size_t id, Vector2 position, sprite::sprite& sprite, size_t action);
     void build_move_decoration_button(size_t id, Vector2 position);
