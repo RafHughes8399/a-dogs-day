@@ -1,9 +1,13 @@
+#include "config/cafe_config.h"
+#include "config/game_config.h"
 #include "dog_systems/dog_behavioural_systems.h"
 #include "component.h"
 #include "component_managers.hpp"
 #include "config/config.h"
 #include "debug_log_interface.h"
 #include "dog_events.h"
+#include "entity_systems/entity_systems.hpp"
+#include "event_core.h"
 #include "events_interface.h"
 #include "raglib.h"
 #include "system.h"
@@ -18,6 +22,13 @@ namespace {
         if(position == nullptr){ return "no position component"; }
         return raglib::vector_to_string(position->get_position());
     }
+}
+bool dbs::customer_table_system::customer_on_footpath(size_t customer){
+    auto position = component_managers::entity_positional_manager_.get_component(customer);
+    if(not position){ return false; }
+    Rectangle footpath{level_config::footpath_x, level_config::footpath_y,
+        level_config::footpath_width, level_config::footpath_height};
+    return CheckCollisionPointRec(position->get_position(), footpath);
 }
 bool dbs::customer_table_system::free_tables(){
     return pick_table() != game_config::empty_entity;
@@ -144,11 +155,6 @@ void dbs::customer_table_system::send_customer_to_table(){
     auto table_id = static_cast<size_t>(table);
     auto customer_id = static_cast<size_t>(customer);
 
-    // * the reservation goes in before the walk - the customer is crossing the
-    // * whole cafe and the table has to read as taken for every frame of it, or
-    // * the next pick hands the same table to the next customer. the physical
-    // * claim is a separate thing, taken on arrival by the interaction system
-    // TODO this system should be extended to handle arrival and leaving
     reserve_table(table_id, customer_id);
 
     debug::log("[customer_table_system::send_customer_to_table] customer: "
@@ -160,12 +166,37 @@ void dbs::customer_table_system::send_customer_to_table(){
         std::vector<Vector2>{cafe_config::cafe_entrance}};
     event_interface::execute_event(create_path_event);
 }
+void dbs::customer_table_system::reroute_customer(size_t customer){
+    int table = pick_table();
+    if(table == game_config::empty_entity){
+        send_customer_to_exit(customer);
+    }
+    else{
+        // maybe not needed to be in the cafe entrace. need a way to check.
+        std::vector<Vector2> checkpoints = {};
+        if(customer_on_footpath(customer)){
+            checkpoints = {cafe_config::cafe_entrance};
+        }
+        std::unique_ptr<events::event> create_path_to_table = std::make_unique<events::create_path_to_entity>(customer, table, path::replace, checkpoints);
+        event_interface::queue_event(create_path_to_table);
+    }
+}
 void dbs::customer_table_system::unregister_customer(size_t id){
     customers_.erase(std::remove(customers_.begin(), customers_.end(), id), customers_.end());
     release_table_of(id);
 }
 void dbs::customer_table_system::unregister_table(size_t id){
-    std::erase_if(tables_, [id](const table& table) -> bool { return table.id() == id; });
+    auto table_it = tables_.end();
+    for(auto it = tables_.begin(); it != tables_.end(); ++it){
+        if(it->id() == id) {
+            table_it = it;
+            auto customer = it->customer();
+            if(customer.has_value()){reroute_customer(customer.value());}
+            break;
+        }
+    }
+    tables_.erase(table_it);
+    return;
 }
 
 void dbs::customer_table_system::update(float delta){

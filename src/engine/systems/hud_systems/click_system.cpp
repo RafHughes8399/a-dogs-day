@@ -132,6 +132,7 @@ void hud_systems::click_system::store_item(size_t button, const type_config::cli
     std::unique_ptr<events::event> store_item = std::make_unique<events::store_item>(
         ref.get_category(), ref.get_id());
     event_interface::queue_event(store_item);
+    // TODO perhaps an anti-factory is needed ? 
     if(ref.get_category() == entity_config::station_category){
         systems::entity_lifespan_system::get_instance().destroy_station(entity);
         return;

@@ -61,6 +61,7 @@ namespace dbs {
             customer_table_system& operator=(const customer_table_system& other) = delete;
             customer_table_system& operator=(customer_table_system&& other) = delete;
         public: // * methods
+            bool customer_on_footpath(size_t customer);
             bool free_tables();
             bool holds_reservation(size_t customer_id) const;
             int pick_customer();
@@ -85,6 +86,7 @@ namespace dbs {
             void reserve_table(size_t table_id, size_t customer_id);
             void send_customer_to_exit(size_t customer_id);
             void send_customer_to_table();
+            void reroute_customer(size_t customer_id);
             void unregister_customer(size_t id);
             void unregister_table(size_t id);
             // create_dog
