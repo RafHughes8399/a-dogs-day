@@ -195,7 +195,7 @@ void dbs::customer_table_system::unregister_table(size_t id){
             break;
         }
     }
-    tables_.erase(table_it);
+    if(table_it != tables_.end()){tables_.erase(table_it);};
     return;
 }
 
