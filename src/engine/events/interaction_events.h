@@ -50,5 +50,24 @@ namespace events{
 			const size_t interactee_id_;
 			const size_t interactor_id_;
 	};
+	class interaction_started : public event{
+		public: // * constructor and op overloads
+			interaction_started(size_t interactor_id, size_t interactee_id)
+			: event(ids::interaction_started_id), interactee_id_(interactee_id),
+			interactor_id_(interactor_id){}
+		public: // * methods
+			static int get_static_type(){
+				return ids::interaction_started_id;
+			}
+			size_t get_interactee_id() const{
+				return interactee_id_;
+			}
+			size_t get_interactor_id() const{
+				return interactor_id_;
+			}
+		private: // * methods and fields
+			const size_t interactee_id_;
+			const size_t interactor_id_;
+	};
 }
 #endif

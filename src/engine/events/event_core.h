@@ -59,6 +59,7 @@ namespace events{
 		hold_edit,
 		hover_hud_entity_id,
 		interaction_finished_id,
+		interaction_started_id,
 		item_from_inventory_id,
 		lvl_up,
 		menu_interact,

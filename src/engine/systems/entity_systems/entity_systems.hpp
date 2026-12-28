@@ -125,6 +125,7 @@ namespace systems{
                 event_interface::unsubscribe<events::dog_completed_path>(completed_path_handler_);
                 event_interface::unsubscribe<events::player_work_station>(player_work_station_handler_);
                 event_interface::unsubscribe<events::interaction_finished>(interaction_finished_handler_);
+                event_interface::unsubscribe<events::interaction_started>(interaction_started_handler_);
                 event_interface::unsubscribe<events::order_served>(order_served_handler_);
                 event_interface::unsubscribe<events::food_dropped>(food_dropped_handler_);
                 event_interface::unsubscribe<events::waiter_collected_food>(collected_food_handler_);
@@ -151,6 +152,7 @@ namespace systems{
             void on_finished_meal(const events::customer_finished_meal& event);
             void on_food_dropped(const events::food_dropped& event);
             void on_interaction_finished(const events::interaction_finished& event);
+            void on_interaction_started(const events::interaction_started& event);
             void on_order_served(const events::order_served& event);
             void on_player_work_station(const events::player_work_station& event);
             void on_started_path(const events::dog_started_path& event);
@@ -173,6 +175,7 @@ namespace systems{
             started_path_handler_([this](const events::dog_started_path& event) -> void {on_started_path(event);}),
             food_dropped_handler_([this](const events::food_dropped& event) -> void {on_food_dropped(event);}),
             interaction_finished_handler_([this](const events::interaction_finished& event) -> void {on_interaction_finished(event);}),
+            interaction_started_handler_([this](const events::interaction_started& event) -> void {on_interaction_started(event);}),
             order_served_handler_([this](const events::order_served& event) -> void {on_order_served(event);}),
             player_work_station_handler_([this](const events::player_work_station& event) -> void {on_player_work_station(event);}),
             collected_food_handler_([this](const events::waiter_collected_food& event) -> void {on_collected_food(event);}),
@@ -183,6 +186,7 @@ namespace systems{
                 event_interface::subscribe<events::dog_completed_path>(completed_path_handler_);
                 event_interface::subscribe<events::player_work_station>(player_work_station_handler_);
                 event_interface::subscribe<events::interaction_finished>(interaction_finished_handler_);
+                event_interface::subscribe<events::interaction_started>(interaction_started_handler_);
                 event_interface::subscribe<events::order_served>(order_served_handler_);
                 event_interface::subscribe<events::food_dropped>(food_dropped_handler_);
                 event_interface::subscribe<events::waiter_collected_food>(collected_food_handler_);
@@ -201,6 +205,7 @@ namespace systems{
             events::event_handler<events::dog_started_path> started_path_handler_;
             events::event_handler<events::food_dropped> food_dropped_handler_;
             events::event_handler<events::interaction_finished> interaction_finished_handler_;
+            events::event_handler<events::interaction_started> interaction_started_handler_;
             events::event_handler<events::order_served> order_served_handler_;
             events::event_handler<events::player_work_station> player_work_station_handler_;
             events::event_handler<events::waiter_collected_food> collected_food_handler_;

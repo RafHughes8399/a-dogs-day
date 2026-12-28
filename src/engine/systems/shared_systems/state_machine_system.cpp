@@ -5,6 +5,8 @@
 #include "dog_events.h"
 #include "button_events.hpp"
 #include "entity_systems/entity_systems.hpp"
+#include "interaction_events.h"
+#include "states/button_states.hpp"
 #include "system.h"
 #include "component_managers.hpp"
 
@@ -51,8 +53,15 @@ void systems::state_machine_system::on_interaction_finished(const events::intera
     // TODO extract the element checks to a button helper
     if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
         for(auto element : hud->get_elements()){
-            std::unique_ptr<events::event> enabled = std::make_unique<events::button_enabled>(element);
-            event_interface::queue_event(enabled);
+            transition(element, state_machine_config::button_state_transitions::button_enabled);
+            
+        }
+    }
+}
+void systems::state_machine_system::on_interaction_started(const events::interaction_started& event){
+    if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
+        for(auto element : hud->get_elements()){
+            transition(element, state_machine_config::button_state_transitions::button_disabled);
         }
     }
 }
