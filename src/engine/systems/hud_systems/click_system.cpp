@@ -95,20 +95,31 @@ void hud_systems::click_system::sell_decoration(size_t button, const type_config
     // get the owner, get the item and get the sell price of the item
     auto owner = component_managers::hud_owner_manager_.get_component(button);
     if(not owner) {return;}
-    auto item = component_managers::entity_item_manager_.get_component(owner->get_owner());
+        auto entity = owner->get_owner();
+    auto item = component_managers::entity_item_manager_.get_component(entity);
     // TODO LOOKUP SELL PRICE IN ITEM SYSTEM DEFINITIONS
     (void) item;
     int price = 0;
-    auto interactable_cmp = component_managers::entity_interactable_manager_.get_component(owner->get_owner());
+    auto interactable_cmp = component_managers::entity_interactable_manager_.get_component(entity);
     if(interactable_cmp and interactable_cmp->has_interactor()){
         return;
     }
-    std::unique_ptr<events::event> sell_decoration = std::make_unique<events::sell_decoration>(owner->get_owner(), price);
+    std::unique_ptr<events::event> sell_decoration = std::make_unique<events::sell_decoration>(entity, price);
     event_interface::queue_event(sell_decoration);
 
     
-    std::unique_ptr<events::event> cancel_paths = std::make_unique<events::cancel_paths_to>(owner->get_owner());
+    std::unique_ptr<events::event> cancel_paths = std::make_unique<events::cancel_paths_to>(entity);
     event_interface::queue_event(cancel_paths);
+    
+    auto ref = item->get_ref();
+
+    // TODO perhaps an anti-factory is needed ? 
+    // and move the sell decoration event to down here once you read the ref value 
+    if(ref.get_category() == entity_config::station_category){
+        systems::entity_lifespan_system::get_instance().destroy_station(entity);
+        return;
+    }
+    systems::entity_lifespan_system::get_instance().destroy_decoration(entity);
 }
 
 void hud_systems::click_system::store_item(size_t button, const type_config::click_payload& payload){
@@ -132,6 +143,7 @@ void hud_systems::click_system::store_item(size_t button, const type_config::cli
     std::unique_ptr<events::event> store_item = std::make_unique<events::store_item>(
         ref.get_category(), ref.get_id());
     event_interface::queue_event(store_item);
+    // TODO perhaps an anti-factory is needed ? 
     if(ref.get_category() == entity_config::station_category){
         systems::entity_lifespan_system::get_instance().destroy_station(entity);
         return;

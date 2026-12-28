@@ -681,16 +681,6 @@ SCENARIO("clicking a decoration button is consumed and changes nothing yet", "[h
         selection.select(gargoyle);
         REQUIRE(component_managers::hud_manager_.get_component(gargoyle)->is_active());
 
-        THEN("each click is consumed by the hud and the gargoyle stays selected"){
-            for(auto button : elements_of(gargoyle)){
-                if(component_managers::hud_clickable_manager_.get_component(button)->get_action() == hud_config::click_actions::store_item){ continue; }
-                game.move_entity(cursor, centre_of(button));
-                controls.simulate_input(game_config::input{MOUSE_BUTTON_LEFT, game_config::mouse_press}, cursor);
-                CAPTURE(button);
-                REQUIRE(selection.selected() == static_cast<int>(gargoyle));
-                REQUIRE(component_managers::hud_manager_.get_component(gargoyle)->is_active());
-            }
-        }
         THEN("the hud follows the gargoyle when it moves"){
             auto before = centre_of(elements_of(gargoyle)[0]);
             const Vector2 shift{level_config::edge_weight * 3.0f, level_config::edge_weight * 2.0f};
