@@ -94,3 +94,32 @@ the following scaffold is needed
 - ecs builders
 - item encylopedia 
 - factories
+
+and the file path fields are needed tooo !!!!!!!!!!!!1
+
+## lets do a bit more here, because this doesn't really do much ay
+- food animations, lets trigger them. 
+
+
+- some food art lets do it, you can do food art on this thing
+- fix up assigning food art to their cook stations 
+
+### food animatinos
+i think the cleanest way is to give foods a state machine, then we can trigger their animation through a state change as many other entities do 
+the table has the food right thorugh the storage component which is an entity. 
+so we can have the customer table system trigger the food state transition too
+
+. and then all it need do is play the animation non-looping and then it should finish on the empty plate frame
+
+food states: base and eating
+eating animation row is 1
+transition event is order served 
+transition is triggered in customer table system
+only a one way transition
+
+the animation is 4 frames, play is not repeated. once played it stops on the empty plate 
+
+## and for food art
+- you know how to do sandwiches, so lets do jambon beurre and bunnings snag
+- and pandoro too because its simple
+- maybe doggie bag too.

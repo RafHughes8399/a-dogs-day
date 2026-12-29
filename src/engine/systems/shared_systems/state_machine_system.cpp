@@ -67,6 +67,7 @@ void systems::state_machine_system::on_interaction_started(const events::interac
 }
 void systems::state_machine_system::on_order_served(const events::order_served& event){
     transition(event.get_waiter_id(), dog_config::order_served);
+    
 }
 void systems::state_machine_system::on_player_work_station(const events::player_work_station& event){
     debug::log("[state_machine_system::on_player_work_station] START - interactor: "
