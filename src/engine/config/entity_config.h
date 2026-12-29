@@ -75,10 +75,10 @@ namespace entity_config{
         stations_size
     };
     inline bool is_table_station(size_t station){
-        return station >= dining_table and station <= tiled_table_blue;
+        return station >= dining_table and station <= schmoov_pink_table;
     }
     inline bool is_counter_station(size_t station){
-        return station == wooden_food_counter;
+        return station == steel_food_counter or station == wooden_food_counter;
     }
     inline bool is_cooking_station(size_t station){
         return station >= stove and station < stations_size;
@@ -113,11 +113,11 @@ namespace entity_config{
     };
     enum decorations{
         test_decoration = 0,
-        brother_may_i_have_some_oats,
-        conversation_pit,
-        bottlebrush_tree,
         bone_temple,
+        bottlebrush_tree,
+        brother_may_i_have_some_oats,
         cherry_tomatoes,
+        conversation_pit,
         daft_pug,
         dog_balloons,
         dog_painting,
@@ -134,7 +134,6 @@ namespace entity_config{
         husky_choir,
         lady_and_the_tramp,
         le_poisson_steve,
-        tony_and_joe, 
         koi_pond,
         monsterra,
         pavlov,
@@ -142,10 +141,12 @@ namespace entity_config{
         poker_table,
         pisa_dogs,
         remy_skating,
+        straw_cerberus,
         the_bone_throne,
         the_pawdcast,
         thinking_cat_statue,
         this_is_fine_dog,
+        tony_and_joe, 
         decorations_size
     };
     enum item_categories{
@@ -390,6 +391,41 @@ namespace entity_config{
     // food is a small one-tile entity; it reuses the test_decoration texture for now.
     inline const Vector2 test_food_frame = {level_config::edge_weight, level_config::edge_weight};
     inline const Vector2 food_frame = {food_frame_size, food_frame_size};
+
+    inline const float placeholder_x = level_config::edge_weight;
+    inline const float placeholder_y = level_config::edge_weight;
+    inline const Vector2 bone_temple_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 bottlebrush_tree_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 brother_may_i_have_some_oats_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 cherry_tomatoes_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 dog_balloons_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 doggie_bags_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 eldritch_mushrooms_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 fire_hydrant_a_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 fire_hydrant_b_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 fire_hydrant_c_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 galahs_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 george_arr_arr_martin_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 husky_choir_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 lady_and_the_tramp_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 le_poisson_steve_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 koi_pond_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 monsterra_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 pisa_dogs_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 remy_skating_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 straw_cerberus_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 the_bone_throne_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 the_pawdcast_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 thinking_cat_statue_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 this_is_fine_dog_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 tony_and_joe_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_red_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_green_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_cream_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_yellow_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_brown_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_pink_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 steel_food_counter_frame = {placeholder_x, placeholder_y};
 
     inline const Vector2 station_slot_left  = Vector2Zero();
     inline const Vector2 station_slot_right = Vector2Zero();

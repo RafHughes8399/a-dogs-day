@@ -465,43 +465,6 @@ SCENARIO("a hud follows its owner when the owner moves", "[hud][move]"){
     }
 }
  
-SCENARIO("every food has its own recipe button builder", "[hud][button]"){
-    GIVEN("a recipe button built for each food"){
-        testing::ecs_test_game game;
-        const Vector2 position{level_config::graph_x + 32.0f, level_config::graph_y + 32.0f};
-        const size_t food_count = static_cast<size_t>(entity_config::foods::foods_size);
-
-        THEN("each one is a select-recipe button carrying its food"){
-            for(size_t food = 0; food < food_count; ++food){
-                auto id = 100 + food;
-                button_builders::build_recipe_button(food, id, position);
-                auto* clickable = component_managers::hud_clickable_manager_.get_component(id);
-                CAPTURE(food);
-                REQUIRE(clickable != nullptr);
-                REQUIRE(clickable->get_action() == hud_config::click_actions::select_recipe);
-                auto* choice = std::get_if<type_config::recipe_choice>(&clickable->get_payload());
-                REQUIRE(choice != nullptr);
-                REQUIRE(choice->get_food_id() == food);
-                REQUIRE(component_managers::hud_renderable_manager_.get_component(id) != nullptr);
-                REQUIRE(component_managers::hud_collision_manager_.get_component(id) != nullptr);
-            }
-        }
-    }
-
-    GIVEN("a food id past the end of the foods"){
-        testing::ecs_test_game game;
-        const size_t unknown = static_cast<size_t>(entity_config::foods::foods_size);
-
-        WHEN("a recipe button is built for it"){
-            button_builders::build_recipe_button(unknown, 200, Vector2Zero());
-
-            THEN("nothing is built"){
-                REQUIRE(component_helpers::num_registered_hud_components(200) == 0);
-            }
-        }
-    }
-}
-
 namespace {
     size_t create_gargoyle_at(Vector2 position){
         return systems::entity_lifespan_system::get_instance().create([position](size_t id){

@@ -67,6 +67,38 @@ namespace hitbox_builders{
     hitbox::hitbox build_mini_fridge_hitbox(Vector2 position);
     hitbox::hitbox build_bush_hitbox(Vector2 position);
     hitbox::hitbox build_chopping_board_hitbox(Vector2 position);
+    hitbox::hitbox build_bone_temple_hitbox(Vector2 position);
+    hitbox::hitbox build_bottlebrush_tree_hitbox(Vector2 position);
+    hitbox::hitbox build_brother_may_i_have_some_oats_hitbox(Vector2 position);
+    hitbox::hitbox build_cherry_tomatoes_hitbox(Vector2 position);
+    hitbox::hitbox build_dog_balloons_hitbox(Vector2 position);
+    hitbox::hitbox build_doggie_bags_hitbox(Vector2 position);
+    hitbox::hitbox build_eldritch_mushrooms_hitbox(Vector2 position);
+    hitbox::hitbox build_fire_hydrant_a_hitbox(Vector2 position);
+    hitbox::hitbox build_fire_hydrant_b_hitbox(Vector2 position);
+    hitbox::hitbox build_fire_hydrant_c_hitbox(Vector2 position);
+    hitbox::hitbox build_galahs_hitbox(Vector2 position);
+    hitbox::hitbox build_george_arr_arr_martin_hitbox(Vector2 position);
+    hitbox::hitbox build_husky_choir_hitbox(Vector2 position);
+    hitbox::hitbox build_lady_and_the_tramp_hitbox(Vector2 position);
+    hitbox::hitbox build_le_poisson_steve_hitbox(Vector2 position);
+    hitbox::hitbox build_koi_pond_hitbox(Vector2 position);
+    hitbox::hitbox build_monsterra_hitbox(Vector2 position);
+    hitbox::hitbox build_pisa_dogs_hitbox(Vector2 position);
+    hitbox::hitbox build_remy_skating_hitbox(Vector2 position);
+    hitbox::hitbox build_straw_cerberus_hitbox(Vector2 position);
+    hitbox::hitbox build_the_bone_throne_hitbox(Vector2 position);
+    hitbox::hitbox build_the_pawdcast_hitbox(Vector2 position);
+    hitbox::hitbox build_thinking_cat_statue_hitbox(Vector2 position);
+    hitbox::hitbox build_this_is_fine_dog_hitbox(Vector2 position);
+    hitbox::hitbox build_tony_and_joe_hitbox(Vector2 position);
+    hitbox::hitbox build_schmoov_red_table_hitbox(Vector2 position);
+    hitbox::hitbox build_schmoov_green_table_hitbox(Vector2 position);
+    hitbox::hitbox build_schmoov_cream_table_hitbox(Vector2 position);
+    hitbox::hitbox build_schmoov_yellow_table_hitbox(Vector2 position);
+    hitbox::hitbox build_schmoov_brown_table_hitbox(Vector2 position);
+    hitbox::hitbox build_schmoov_pink_table_hitbox(Vector2 position);
+    hitbox::hitbox build_steel_food_counter_hitbox(Vector2 position);
     hitbox::hitbox build_food_hitbox(Vector2 position);
 } // namespace hitbox_builders
 

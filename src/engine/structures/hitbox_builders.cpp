@@ -61,8 +61,104 @@ hitbox::hitbox hitbox_builders::build_gromit_plane_hitbox(Vector2 position){
 hitbox::hitbox hitbox_builders::build_frangipani_hitbox(Vector2 position){
     return build_hitbox(position, entity_config::frangipani_frame);
 }
+hitbox::hitbox hitbox_builders::build_bone_temple_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::bone_temple_frame);
+}
+hitbox::hitbox hitbox_builders::build_bottlebrush_tree_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::bottlebrush_tree_frame);
+}
+hitbox::hitbox hitbox_builders::build_brother_may_i_have_some_oats_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::brother_may_i_have_some_oats_frame);
+}
+hitbox::hitbox hitbox_builders::build_cherry_tomatoes_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::cherry_tomatoes_frame);
+}
+hitbox::hitbox hitbox_builders::build_dog_balloons_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::dog_balloons_frame);
+}
+hitbox::hitbox hitbox_builders::build_doggie_bags_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::doggie_bags_frame);
+}
+hitbox::hitbox hitbox_builders::build_eldritch_mushrooms_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::eldritch_mushrooms_frame);
+}
+hitbox::hitbox hitbox_builders::build_fire_hydrant_a_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::fire_hydrant_a_frame);
+}
+hitbox::hitbox hitbox_builders::build_fire_hydrant_b_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::fire_hydrant_b_frame);
+}
+hitbox::hitbox hitbox_builders::build_fire_hydrant_c_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::fire_hydrant_c_frame);
+}
+hitbox::hitbox hitbox_builders::build_galahs_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::galahs_frame);
+}
+hitbox::hitbox hitbox_builders::build_george_arr_arr_martin_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::george_arr_arr_martin_frame);
+}
+hitbox::hitbox hitbox_builders::build_husky_choir_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::husky_choir_frame);
+}
+hitbox::hitbox hitbox_builders::build_lady_and_the_tramp_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::lady_and_the_tramp_frame);
+}
+hitbox::hitbox hitbox_builders::build_le_poisson_steve_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::le_poisson_steve_frame);
+}
+hitbox::hitbox hitbox_builders::build_koi_pond_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::koi_pond_frame);
+}
+hitbox::hitbox hitbox_builders::build_monsterra_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::monsterra_frame);
+}
+hitbox::hitbox hitbox_builders::build_pisa_dogs_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::pisa_dogs_frame);
+}
+hitbox::hitbox hitbox_builders::build_remy_skating_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::remy_skating_frame);
+}
+hitbox::hitbox hitbox_builders::build_straw_cerberus_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::straw_cerberus_frame);
+}
+hitbox::hitbox hitbox_builders::build_the_bone_throne_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::the_bone_throne_frame);
+}
+hitbox::hitbox hitbox_builders::build_the_pawdcast_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::the_pawdcast_frame);
+}
+hitbox::hitbox hitbox_builders::build_thinking_cat_statue_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::thinking_cat_statue_frame);
+}
+hitbox::hitbox hitbox_builders::build_this_is_fine_dog_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::this_is_fine_dog_frame);
+}
+hitbox::hitbox hitbox_builders::build_tony_and_joe_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::tony_and_joe_frame);
+}
 hitbox::hitbox hitbox_builders::build_table_hitbox(Vector2 position){
     return build_hitbox(position, entity_config::table_frame);
+}
+hitbox::hitbox hitbox_builders::build_schmoov_red_table_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::schmoov_red_table_frame);
+}
+hitbox::hitbox hitbox_builders::build_schmoov_green_table_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::schmoov_green_table_frame);
+}
+hitbox::hitbox hitbox_builders::build_schmoov_cream_table_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::schmoov_cream_table_frame);
+}
+hitbox::hitbox hitbox_builders::build_schmoov_yellow_table_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::schmoov_yellow_table_frame);
+}
+hitbox::hitbox hitbox_builders::build_schmoov_brown_table_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::schmoov_brown_table_frame);
+}
+hitbox::hitbox hitbox_builders::build_schmoov_pink_table_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::schmoov_pink_table_frame);
+}
+hitbox::hitbox hitbox_builders::build_steel_food_counter_hitbox(Vector2 position){
+    return build_hitbox(position, entity_config::steel_food_counter_frame);
 }
 hitbox::hitbox hitbox_builders::build_food_counter_hitbox(Vector2 position){
     return build_hitbox(position, entity_config::food_counter_frame);

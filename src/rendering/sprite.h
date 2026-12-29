@@ -162,6 +162,31 @@ namespace sprite_builders{
     sprite::sprite build_javier_ceo();
     sprite::sprite build_gromit_plane();
     sprite::sprite build_daft_pug();
+    sprite::sprite build_bone_temple();
+    sprite::sprite build_bottlebrush_tree();
+    sprite::sprite build_brother_may_i_have_some_oats();
+    sprite::sprite build_cherry_tomatoes();
+    sprite::sprite build_dog_balloons();
+    sprite::sprite build_doggie_bags();
+    sprite::sprite build_eldritch_mushrooms();
+    sprite::sprite build_fire_hydrant_a();
+    sprite::sprite build_fire_hydrant_b();
+    sprite::sprite build_fire_hydrant_c();
+    sprite::sprite build_galahs();
+    sprite::sprite build_george_arr_arr_martin();
+    sprite::sprite build_husky_choir();
+    sprite::sprite build_lady_and_the_tramp();
+    sprite::sprite build_le_poisson_steve();
+    sprite::sprite build_koi_pond();
+    sprite::sprite build_monsterra();
+    sprite::sprite build_pisa_dogs();
+    sprite::sprite build_remy_skating();
+    sprite::sprite build_straw_cerberus();
+    sprite::sprite build_the_bone_throne();
+    sprite::sprite build_the_pawdcast();
+    sprite::sprite build_thinking_cat_statue();
+    sprite::sprite build_this_is_fine_dog();
+    sprite::sprite build_tony_and_joe();
     // *-------------------- station sprites --------------------* //
     sprite::sprite build_table_sprite();
     sprite::sprite build_dining_table_sprite();
@@ -172,6 +197,13 @@ namespace sprite_builders{
     sprite::sprite build_tiled_table_green_sprite();
     sprite::sprite build_tiled_table_blue_sprite();
     sprite::sprite build_wooden_food_counter_sprite();
+    sprite::sprite build_schmoov_red_table_sprite();
+    sprite::sprite build_schmoov_green_table_sprite();
+    sprite::sprite build_schmoov_cream_table_sprite();
+    sprite::sprite build_schmoov_yellow_table_sprite();
+    sprite::sprite build_schmoov_brown_table_sprite();
+    sprite::sprite build_schmoov_pink_table_sprite();
+    sprite::sprite build_steel_food_counter_sprite();
     sprite::sprite build_dishwasher_sprite();
     sprite::sprite build_stove_sprite();
     sprite::sprite build_oven_sprite();
@@ -191,6 +223,7 @@ namespace sprite_builders{
     sprite::sprite build_escargot_sprite();
     sprite::sprite build_tiger_pie_sprite();
     sprite::sprite build_sandvich_sprite();
+    sprite::sprite build_blueberries_sprite();
 
     // * ------------------------------- button spirtes ------------------------- * //
     sprite::sprite build_button_sprite(size_t texutre_id, const char* button_path, Vector2 frame);
