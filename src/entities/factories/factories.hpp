@@ -61,21 +61,6 @@ namespace factories{
             // * and the value at the index is the number that dog left and the function to build that dog
             std::vector<size_t> customer_dogs_;
     };
-
-    // TODO 25 / 8 : table building within the station factory
-    // ? need to better understand how stations would be built. is differetn to dogs as it is not a random selection
-    // ? but rather derived from an item that the player would place down, so it would also need to specify the sprite
-    // ? we could setup another enum and builder structure, that could work, to keep the general shape 
-    // * so the call order would look soemthing build specific table takes in a position and id, and then calls build table which
-    // * takes the id, the position and the builder, maybe build station is not needed
-    // * the item would have an id that for the individual item and that for the decoration / station
-    // * then that id would be used to obtain the builder and then build ? 
-
-    // * so like say dining_table has an id of 2 in the config 
-    // * then when a dining_table item is selected, it carries the id 2
-    // * which the factory then takes and does a builder_[2] lookup
-
-    // * similar logic to the ecustomer dogs, but just not randomised
     class station_factory{
         public: // * constructor and op overloads
             static station_factory& get_instance(){
