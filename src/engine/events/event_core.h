@@ -55,7 +55,7 @@ namespace events{
 		entity_deselected_id,
 		entity_selected_id,
 		exit_edit,
-		food_dropped_id,
+		food_placed_id,
 		hold_edit,
 		hover_hud_entity_id,
 		interaction_finished_id,

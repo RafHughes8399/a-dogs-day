@@ -79,7 +79,7 @@ state_machine::state_machine state_machine_builders::build_waiter_state_machine(
 
     state_graph.push_back(state_machine::node(state_builders::build_waiter_carrying_state(),
         {state_machine::edge(dog_config::order_served, dog_config::waiter_stationary),
-        state_machine::edge(dog_config::food_dropped, dog_config::waiter_stationary)
+        state_machine::edge(dog_config::food_placed, dog_config::waiter_stationary)
         }));
 
     return state_machine::state_machine(std::move(state_graph), dog_config::waiter_stationary);

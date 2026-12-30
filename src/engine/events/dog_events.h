@@ -72,28 +72,30 @@ private: // * methods and fields
 // Cafe-domain fact: a waiter has served food for an order.
 class order_served : public event {
 public: // * constructor and op overloads
-  order_served(size_t waiter_id, size_t table_id)
-      : event(ids::order_served_id), table_id_(table_id), waiter_id_(waiter_id) {}
+  order_served(size_t customer_id, size_t food_id, size_t table_id)
+      : event(ids::order_served_id), customer_id_(customer_id), food_id_(food_id), table_id_(table_id) {}
 public: // * methods
   static int get_static_type() { return ids::order_served_id; }
+  size_t get_customer_id() const {return customer_id_;}
+  size_t get_food_id() const {return food_id_;}
   size_t get_table_id() const { return table_id_; }
-  size_t get_waiter_id() const { return waiter_id_; }
 private: // * methods and fields
+  const size_t customer_id_;
+  const size_t food_id_;
   const size_t table_id_;
-  const size_t waiter_id_;
 };
-class food_dropped : public event{
-  public: // * constructor and op overloads
-  food_dropped(size_t waiter_id)
-      : event(ids::food_dropped_id), waiter_id_(waiter_id) {}
-  public: // * methods
-  static int get_static_type() { return ids::food_dropped_id; }
-  size_t get_waiter_id() const { return waiter_id_; }
-  private: // * methods and fields
-  const size_t waiter_id_;
+class food_placed : public event{
+    public: // * constructor and op overloads
+    food_placed(size_t waiter_id, size_t station_id)
+        : event(ids::food_placed_id), station_id_(station_id), waiter_id_(waiter_id) {}
+    public: // * methods
+    static int get_static_type() { return ids::food_placed_id; }
+    size_t get_station_id() const { return station_id_;}
+    size_t get_waiter_id() const { return waiter_id_; }
+    private: // * methods and fields
+    const size_t station_id_;
+    const size_t waiter_id_;
 };
-
-
 
 // Cafe-domain fact: a waiter has reached the counter and picked up the food.
 // The expediter does the actual handoff - the dog can't resolve a counter id.

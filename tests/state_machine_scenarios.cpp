@@ -138,7 +138,7 @@ SCENARIO("the waiter machine goes straight from idle to carrying", "[state_machi
                 REQUIRE(machine.current() == dog_config::waiter_stationary);
             }
             THEN("dropping it back on the counter leaves it standing"){
-                machine.transition(0, dog_config::food_dropped);
+                machine.transition(0, dog_config::food_placed);
                 REQUIRE(machine.current() == dog_config::waiter_stationary);
             }
             THEN("walking while carrying keeps it carrying"){
@@ -217,7 +217,7 @@ SCENARIO("the waiter machine separates standing still from walking idle", "[stat
 
         WHEN("it is served or drops food without carrying anything"){
             machine.transition(0, dog_config::order_served);
-            machine.transition(0, dog_config::food_dropped);
+            machine.transition(0, dog_config::food_placed);
 
             THEN("nothing changes"){
                 REQUIRE(machine.current() == dog_config::waiter_stationary);

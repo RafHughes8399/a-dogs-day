@@ -289,7 +289,7 @@ void systems::interaction_system::waiter_counter_place_down(size_t waiter, size_
         // * 4. clean up the carrier component, destroy the food and tranision the state if placed
         waiter_carrier->drop();
         entity_lifespan_system::get_instance().destroy_food(food_entity_id);
-        std::unique_ptr<events::event> dropped = std::make_unique<events::food_dropped>(waiter);
+        std::unique_ptr<events::event> dropped = std::make_unique<events::food_placed>(waiter, counter);
         event_interface::queue_event(dropped);
 
     }
@@ -324,7 +324,7 @@ void systems::interaction_system::waiter_table_serve(size_t waiter, size_t table
     if(placed){
         waiter_carrier->drop();
         entity_lifespan_system::get_instance().destroy_food(food_entity_id);
-        std::unique_ptr<events::event> served = std::make_unique<events::order_served>(waiter, table);
+        std::unique_ptr<events::event> served = std::make_unique<events::food_placed>(waiter, table);
         event_interface::queue_event(served);
     }
 

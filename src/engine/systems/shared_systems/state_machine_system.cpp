@@ -35,8 +35,8 @@ void systems::state_machine_system::on_customer_left(const events::customer_dog_
 void systems::state_machine_system::on_finished_meal(const events::customer_finished_meal& event){
     transition(event.get_customer_id(), dog_config::meal_finished);
 }
-void systems::state_machine_system::on_food_dropped(const events::food_dropped& event){
-    transition(event.get_waiter_id(), dog_config::food_dropped);
+void systems::state_machine_system::on_food_placed(const events::food_placed& event){
+    transition(event.get_waiter_id(), dog_config::food_placed);
 }
 void systems::state_machine_system::on_interaction_finished(const events::interaction_finished& event){
     debug::log("[state_machine_system::on_interaction_finished] CLEANUP - interactor: "
@@ -57,8 +57,10 @@ void systems::state_machine_system::on_interaction_started(const events::interac
     transition_buttons(event.get_interactee_id(), state_machine_config::button_state_transitions::button_disabled);
 }
 void systems::state_machine_system::on_order_served(const events::order_served& event){
-    transition(event.get_waiter_id(), dog_config::order_served);
-    
+    // transition the cusomter and the food 
+    transition(event.get_customer_id(), dog_config::order_served);
+    transition(event.get_food_id(), dog_config::order_served);
+
 }
 void systems::state_machine_system::on_player_work_station(const events::player_work_station& event){
     debug::log("[state_machine_system::on_player_work_station] START - interactor: "

@@ -120,8 +120,8 @@ only a one way transition
 the animation is 4 frames, play is not repeated. once played it stops on the empty plate 
 
 
-- build the state machien component in the food buildesr
-- setup the animation buildesr for the food sprites 
+- build the state machien component in the food buildesr x 
+- setup the animation buildesr for the food sprites  x 
 - work in the actual food state transition in the customer table system, and state machine
 - i think it needs to be a different event because order served 
 - we should change it slightly, the waiter should food drop on the table and then 
