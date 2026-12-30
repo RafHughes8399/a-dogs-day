@@ -127,8 +127,9 @@ the animation is 4 frames, play is not repeated. once played it stops on the emp
 - we should change it slightly, the waiter should food drop on the table and then 
 cust table system should emit order served in response to the check, then the state machine  system can handle both indepedently
 
-- extend the button state machine to have the hover state 
 
+
+- extend the button state machine to have the hover state 
 - define the transition to and from behaviours for the food state machine adn new button hover
 ## and for food art
 - you know how to do sandwiches, so lets do jambon beurre and bunnings snag

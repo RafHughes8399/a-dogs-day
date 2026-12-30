@@ -1,10 +1,12 @@
 #include "state.h"
 #include "component_helpers.hpp"
 #include "component_managers.hpp"
+#include "config/animation_config.h"
 #include "config/hud_config.h"
 #include "debug_log_interface.h"
 #include "debug_logger.h"
 #include "config/config.h"
+#include "event_core.h"
 #include "events.h"
 #include "events_interface.h"
 #include <memory>
@@ -172,4 +174,11 @@ void food_state::base::transition_from(size_t entity){
 void food_state::being_eaten::transition_to(size_t entity, std::optional<size_t> payload){
     (void) payload;
     // ! animation event
+    auto renderable_cmp = component_managers::hud_renderable_manager_.get_component(entity);
+    if(not renderable_cmp) {return;}
+    auto sprite_part = renderable_cmp->get_body(0); // TODO clean up magic number, i know its zero but there should be a cleaner way. but that's not so necessary right now
+                                                                    // maybe a config setup can specify the indices  for each ty 
+    auto sprite_ptr = sprite_part->get_sprite_ptr();
+    std::unique_ptr<events::event> play_animation = std::make_unique<events::play_animation>(animation_config::being_eaten_row, entity, sprite_ptr);
+    event_interface::queue_event(play_animation);
 }
