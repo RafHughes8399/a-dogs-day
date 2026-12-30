@@ -27,16 +27,27 @@ state::state* state_machine::state_machine::get_current_state(){
     if(current_ >= graph_.size()){ return nullptr; }
     return &graph_[current_].get_state();
 }
+// ask yourself this queston. should the state machine transition function make the call
+// the animation system ?. but how do we know it if is change or play, maybe the state can know. then that 
+// would centralise the animation stuff to the state machine instead of peppering it around the codebase
+
+// if it is handled by the on transition to / on transition from you can decide. that is a better shape
+// ok lets do that
+
+// it then requires an extension to the button state machine for hovering
+// on transition to should be responsible for firing it
+// that also solves the, how do i get back to the previous animation problem i suppose. 
+// it is dictated by the state machine 
+
+// the button system already does this, it just should be expanded to cover hover
 void state_machine::state_machine::transition(size_t entity, int transition,
     std::optional<size_t> payload){
     auto destination = destination_of(transition);
     if(not destination.has_value()){ return; }
-    // ? i think this should be renamed transition from right ? that makes more sense 
-    // ? since this is a cleanup call
+
     graph_[current_].get_state().transition_from(entity);
     current_ = destination.value();
-    // ? and the on_ naming is odd, implies event handle function but it is not na event handle 
-    // ? so should actually transition to 
+
     graph_[current_].get_state().transition_to(entity, payload);
 }
 void state_machine::state_machine::update(size_t entity, float delta){

@@ -1,5 +1,6 @@
 #include "config/config.h"
 #include "events_interface.h"
+#include <algorithm>
 #include <memory>
 #include "config/state_machine_config.h"
 #include "dog_events.h"
@@ -50,20 +51,10 @@ void systems::state_machine_system::on_interaction_finished(const events::intera
         return;
     }
     transition(event.get_interactee_id(), state_machine_config::player_disengaged);
-    // TODO extract the element checks to a button helper
-    if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
-        for(auto element : hud->get_elements()){
-            transition(element, state_machine_config::button_state_transitions::button_enabled);
-            
-        }
-    }
+    transition_buttons(event.get_interactee_id(), state_machine_config::button_state_transitions::button_enabled);
 }
 void systems::state_machine_system::on_interaction_started(const events::interaction_started& event){
-    if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
-        for(auto element : hud->get_elements()){
-            transition(element, state_machine_config::button_state_transitions::button_disabled);
-        }
-    }
+    transition_buttons(event.get_interactee_id(), state_machine_config::button_state_transitions::button_disabled);
 }
 void systems::state_machine_system::on_order_served(const events::order_served& event){
     transition(event.get_waiter_id(), dog_config::order_served);
@@ -77,7 +68,6 @@ void systems::state_machine_system::on_player_work_station(const events::player_
     transition(event.get_station_id(), state_machine_config::player_engaged);
 }
 
-// //fewfnio
 void systems::state_machine_system::on_started_path(const events::dog_started_path& event){
     transition(event.get_id(), dog_config::path_created);
 }
@@ -115,4 +105,13 @@ void systems::state_machine_system::update(float delta){
     for(auto& [entity, component] : component_managers::entity_state_machine_manager_){
         component.get_machine().update(entity, delta);
     }
+}
+
+
+void systems::state_machine_system::transition_buttons(size_t entity, size_t transition_id){
+    auto hud_cmp = component_managers::hud_manager_.get_component(entity);
+    if(not hud_cmp){return;}
+    std::for_each(hud_cmp->get_elements().begin(), hud_cmp->get_elements().end(), [this, transition_id] (auto& hud_element) -> void{
+        transition(hud_element, transition_id);
+    });
 }

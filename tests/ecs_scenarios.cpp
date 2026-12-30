@@ -472,7 +472,7 @@ SCENARIO("decorations, stations and food build their component sets", "[ecs][com
         }
 
         WHEN("a cooking station is built"){
-            auto cooking_station = static_cast<size_t>(GENERATE(range(static_cast<int>(entity_config::stove), static_cast<int>(entity_config::stations_size))));
+            auto cooking_station = static_cast<size_t>(GENERATE(values({static_cast<int>(entity_config::bush), static_cast<int>(entity_config::chopping_board), static_cast<int>(entity_config::espresso_station), static_cast<int>(entity_config::mini_fridge), static_cast<int>(entity_config::oven), static_cast<int>(entity_config::stove)})));
             auto station_id = game.create_cooking_station(cooking_station, spot);
 
             THEN("it carries the station component set plus recipes, a state machine and a hud"){

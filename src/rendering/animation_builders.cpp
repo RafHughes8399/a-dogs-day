@@ -144,5 +144,5 @@ std::vector<animation::animation> animation_builders::build_food_animations(floa
     };
 }
 animation::animation animation_builders::build_food_eaten_animation(float frame_width, float frame_height){
-    return {frame_width, frame_height, animation_config::eaten_row, animation_config::food_eaten_frames, animation_config::food_eaten_speed, false};
+    return {frame_width, frame_height, animation_config::being_eaten_row, animation_config::food_eaten_frames, animation_config::food_eaten_speed, false};
 }

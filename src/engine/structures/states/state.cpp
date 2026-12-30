@@ -11,6 +11,7 @@
 #include <string>
 #include "entity_states.hpp"
 #include "button_states.hpp"
+#include "food_states.hpp"
 #include "animation_events.h"
 // * ----------------- parent state implementation --------------------- * //
 size_t state::state::get_animation() const{
@@ -158,3 +159,17 @@ void button_states::disabled_state::transition_to(size_t entity, std::optional<s
     event_interface::queue_event(change_animation);
 }
 
+void state::food_state::update(size_t entity, float delta){
+    (void) entity;
+    (void) delta;
+    return;
+}
+
+void food_state::base::transition_from(size_t entity){
+    (void) entity;
+}
+
+void food_state::being_eaten::transition_to(size_t entity, std::optional<size_t> payload){
+    (void) payload;
+    // ! animation event
+}

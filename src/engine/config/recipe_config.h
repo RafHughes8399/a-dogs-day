@@ -6,11 +6,11 @@
 
 namespace recipe_config{
     inline const std::vector<size_t> stove_recipes = {
+        entity_config::foods::carbonara,
         entity_config::foods::cutlets,
+        entity_config::foods::escargot,
         entity_config::foods::haianese_chicken,
         entity_config::foods::risotto,
-        entity_config::foods::carbonara,
-        entity_config::foods::escargot,
     };
     inline const std::vector<size_t> oven_recipes = {
         entity_config::foods::bone_biscuits,
@@ -23,9 +23,9 @@ namespace recipe_config{
     };
     inline const std::vector<size_t> bush_recipes = {
         entity_config::foods::bird,
-        entity_config::foods::sausage_on_a_stick,
         entity_config::foods::lemongrass,
         entity_config::foods::pork_knuckles,
+        entity_config::foods::sausage_on_a_stick,
     };
     inline const std::vector<size_t> chopping_board_recipes = {
         entity_config::foods::charpoocherie_board,

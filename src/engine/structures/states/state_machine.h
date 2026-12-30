@@ -83,10 +83,11 @@ namespace state_machine{
     };
 }
 namespace state_machine_builders{
-    state_machine::state_machine build_player_state_machine();
-    state_machine::state_machine build_customer_state_machine();
-    state_machine::state_machine build_waiter_state_machine();
-    state_machine::state_machine build_cooking_station_state_machine();
     state_machine::state_machine build_button_state_machine(size_t button_action);
+    state_machine::state_machine build_cooking_station_state_machine();
+    state_machine::state_machine build_customer_state_machine();
+    state_machine::state_machine build_food_state_machine();
+    state_machine::state_machine build_player_state_machine();
+    state_machine::state_machine build_waiter_state_machine();
 }
 #endif

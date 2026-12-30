@@ -57,24 +57,37 @@ namespace state{
             void update(size_t entity, float delta) override;
         private: // * methods and fields
     };
+    class food_state : public state{
+        public: // * constuctors and op overloads
+            ~food_state() override = default;
+            food_state(size_t state_id, size_t animation)
+            :state(state_id, animation){}
+        public: // * methods
+            void update(size_t entity, float delta) override;
+        private: // * methods and fields      
+    };
 }
 namespace state_builders{
-    std::unique_ptr<state::state> build_player_idle_state();
-    std::unique_ptr<state::state> build_player_walking_state();
-    std::unique_ptr<state::state> build_player_interacting_state();
-
+    
+    std::unique_ptr<state::state> build_button_enabled_state(size_t action);
+    std::unique_ptr<state::state> build_button_disabled_state();
+    
+    std::unique_ptr<state::state> build_cook_station_active_state();
+    std::unique_ptr<state::state> build_cook_station_idle_state();
+    
     std::unique_ptr<state::state> build_customer_walking_state();
     std::unique_ptr<state::state> build_customer_sitting_state();
     std::unique_ptr<state::state> build_customer_eating_state();
+    
+    std::unique_ptr<state::state> build_food_base_state();
+    std::unique_ptr<state::state> build_food_being_eaten_state();
 
+    std::unique_ptr<state::state> build_player_idle_state();
+    std::unique_ptr<state::state> build_player_walking_state();
+    std::unique_ptr<state::state> build_player_interacting_state();
+    
     std::unique_ptr<state::state> build_waiter_stationary_state();
     std::unique_ptr<state::state> build_waiter_idle_state();
     std::unique_ptr<state::state> build_waiter_carrying_state();
-
-    std::unique_ptr<state::state> build_cook_station_idle_state();
-    std::unique_ptr<state::state> build_cook_station_active_state();
-
-    std::unique_ptr<state::state> build_button_enabled_state(size_t action);
-    std::unique_ptr<state::state> build_button_disabled_state();
 }
 #endif

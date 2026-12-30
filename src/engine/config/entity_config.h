@@ -3,6 +3,7 @@
 
 #include "animation_config.h"
 #include "cafe_config.h"
+#include "config/cafe_config.h"
 #include "raylib.h"
 #include "raymath.h"
 
@@ -28,8 +29,8 @@ namespace entity_config{
         peg,
         saba,
         schnitzel_von_krum,
-        sookie,
         snoopette,
+        sookie,
         sprinkle,
         tex,
         zadie,
@@ -51,37 +52,70 @@ namespace entity_config{
         waiters_size
     };
     enum stations{
-        dining_table = 0,
-        tiled_table,
-        test_table,
-        tiled_table_orange,
-        tiled_table_red,
-        tiled_table_green,
-        tiled_table_blue,
-        schmoov_red_table,
-        schmoov_green_table,
-        schmoov_cream_table,
-        schmoov_yellow_table,
-        schmoov_brown_table,
-        schmoov_pink_table,
-        steel_food_counter,
-        wooden_food_counter,
-        stove,
-        oven,
+        bush = 0,
+        chopping_board,
+        dining_table,
         espresso_station,
         mini_fridge,
-        bush,
-        chopping_board,
+        oven,
+        schmoov_brown_table,
+        schmoov_cream_table,
+        schmoov_green_table,
+        schmoov_pink_table,
+        schmoov_red_table,
+        schmoov_yellow_table,
+        steel_food_counter,
+        stove,
+        test_table,
+        tiled_table,
+        tiled_table_blue,
+        tiled_table_green,
+        tiled_table_orange,
+        tiled_table_red,
+        wooden_food_counter,
         stations_size
     };
     inline bool is_table_station(size_t station){
-        return station >= dining_table and station <= schmoov_pink_table;
+        switch(station){
+            case dining_table:
+            case schmoov_brown_table:
+            case schmoov_cream_table:
+            case schmoov_green_table:
+            case schmoov_pink_table:
+            case schmoov_red_table:
+            case schmoov_yellow_table:
+            case test_table:
+            case tiled_table:
+            case tiled_table_blue:
+            case tiled_table_green:
+            case tiled_table_orange:
+            case tiled_table_red:
+                return true;
+            default:
+                return false;
+        }
     }
     inline bool is_counter_station(size_t station){
-        return station == steel_food_counter or station == wooden_food_counter;
+        switch(station){
+            case steel_food_counter:
+            case wooden_food_counter:
+                return true;
+            default:
+                return false;
+        }
     }
     inline bool is_cooking_station(size_t station){
-        return station >= stove and station < stations_size;
+        switch(station){
+            case bush:
+            case chopping_board:
+            case espresso_station:
+            case mini_fridge:
+            case oven:
+            case stove:
+                return true;
+            default:
+                return false;
+        }
     }
     enum foods{
         bird = 0,
@@ -93,22 +127,22 @@ namespace entity_config{
         carbonara,
         charpoocherie_board,
         cutlets,
-        espresso,
         escargot,
+        espresso,
         fish_and_a_ricecake,
         haianese_chicken,
         lasagna,
         lemongrass,
-        pork_knuckles,
         pandoro,
+        pork_knuckles,
         prozac,
         pup_cup,
         puppardelle_ragu,
         risotto,
-        tiger_pie,
         sandvich,
         sausage_on_a_stick,
         shishamo,
+        tiger_pie,
         foods_size
     };
     enum decorations{
@@ -132,21 +166,21 @@ namespace entity_config{
         gargoyle,
         george_arr_arr_martin,
         husky_choir,
+        koi_pond,
         lady_and_the_tramp,
         le_poisson_steve,
-        koi_pond,
         monsterra,
         pavlov,
-        polish_cow,
-        poker_table,
         pisa_dogs,
+        poker_table,
+        polish_cow,
         remy_skating,
         straw_cerberus,
         the_bone_throne,
         the_pawdcast,
         thinking_cat_statue,
         this_is_fine_dog,
-        tony_and_joe, 
+        tony_and_joe,
         decorations_size
     };
     enum item_categories{
@@ -317,6 +351,8 @@ namespace entity_config{
 
     // TODO (06 / 09 / 26) placeholder splits - advancing widths sum to the matching
     // across width, but the proportions are guesses pending the part art
+    inline const float placeholder_x = level_config::edge_weight;
+    inline const float placeholder_y = level_config::edge_weight;
     inline const Vector2 khiri_head_frame = {30.0f, 48.0f};
     inline const Vector2 khiri_face_frame = {level_config::edge_weight * 0.35f, level_config::edge_weight * 0.30f};
     inline const Vector2 khiri_body_frame = {87.0f, 48.0f};
@@ -363,55 +399,54 @@ namespace entity_config{
 
     
     inline const Vector2 test_decoration_frame = {40.0f, level_config::edge_weight * 1.5f};  // TODO update values (25 / 8 / 26)
+    inline const Vector2 bone_temple_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 bottlebrush_tree_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 brother_may_i_have_some_oats_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 cherry_tomatoes_frame = {placeholder_x, placeholder_y};
     inline const Vector2 conversation_pit_frame = {level_config::edge_weight * 3.625f, level_config::edge_weight *  3.84375f};
-    inline const Vector2 gargoyle_decoration_frame = {40.0f, level_config::edge_weight * 1.5f};
-    inline const Vector2 pavlov_frame = {level_config::edge_weight * 1.5f, level_config::edge_weight * 2.75f}; // TODO update values (24/08/26)
-    inline const Vector2 polish_cow_frame = {level_config::edge_weight * 2.03125f, level_config::edge_weight * 2.34375f};
-    inline const Vector2 poker_table_frame = {level_config::edge_weight * 5, level_config::edge_weight * 3}; // TODO update values (24/08/26)
+    inline const Vector2 daft_pug_frame = {244.0f, 190.0f};
+    inline const Vector2 dog_balloons_frame = {placeholder_x, placeholder_y};
     inline const Vector2 dog_painting_frame = {level_config::edge_weight * 2, level_config::edge_weight * 2.25f}; // TODO update values (24/08/26)
-    inline const Vector2 frangipani_frame = {level_config::edge_weight *  1.96875f, level_config::edge_weight * 2.625f}; // TODO update values once exported
-    inline const Vector2 ficus_lytra_frame = {level_config::edge_weight * 1.125f, level_config::edge_weight * 2.625f};
     inline const Vector2 gromit_plane_frame = {40.0f, level_config::edge_weight * 1.5f};
     inline const Vector2 javier_ceo_frame = {40.0f, level_config::edge_weight * 1.5f};
     inline const Vector2 sam_and_max_frame = {40.0f, level_config::edge_weight * 1.5f};
-    inline const Vector2 daft_pug_frame = {244.0f, 190.0f};
+    inline const Vector2 doggie_bags_frame = {placeholder_x, placeholder_y};
     inline const Vector2 table_frame = {station_width, station_height};
-    inline const Vector2 dining_table_frame = {station_width, station_height};
-    inline const Vector2 tiled_table_frame = {station_width, station_height};
+    inline const Vector2 bush_frame = {station_width, station_height};
+    inline const Vector2 chopping_board_frame = {station_width, station_height};
 
     inline const Vector2 food_counter_frame = {station_width, station_height};
     inline const Vector2 dishwasher_frame = {station_width, station_height};
-    inline const Vector2 stove_frame = {station_width, station_height};
-    inline const Vector2 oven_frame = {station_width, station_height};
+    inline const Vector2 dining_table_frame = {station_width, station_height};
     inline const Vector2 espresso_station_frame = {station_width, station_height};
     inline const Vector2 mini_fridge_frame = {station_width, station_height};
-    inline const Vector2 bush_frame = {station_width, station_height};
-    inline const Vector2 chopping_board_frame = {station_width, station_height};
+    inline const Vector2 oven_frame = {station_width, station_height};
+    inline const Vector2 schmoov_brown_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_cream_table_frame = {placeholder_x, placeholder_y};
 
     // food is a small one-tile entity; it reuses the test_decoration texture for now.
     inline const Vector2 test_food_frame = {level_config::edge_weight, level_config::edge_weight};
     inline const Vector2 food_frame = {food_frame_size, food_frame_size};
 
-    inline const float placeholder_x = level_config::edge_weight;
-    inline const float placeholder_y = level_config::edge_weight;
-    inline const Vector2 bone_temple_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 bottlebrush_tree_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 brother_may_i_have_some_oats_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 cherry_tomatoes_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 dog_balloons_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 doggie_bags_frame = {placeholder_x, placeholder_y};
+
     inline const Vector2 eldritch_mushrooms_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 ficus_lytra_frame = {level_config::edge_weight * 1.125f, level_config::edge_weight * 2.625f};
     inline const Vector2 fire_hydrant_a_frame = {placeholder_x, placeholder_y};
     inline const Vector2 fire_hydrant_b_frame = {placeholder_x, placeholder_y};
     inline const Vector2 fire_hydrant_c_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 frangipani_frame = {level_config::edge_weight *  1.96875f, level_config::edge_weight * 2.625f}; // TODO update values once exported
     inline const Vector2 galahs_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 gargoyle_decoration_frame = {40.0f, level_config::edge_weight * 1.5f};
     inline const Vector2 george_arr_arr_martin_frame = {placeholder_x, placeholder_y};
     inline const Vector2 husky_choir_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 koi_pond_frame = {placeholder_x, placeholder_y};
     inline const Vector2 lady_and_the_tramp_frame = {placeholder_x, placeholder_y};
     inline const Vector2 le_poisson_steve_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 koi_pond_frame = {placeholder_x, placeholder_y};
     inline const Vector2 monsterra_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 pavlov_frame = {level_config::edge_weight * 1.5f, level_config::edge_weight * 2.75f}; // TODO update values (24/08/26)
     inline const Vector2 pisa_dogs_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 poker_table_frame = {level_config::edge_weight * 5, level_config::edge_weight * 3}; // TODO update values (24/08/26)
+    inline const Vector2 polish_cow_frame = {level_config::edge_weight * 2.03125f, level_config::edge_weight * 2.34375f};
     inline const Vector2 remy_skating_frame = {placeholder_x, placeholder_y};
     inline const Vector2 straw_cerberus_frame = {placeholder_x, placeholder_y};
     inline const Vector2 the_bone_throne_frame = {placeholder_x, placeholder_y};
@@ -419,13 +454,13 @@ namespace entity_config{
     inline const Vector2 thinking_cat_statue_frame = {placeholder_x, placeholder_y};
     inline const Vector2 this_is_fine_dog_frame = {placeholder_x, placeholder_y};
     inline const Vector2 tony_and_joe_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 schmoov_red_table_frame = {placeholder_x, placeholder_y};
     inline const Vector2 schmoov_green_table_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 schmoov_cream_table_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 schmoov_yellow_table_frame = {placeholder_x, placeholder_y};
-    inline const Vector2 schmoov_brown_table_frame = {placeholder_x, placeholder_y};
     inline const Vector2 schmoov_pink_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_red_table_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 schmoov_yellow_table_frame = {placeholder_x, placeholder_y};
     inline const Vector2 steel_food_counter_frame = {placeholder_x, placeholder_y};
+    inline const Vector2 stove_frame = {station_width, station_height};
+    inline const Vector2 tiled_table_frame = {station_width, station_height};
 
     inline const Vector2 station_slot_left  = Vector2Zero();
     inline const Vector2 station_slot_right = Vector2Zero();

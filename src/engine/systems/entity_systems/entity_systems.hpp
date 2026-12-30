@@ -196,8 +196,9 @@ namespace systems{
                 event_interface::subscribe<events::button_enabled>(button_enabled_handler_);
                 event_interface::subscribe<events::create_hud_element>(created_hud_element_handler_);
             }
-        private: // * methods and fields
-
+        private: // * methods
+            void transition_buttons(size_t entity, size_t transition);
+        private: // * fields
             // * handlers *
             events::event_handler<events::customer_dog_left> customer_left_handler_;
             events::event_handler<events::customer_finished_meal> finished_meal_handler_;

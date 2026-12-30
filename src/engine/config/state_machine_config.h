@@ -24,5 +24,14 @@ namespace state_machine_config{
         button_enabled = events::ids::button_enabled_id,
         button_disabled = events::ids::button_disabled_id
     };
+
+    enum food_states{
+        base = 0,
+        being_eaten,
+        food_states_size
+    };
+    enum food_state_transitions{
+        started_eating = events::ids::order_served_id,
+    };
 }
 #endif
