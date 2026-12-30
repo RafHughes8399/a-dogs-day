@@ -15,6 +15,7 @@
 #include "button_states.hpp"
 #include "food_states.hpp"
 #include "animation_events.h"
+#include "hud_systems/hud_systems.hpp"
 // * ----------------- parent state implementation --------------------- * //
 size_t state::state::get_animation() const{
     return animation_;
@@ -151,7 +152,7 @@ void button_states::disabled_state::transition_to(size_t entity, std::optional<s
     // figure out exactly the mechanics before we go ahead and implement
     // * transitioning to this state means unregsitering the clickable and hoverable components
     component_helpers::unregister_hud_clickable_component(entity);
-    component_helpers::unregister_hud_hoverable_component(entity);
+    hud_systems::hover_system::get_instance().unregister_hover_component(entity);
     // * and change the animation
     auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(entity);
     if(not hud_renderable_cmp) {return;}

@@ -207,6 +207,7 @@ namespace hud_systems{
         void hover(size_t id);
         void on_removed_hud_element(const events::remove_hud_element& event);
         void unhover();
+        void unregister_hover_component(size_t entity);
         private: // * constructor
             hover_system()
             : remove_hud_element_handler_([this](const events::remove_hud_element& event) -> void {on_removed_hud_element(event);}){

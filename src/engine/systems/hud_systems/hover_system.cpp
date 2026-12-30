@@ -8,7 +8,7 @@
 #include "config/game_config.h"
 #include "hud_systems.hpp"
 #include <memory>
-
+#include "component_helpers.hpp"
 void hud_systems::hover_system::hover(size_t id){
     if(static_cast<int>(id) == hovered_element_id_){ return; }
     if(hovered_element_id_ != game_config::empty_entity){
@@ -43,3 +43,9 @@ void hud_systems::hover_system::unhover(){
 }
 
 // i think we would need an hover unregsiter cleanup kind of thing
+void hud_systems::hover_system::unregister_hover_component(size_t entity){
+    if(hovered_element_id_ != game_config::empty_entity and static_cast<size_t>(hovered_element_id_) == entity){
+        unhover();
+    }
+    component_helpers::unregister_hud_hoverable_component(entity);
+}
