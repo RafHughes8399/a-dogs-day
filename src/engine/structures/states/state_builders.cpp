@@ -12,7 +12,9 @@ std::unique_ptr<state::state> state_builders::build_button_enabled_state(size_t 
 std::unique_ptr<state::state> state_builders::build_button_disabled_state(){
     return std::make_unique<button_states::disabled_state>();
 }
-
+std::unique_ptr<state::state> state_builders::build_button_hover_state(){
+    return std::make_unique<button_states::hover_state>();
+}
 std::unique_ptr<state::state> state_builders::build_cook_station_idle_state(){
     return std::make_unique<entity_states::idle_state>(state_machine_config::station_idle, animation_config::station::idle,
         interaction_config::empty_interactor);

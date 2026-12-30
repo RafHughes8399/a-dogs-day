@@ -127,6 +127,7 @@ void button_states::enabled_state::transition_to(size_t entity, std::optional<si
     (void) payload;
     // figure out exactly the mecanics of this before we go ahead and implement
     // * transitioning to this state means registering the components agian if they do not exist
+    // * i think these should call the hoverable system to clean it up in case it is being hovered 
     if(not component_managers::hud_hoverable_manager_.get_component(entity)){
         component_helpers::add_hud_hoverable_component(entity, hud_config::button_hover_scale);
     }
@@ -152,6 +153,16 @@ void button_states::disabled_state::transition_to(size_t entity, std::optional<s
     component_helpers::unregister_hud_clickable_component(entity);
     component_helpers::unregister_hud_hoverable_component(entity);
     // * and change the animation
+    auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(entity);
+    if(not hud_renderable_cmp) {return;}
+    auto sprite_part = hud_renderable_cmp->get_body(0); // TODO clean up magic number, i know its zero but there should be a cleaner way. but that's not so necessary right now
+                                                                    // maybe a config setup can specify the indices  for each ty 
+    auto sprite_ptr = sprite_part->get_sprite_ptr();
+    std::unique_ptr<events::event> change_animation = std::make_unique<events::change_animation>(entity, animation_, sprite_ptr);
+    event_interface::queue_event(change_animation);
+}
+
+void button_states::hover_state::transition_to(size_t entity, std::optional<size_t> payload){
     auto hud_renderable_cmp = component_managers::hud_renderable_manager_.get_component(entity);
     if(not hud_renderable_cmp) {return;}
     auto sprite_part = hud_renderable_cmp->get_body(0); // TODO clean up magic number, i know its zero but there should be a cleaner way. but that's not so necessary right now

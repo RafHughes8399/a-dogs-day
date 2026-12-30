@@ -127,10 +127,20 @@ the animation is 4 frames, play is not repeated. once played it stops on the emp
 - we should change it slightly, the waiter should food drop on the table and then 
 cust table system should emit order served in response to the check, then the state machine  system can handle both indepedently
 
+enabled - on hover -> hovered 
+hovered - on hover -> enable
+hovered - on disable -> disable 
+the same event triggers the transition, the difference is the src and dst state 
 
+and hten the hover system cleanup
 
+state machien needs to listen to hover hud entity. it could handle the anim transition for prev and for new
+
+then give the hover system a wrapper for unadding componetns 
 - extend the button state machine to have the hover state 
 - define the transition to and from behaviours for the food state machine adn new button hover
+
+last piece is those hovering system warpper for the unregistering
 ## and for food art
 - you know how to do sandwiches, so lets do jambon beurre and bunnings snag
 - and pandoro too because its simple

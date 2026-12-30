@@ -133,6 +133,7 @@ namespace systems{
                 event_interface::unsubscribe<events::customer_dog_left>(customer_left_handler_);
                 event_interface::unsubscribe<events::button_disabled>(button_disabled_handler_);
                 event_interface::unsubscribe<events::button_enabled>(button_enabled_handler_);
+                event_interface::unsubscribe<events::button_hover>(button_hover_handler_);
                 event_interface::unsubscribe<events::create_hud_element>(created_hud_element_handler_);
             }
             state_machine_system(const state_machine_system& other) = delete;
@@ -145,6 +146,7 @@ namespace systems{
             }
             void on_button_disabled(const events::button_disabled& event);
             void on_button_enabled(const events::button_enabled& event);
+            void on_button_hover(const events::button_hover& event);
             void on_collected_food(const events::waiter_collected_food& event);
             void on_completed_path(const events::dog_completed_path& event);
             void on_created_hud_element(const events::create_hud_element& event);
@@ -181,6 +183,7 @@ namespace systems{
             collected_food_handler_([this](const events::waiter_collected_food& event) -> void {on_collected_food(event);}),
             button_disabled_handler_([this](const events::button_disabled& event) -> void {on_button_disabled(event);}),
             button_enabled_handler_([this](const events::button_enabled& event) -> void {on_button_enabled(event);}),
+            button_hover_handler_([this](const events::button_hover& event) -> void {on_button_hover(event);}),
             created_hud_element_handler_([this](const events::create_hud_element& event) -> void {on_created_hud_element(event);}){
                 event_interface::subscribe<events::dog_started_path>(started_path_handler_);
                 event_interface::subscribe<events::dog_completed_path>(completed_path_handler_);
@@ -194,6 +197,7 @@ namespace systems{
                 event_interface::subscribe<events::customer_dog_left>(customer_left_handler_);
                 event_interface::subscribe<events::button_disabled>(button_disabled_handler_);
                 event_interface::subscribe<events::button_enabled>(button_enabled_handler_);
+                event_interface::subscribe<events::button_hover>(button_hover_handler_);
                 event_interface::subscribe<events::create_hud_element>(created_hud_element_handler_);
             }
         private: // * methods
@@ -212,6 +216,7 @@ namespace systems{
             events::event_handler<events::waiter_collected_food> collected_food_handler_;
             events::event_handler<events::button_disabled> button_disabled_handler_;
             events::event_handler<events::button_enabled> button_enabled_handler_;
+            events::event_handler<events::button_hover> button_hover_handler_;
             events::event_handler<events::create_hud_element> created_hud_element_handler_;
     };
 

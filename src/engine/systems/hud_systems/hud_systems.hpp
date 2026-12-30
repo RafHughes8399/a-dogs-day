@@ -7,6 +7,7 @@
 #include "component.h"
 #include "component_managers.hpp"
 #include "config/config.h"
+#include "button_events.hpp"
 #include "event_core.h"
 #include "events.h"
 #include "events_interface.h"
@@ -29,7 +30,7 @@ namespace hud_systems{
             event_interface::unsubscribe<events::move_entity>(move_entity_handler_);
             event_interface::unsubscribe<events::camera_moved>(camera_moved_handler_);
             event_interface::unsubscribe<events::cursor_moved>(cursor_moved_handler_);
-            event_interface::unsubscribe<events::hover_hud_entity>(hover_hud_entity_handler_);
+            event_interface::unsubscribe<events::button_hover>(button_hover_handler_);
         }
         hud_spatial_system(const hud_spatial_system& other) = delete;
         hud_spatial_system(hud_spatial_system&& other) = delete;
@@ -45,7 +46,7 @@ namespace hud_systems{
         void on_camera_moved(const events::camera_moved& event);
         void on_created_hud_element(const events::create_hud_element& event);
         void on_cursor_moved(const events::cursor_moved& event);
-        void on_hover_hud_entity(const events::hover_hud_entity& event);
+        void on_button_hover(const events::button_hover& event);
         void on_moved_entity(const events::move_entity& event);
         void on_removed_hud_element(const events::remove_hud_element& event);
         void refresh_hover();
@@ -60,7 +61,7 @@ namespace hud_systems{
           camera_moved_handler_([this](const events::camera_moved& event) -> void {on_camera_moved(event);}),
           create_hud_element_handler_([this](const events::create_hud_element& event) -> void {on_created_hud_element(event);}),
           cursor_moved_handler_([this](const events::cursor_moved& event) -> void {on_cursor_moved(event);}),
-          hover_hud_entity_handler_([this](const events::hover_hud_entity& event) -> void {on_hover_hud_entity(event);}),
+          button_hover_handler_([this](const events::button_hover& event) -> void {on_button_hover(event);}),
           move_entity_handler_([this](const events::move_entity& event) -> void {on_moved_entity(event);}),
           remove_hud_element_handler_([this](const events::remove_hud_element& event) -> void {on_removed_hud_element(event);}){
             event_interface::subscribe<events::create_hud_element>(create_hud_element_handler_);
@@ -68,7 +69,7 @@ namespace hud_systems{
             event_interface::subscribe<events::move_entity>(move_entity_handler_);
             event_interface::subscribe<events::camera_moved>(camera_moved_handler_);
             event_interface::subscribe<events::cursor_moved>(cursor_moved_handler_);
-            event_interface::subscribe<events::hover_hud_entity>(hover_hud_entity_handler_);
+            event_interface::subscribe<events::button_hover>(button_hover_handler_);
         }
     private: // * methods and fields
         bool is_hoverable_element(size_t element_id);
@@ -81,7 +82,7 @@ namespace hud_systems{
         events::event_handler<events::camera_moved> camera_moved_handler_;
         events::event_handler<events::create_hud_element> create_hud_element_handler_;
         events::event_handler<events::cursor_moved> cursor_moved_handler_;
-        events::event_handler<events::hover_hud_entity> hover_hud_entity_handler_;
+        events::event_handler<events::button_hover> button_hover_handler_;
         events::event_handler<events::move_entity> move_entity_handler_;
         events::event_handler<events::remove_hud_element> remove_hud_element_handler_;
     };
@@ -94,7 +95,7 @@ namespace hud_systems{
             return instance;
         }
         ~hud_rendering_system(){
-            event_interface::unsubscribe<events::hover_hud_entity>(hover_handler_);
+            event_interface::unsubscribe<events::button_hover>(hover_handler_);
         }
         hud_rendering_system(const hud_rendering_system& other) = delete;
         hud_rendering_system(hud_rendering_system&& other) = delete;
@@ -102,17 +103,17 @@ namespace hud_systems{
         hud_rendering_system& operator=(const hud_rendering_system& other) = delete;
         hud_rendering_system& operator=(hud_rendering_system&& other) = delete;
     public: // * methods
-        void on_hover_event(const events::hover_hud_entity& event);
+        void on_hover_event(const events::button_hover& event);
         void render(int frame);
     private: // * constructor
             hud_rendering_system()
-            : hover_handler_([this](const events::hover_hud_entity& event) -> void {on_hover_event(event);}){
-                event_interface::subscribe<events::hover_hud_entity>(hover_handler_);
+            : hover_handler_([this](const events::button_hover& event) -> void {on_hover_event(event);}){
+                event_interface::subscribe<events::button_hover>(hover_handler_);
             }
     private: // * methods and fields
 
             // * handlers *
-            events::event_handler<events::hover_hud_entity> hover_handler_;
+            events::event_handler<events::button_hover> hover_handler_;
     };
     class click_system {
     public: // * constructor and op overloads

@@ -1,4 +1,5 @@
 #include "config/config.h"
+#include "config/game_config.h"
 #include "events_interface.h"
 #include <algorithm>
 #include <memory>
@@ -16,6 +17,19 @@ void systems::state_machine_system::on_button_disabled(const events::button_disa
 }
 void systems::state_machine_system::on_button_enabled(const events::button_enabled& event){
     transition(event.get_button_id(), state_machine_config::button_state_transitions::button_enabled);
+}
+void systems::state_machine_system::on_button_hover(const events::button_hover& event){
+    int unhover_button = event.get_unhovered_button_id();
+    int hover_button = event.get_hovered_button_id();
+    
+    // current hover transition it to hover
+    if(hover_button != game_config::empty_entity){
+        transition(static_cast<size_t>(hover_button), event.get_static_type());
+    }
+    if(unhover_button != game_config::empty_entity){
+        transition(static_cast<size_t>(unhover_button), event.get_static_type());
+    }
+    return;  
 }
 void systems::state_machine_system::on_collected_food(const events::waiter_collected_food& event){
     transition(event.get_waiter_id(), dog_config::food_collected, event.get_food_id());

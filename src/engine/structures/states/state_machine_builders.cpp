@@ -2,14 +2,19 @@
 #include "config/state_machine_config.h"
 #include "state.h"
 #include "state_machine.h"
+#include "states/button_states.hpp"
 
 state_machine::state_machine state_machine_builders::build_button_state_machine(size_t button_action){
     state_machine::graph state_graph;
-    state_graph.push_back(state_machine::node(state_builders::build_button_enabled_state(button_action), {
-            state_machine::edge(state_machine_config::button_disabled, state_machine_config::disabled)}));
     state_graph.push_back(state_machine::node(state_builders::build_button_disabled_state(), {
             state_machine::edge(state_machine_config::button_enabled, state_machine_config::enabled)}));
-
+    state_graph.push_back(state_machine::node(state_builders::build_button_enabled_state(button_action), {
+            state_machine::edge(state_machine_config::button_disabled, state_machine_config::disabled),
+            state_machine::edge(state_machine_config::button_state_transitions::button_hover, state_machine_config::button_states::hover)}));
+    state_graph.push_back(state_machine::node(state_builders::build_button_hover_state(), {
+        state_machine::edge(state_machine_config::button_state_transitions::button_hover, state_machine_config::button_states::enabled),
+        state_machine::edge(state_machine_config::button_state_transitions::button_disabled, state_machine_config::button_states::disabled),
+    }));
     return state_machine::state_machine(std::move(state_graph), state_machine_config::enabled);
 }
 state_machine::state_machine state_machine_builders::build_cooking_station_state_machine(){

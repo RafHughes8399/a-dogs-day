@@ -5,7 +5,17 @@
 #include "config/type_config.h"
 #include "state.h"
 namespace button_states{
+    class disabled_state : public state::button_state{
+            public : // * constructor and op overloads
+            ~disabled_state() override = default;
+            disabled_state()
+            :button_state(state_machine_config::disabled, animation_config::greyscale_row){}
+            
+            public : // * methods
+            void transition_to(size_t entity, std::optional<size_t> payload) override;
+        private : // * fields
 
+    };
     class enabled_state : public state::button_state{
         public : // * constructor and op overloads
             ~enabled_state() override = default;
@@ -16,19 +26,19 @@ namespace button_states{
             void transition_to(size_t entity, std::optional<size_t> payload) override;
             private : // * fields
                 size_t button_action_;
-                type_config::click_payload click_payload_;
+                type_config::click_payload click_payload_;  
+    };
+    class hover_state : public state::button_state{
+        public : // * constructor and op overloads
+            ~hover_state() override = default;
+            hover_state()
+            :button_state(state_machine_config::hover, animation_config::hover_row){}
             
-        };
-        class disabled_state : public state::button_state{
-            public : // * constructor and op overloads
-            ~disabled_state() override = default;
-            disabled_state()
-            :button_state(state_machine_config::disabled, animation_config::greyscale_row){}
-            
-            public : // * methods
+        public : // * methods
+            // ! consider the case where you are hovering over a button and then an entity interactions with the station, what happens
+            // TODO test this case
             void transition_to(size_t entity, std::optional<size_t> payload) override;
         private : // * fields
-
     };
 }
 #endif

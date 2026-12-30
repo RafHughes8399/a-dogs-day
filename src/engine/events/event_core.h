@@ -32,6 +32,7 @@ namespace events{
 		animation_finished_id = 1,
 		button_disabled_id,
 		button_enabled_id,
+		button_hover_id,
 		camera_moved_id,
 		cancel_paths_to_id,
 		change_animation_id,

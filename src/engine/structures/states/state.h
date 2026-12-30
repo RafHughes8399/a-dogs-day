@@ -71,6 +71,7 @@ namespace state_builders{
     
     std::unique_ptr<state::state> build_button_enabled_state(size_t action);
     std::unique_ptr<state::state> build_button_disabled_state();
+    std::unique_ptr<state::state> build_button_hover_state();
     
     std::unique_ptr<state::state> build_cook_station_active_state();
     std::unique_ptr<state::state> build_cook_station_idle_state();
