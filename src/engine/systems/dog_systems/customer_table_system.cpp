@@ -30,6 +30,12 @@ bool dbs::customer_table_system::customer_on_footpath(size_t customer){
         level_config::footpath_width, level_config::footpath_height};
     return CheckCollisionPointRec(position->get_position(), footpath);
 }
+bool dbs::customer_table_system::find_table(size_t table_id){
+    auto it = std::find_if(tables_.begin(), tables_.end(), [table_id](const auto& table) -> bool {
+        return table.id() == table_id;
+    });
+    return it != tables_.end();
+}
 bool dbs::customer_table_system::free_tables(){
     return pick_table() != game_config::empty_entity;
 }
@@ -110,10 +116,18 @@ void dbs::customer_table_system::on_customer_finished_meal(const events::custome
     send_customer_to_exit(customer);
     release_table_of(customer);
 }
-void dbs::customer_table_system::on_order_served(const events::order_served& event){
-    auto customer = customer_at(event.get_table_id());
+void dbs::customer_table_system::on_food_placed(const events::food_placed& event){
+    if(not find_table(event.get_station_id())){ return;}
+    auto customer = customer_at(event.get_station_id());
     if(not customer.has_value()){ return; }
-    systems::state_machine_system::get_instance().transition(customer.value(), dog_config::order_served);
+    // * emit the on order served. the waiter state change already happens from on_food_placed.
+    // * this needs to handle the food and the customer transitions
+    auto storage_cmp = component_managers::entity_food_storage_manager_.get_component(event.get_station_id());
+    if(not storage_cmp) {return;}
+    // * by this stage, the food should be on the table. it was placed in the frame prior since this is an event reaction to the interaction behaviour
+    auto food_entity_id = storage_cmp->head_entity();
+    std::unique_ptr<events::event> order_served = std::make_unique<events::order_served>(customer.value(), food_entity_id, event.get_station_id());
+    event_interface::queue_event(order_served);
 }
 void dbs::customer_table_system::on_table_created(const events::table_created& event){
     register_table(event.get_id());

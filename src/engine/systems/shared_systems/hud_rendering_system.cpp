@@ -5,9 +5,9 @@
 #include "system.h"
 #include "component_managers.hpp"
 
-void hud_systems::hud_rendering_system::on_hover_event(const events::hover_hud_entity& event){
-    auto previous = event.get_previous_hovered();
-    auto current = event.get_current_hovered();
+void hud_systems::hud_rendering_system::on_hover_event(const events::button_hover& event){
+    auto previous = event.get_unhovered_button_id();
+    auto current = event.get_hovered_button_id();
     if(previous != game_config::empty_entity){
         auto* previous_renderable = component_managers::hud_renderable_manager_.get_component(static_cast<size_t>(previous));
         if(previous_renderable != nullptr){

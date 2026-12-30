@@ -73,16 +73,16 @@ void hud_systems::hud_spatial_system::on_cursor_moved(const events::cursor_moved
     refresh_hover();
 }
 
-void hud_systems::hud_spatial_system::on_hover_hud_entity(const events::hover_hud_entity& event){
+void hud_systems::hud_spatial_system::on_button_hover(const events::button_hover& event){
     // update the position of the new entity
     // reset the position of the old entity
-    auto prev_entity_position = component_managers::hud_positional_manager_.get_component(static_cast<size_t>(event.get_previous_hovered()));
+    auto prev_entity_position = component_managers::hud_positional_manager_.get_component(static_cast<size_t>(event.get_unhovered_button_id()));
     if(prev_entity_position){
-        prev_entity_position->set_position(event.get_previous_hovered_position());
+        prev_entity_position->set_position(event.get_previous_hover_position());
     }
 
-    auto new_entity_position_cmp = component_managers::hud_positional_manager_.get_component(static_cast<size_t>(event.get_current_hovered()));
-    auto hitbox_cmp = component_managers::hud_collision_manager_.get_component(static_cast<size_t>(event.get_current_hovered()));
+    auto new_entity_position_cmp = component_managers::hud_positional_manager_.get_component(static_cast<size_t>(event.get_hovered_button_id()));
+    auto hitbox_cmp = component_managers::hud_collision_manager_.get_component(static_cast<size_t>(event.get_hovered_button_id()));
     if(not new_entity_position_cmp or not hitbox_cmp){
         return;
     }

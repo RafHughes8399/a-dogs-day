@@ -27,11 +27,33 @@ namespace factories{
         private: // * constructor
             dog_factory()
             :customer_builders_({
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_bottomley_potts(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_butch(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_hairy_maclary(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_ivy(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_jacques(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_minnie(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_molly(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_muffin_mclay(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_peg(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_saba(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_schnitzel_von_krum(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_snoopette(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_sookie(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_sprinkle(id, position);},
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_tex(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_zadie(id, position);},
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_garfield(id, position);}
             }), waiter_builders_({
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_belle(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_boris(id, position);},
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_gianluca(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_gianmarco(id, position);},
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_lionel(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_maxine(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_rox(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_ruby(id, position);}
+                
             }), customer_destination_positions_({
                 Vector2{level_config::edge_weight,
                     level_config::footpath_y + level_config::footpath_height - level_config::edge_weight},
@@ -61,21 +83,6 @@ namespace factories{
             // * and the value at the index is the number that dog left and the function to build that dog
             std::vector<size_t> customer_dogs_;
     };
-
-    // TODO 25 / 8 : table building within the station factory
-    // ? need to better understand how stations would be built. is differetn to dogs as it is not a random selection
-    // ? but rather derived from an item that the player would place down, so it would also need to specify the sprite
-    // ? we could setup another enum and builder structure, that could work, to keep the general shape 
-    // * so the call order would look soemthing build specific table takes in a position and id, and then calls build table which
-    // * takes the id, the position and the builder, maybe build station is not needed
-    // * the item would have an id that for the individual item and that for the decoration / station
-    // * then that id would be used to obtain the builder and then build ? 
-
-    // * so like say dining_table has an id of 2 in the config 
-    // * then when a dining_table item is selected, it carries the id 2
-    // * which the factory then takes and does a builder_[2] lookup
-
-    // * similar logic to the ecustomer dogs, but just not randomised
     class station_factory{
         public: // * constructor and op overloads
             static station_factory& get_instance(){
@@ -92,20 +99,27 @@ namespace factories{
         private: // * constructor
             station_factory()
             :station_builders_({
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_dining_table(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_test_table(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_orange(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_red(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_green(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_blue(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_wooden_food_counter(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_stove(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_oven(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_espresso_station(id, position);},
-                [](size_t id, Vector2 position) -> void {ecs_entities::build_mini_fridge(id, position);},
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_bush(id, position);},
                 [](size_t id, Vector2 position) -> void {ecs_entities::build_chopping_board(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_dining_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_espresso_station(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_mini_fridge(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_oven(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_schmoov_brown_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_schmoov_cream_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_schmoov_green_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_schmoov_pink_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_schmoov_red_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_schmoov_yellow_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_steel_food_counter(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_stove(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_test_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_blue(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_green(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_orange(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_tiled_table_red(id, position);},
+                [](size_t id, Vector2 position) -> void {ecs_entities::build_wooden_food_counter(id, position);}
             }){
 
             }
@@ -136,58 +150,59 @@ namespace factories{
             AND TODO: REPLCAE THE LASAGNA CALLS WITH THE ACTUAL CALLS WHEN THE FOOD IS DRAWN
         */
         food_sprite_builders_({
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_espresso_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_bird_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_blueberries_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_bone_biscuits_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_bucket_of_pizzels_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_bunnings_snag_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_butter_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_carbonara_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_charpoocherie_board_sprite();},
             []() -> sprite::sprite {return sprite_builders::build_cutlets_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_mutton_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_muttoff_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_prozac_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
             []() -> sprite::sprite {return sprite_builders::build_escargot_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_tiger_pie_sprite();},
-            []() -> sprite::sprite {return sprite_builders::build_sandvich_sprite();}  
+            []() -> sprite::sprite {return sprite_builders::build_espresso_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_fish_and_a_ricecake_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_haianese_chicken_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_lasagna_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_lemongrass_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_pandoro_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_pork_knuckles_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_prozac_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_pup_cup_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_puppardelle_ragu_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_risotto_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_sandvich_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_sausage_on_a_stick_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_shishamo_sprite();},
+            []() -> sprite::sprite {return sprite_builders::build_tiger_pie_sprite();}
         }),
         food_builders_({
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_lasagna(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_bone_biscuits(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_espresso(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_pup_cup(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_cutlets(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_boiled_chicken(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_risotto(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_carbonara(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_bird(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_sausage_on_a_stick(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_pork_knuckles(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_lemongrass(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_mutton(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_muttoff(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_prozac(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_charpoocherie_board(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_cheddar(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_parmigiano(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_shishamo(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_rabbit_foot(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_brisket_leftovers(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_steak_leftovers(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_escargot(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_tiger_pie(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_sandvich(id, position);}
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_bird(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_blueberries(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_bone_biscuits(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_bucket_of_pizzels(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_bunnings_snag(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_butter(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_carbonara(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_charpoocherie_board(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_cutlets(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_escargot(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_espresso(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_fish_and_a_ricecake(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_haianese_chicken(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_lasagna(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_lemongrass(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_pandoro(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_pork_knuckles(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_prozac(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_pup_cup(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_puppardelle_ragu(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_risotto(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_sandvich(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_sausage_on_a_stick(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_shishamo(id, position);},
+        [](size_t id, Vector2 position) -> void {ecs_entities::build_tiger_pie(id, position);}
+
         }){}
     private: // * methods and fields
         std::array<std::function<sprite::sprite()>, entity_config::foods_size> food_sprite_builders_;
@@ -212,15 +227,40 @@ namespace factories{
         decoration_factory()
         :decoration_builders_({
             [](size_t id, Vector2 position) -> void {ecs_entities::build_test_decoration(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_bone_temple(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_bottlebrush_tree(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_brother_may_i_have_some_oats(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_cherry_tomatoes(id, position);},
             [](size_t id, Vector2 position) -> void {ecs_entities::build_conversation_pit(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_gargoyle(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_pavlov(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_polish_cow(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_poker_table(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_dog_painting(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_ficus_lytra(id, position);},
-            [](size_t id, Vector2 position) -> void {ecs_entities::build_frangipani(id, position);},
             [](size_t id, Vector2 position) -> void {ecs_entities::build_daft_pug(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_dog_balloons(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_dog_painting(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_doggie_bags(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_eldritch_mushrooms(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_ficus_lytra(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_fire_hydrant_a(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_fire_hydrant_b(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_fire_hyrandt_c(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_frangipani(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_galahs(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_gargoyle(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_george_arr_arr_martin(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_husky_choir(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_koi_pond(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_lady_and_the_tramp(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_le_poisson_steve(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_monsterra(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_pavlov(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_pisa_dogs(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_poker_table(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_polish_cow(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_remy_skating(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_straw_cerberus(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_the_bone_throne(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_the_pawdcast(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_thinking_cat_statue(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_this_is_fine_dog(id, position);},
+            [](size_t id, Vector2 position) -> void {ecs_entities::build_tony_and_joe(id, position);}
         }){
 
         }

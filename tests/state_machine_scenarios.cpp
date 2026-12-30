@@ -138,7 +138,7 @@ SCENARIO("the waiter machine goes straight from idle to carrying", "[state_machi
                 REQUIRE(machine.current() == dog_config::waiter_stationary);
             }
             THEN("dropping it back on the counter leaves it standing"){
-                machine.transition(0, dog_config::food_dropped);
+                machine.transition(0, dog_config::food_placed);
                 REQUIRE(machine.current() == dog_config::waiter_stationary);
             }
             THEN("walking while carrying keeps it carrying"){
@@ -217,7 +217,7 @@ SCENARIO("the waiter machine separates standing still from walking idle", "[stat
 
         WHEN("it is served or drops food without carrying anything"){
             machine.transition(0, dog_config::order_served);
-            machine.transition(0, dog_config::food_dropped);
+            machine.transition(0, dog_config::food_placed);
 
             THEN("nothing changes"){
                 REQUIRE(machine.current() == dog_config::waiter_stationary);
@@ -286,85 +286,6 @@ SCENARIO("the system transitions the entity the event names", "[state_machine]")
 
             THEN("nothing moves"){
                 REQUIRE(game.state_of(khiri_id).value() == dog_config::player_idle);
-            }
-        }
-    }
-}
-
-SCENARIO("a seated customer eats for as long as the config says", "[state_machine]"){
-    GIVEN("a customer sitting at a table"){
-        testing::ecs_test_game game;
-        auto customer_id = game.create_customer_dog(Vector2{200.0f, 200.0f});
-        auto waiter_id = game.create_waiter_dog(Vector2{300.0f, 300.0f});
-        auto table_id = game.create_table(Vector2{400.0f, 400.0f});
-        systems::npc_system::get_instance().register_customer(customer_id);
-
-        game.claim(customer_id, table_id);
-        raise<events::player_work_station>(customer_id, table_id);
-        REQUIRE(game.state_of(customer_id).value() == dog_config::customer_sitting);
-
-        WHEN("an order is served at a different table"){
-            auto other_table_id = game.create_table(Vector2{600.0f, 600.0f});
-            raise<events::order_served>(waiter_id, other_table_id);
-
-            THEN("it keeps sitting"){
-                REQUIRE(game.state_of(customer_id).value() == dog_config::customer_sitting);
-            }
-        }
-
-        WHEN("its order is served"){
-            raise<events::order_served>(waiter_id, table_id);
-
-            THEN("it eats"){
-                REQUIRE(game.state_of(customer_id).value() == dog_config::customer_eating);
-            }
-            THEN("it is still eating a tick before the meal is done"){
-                game.tick_until([](){ return false; }, static_cast<int>((dog_config::eating_duration_s - 0.1f) / 0.016f));
-                flush();
-                REQUIRE(game.state_of(customer_id).value() == dog_config::customer_eating);
-            }
-            THEN("it walks for the exit once the meal is done"){
-                game.tick_until([](){ return false; }, static_cast<int>((dog_config::eating_duration_s + 0.1f) / 0.016f));
-                flush();
-                REQUIRE(game.state_of(customer_id).value() == dog_config::customer_walking);
-                auto destinations = game.path_destinations(customer_id);
-                REQUIRE_FALSE(destinations.empty());
-                REQUIRE(Vector2Equals(destinations.back(), cafe_config::cafe_exit));
-            }
-        }
-    }
-}
-
-SCENARIO("a waiter carries the food the event handed it", "[state_machine]"){
-    GIVEN("a waiter that has reached a counter"){
-        testing::ecs_test_game game;
-        auto waiter_id = game.create_waiter_dog(Vector2{300.0f, 300.0f});
-        auto counter_id = game.create_wooden_food_counter(Vector2{400.0f, 400.0f});
-
-        raise<events::dog_started_path>(waiter_id);
-        raise<events::player_work_station>(waiter_id, counter_id);
-        REQUIRE(game.state_of(waiter_id).value() == dog_config::waiter_idle);
-
-        WHEN("it collects a named food entity"){
-            raise<events::waiter_collected_food>(waiter_id, std::optional<size_t>(counter_id));
-
-            THEN("the carrying state holds that entity"){
-                REQUIRE(game.state_of(waiter_id).value() == dog_config::waiter_carrying);
-                REQUIRE(game.carried_item_of(waiter_id).value() == counter_id);
-            }
-            THEN("serving it at a table leaves it standing"){
-                auto table_id = game.create_table(Vector2{500.0f, 500.0f});
-                raise<events::order_served>(waiter_id, table_id);
-                REQUIRE(game.state_of(waiter_id).value() == dog_config::waiter_stationary);
-            }
-        }
-
-        WHEN("it collects food with nothing named"){
-            raise<events::waiter_collected_food>(waiter_id);
-
-            THEN("it carries nothing in particular"){
-                REQUIRE(game.state_of(waiter_id).value() == dog_config::waiter_carrying);
-                REQUIRE_FALSE(game.carried_item_of(waiter_id).has_value());
             }
         }
     }

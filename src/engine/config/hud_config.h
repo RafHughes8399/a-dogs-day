@@ -27,7 +27,6 @@ namespace hud_config{
         previous_page_button,
         next_page_button,
         inventory_category_button,
-        recipe_button,
         previous_recipe_button,
         next_recipe_button,
         button_kinds_size

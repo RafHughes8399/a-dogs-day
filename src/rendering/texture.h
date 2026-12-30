@@ -112,6 +112,7 @@ namespace textures{
         sam_and_max,
         gromit_plane,
         daft_pug,
+        blueberries,
         size
         // and so on
     };

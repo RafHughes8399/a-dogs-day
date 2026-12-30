@@ -99,8 +99,8 @@ sprite::sprite sprite_builders::build_decoration_sprite(size_t texture_id, const
     return build_sprite(textures::textures_.get_texture(static_cast<int>(texture_id), decoration_path),
         frame, std::move(animations), draw_position_offset);
 }
-sprite::sprite sprite_builders::build_conversation_pit(){
-    return sprite_builders::build_decoration_sprite(textures::conversation_pit, entity_config::conversation_pit_path, entity_config::conversation_pit_frame, {});
+sprite::sprite sprite_builders::build_bone_temple(){
+    return build_test_decoration_sprite(entity_config::bone_temple_frame);
 }
 sprite::sprite sprite_builders::build_javier_ceo(){
     return sprite_builders::build_decoration_sprite(textures::javier_ceo, entity_config::javier_ceo_path, entity_config::javier_ceo_frame, {});
@@ -111,72 +111,107 @@ sprite::sprite sprite_builders::build_sam_and_max(){
 sprite::sprite sprite_builders::build_gromit_plane(){
     return sprite_builders::build_decoration_sprite(textures::gromit_plane, entity_config::gromit_plane_path, entity_config::gromit_plane_frame, {});
 }
+sprite::sprite sprite_builders::build_bottlebrush_tree(){
+    return build_test_decoration_sprite(entity_config::bottlebrush_tree_frame);
+}
+sprite::sprite sprite_builders::build_brother_may_i_have_some_oats(){
+    return build_test_decoration_sprite(entity_config::brother_may_i_have_some_oats_frame);
+}
+sprite::sprite sprite_builders::build_cherry_tomatoes(){
+    return build_test_decoration_sprite(entity_config::cherry_tomatoes_frame);
+}
+sprite::sprite sprite_builders::build_conversation_pit(){
+    return sprite_builders::build_decoration_sprite(textures::conversation_pit, entity_config::conversation_pit_path, entity_config::conversation_pit_frame, {});
+}
 sprite::sprite sprite_builders::build_daft_pug(){
     return sprite_builders::build_decoration_sprite(textures::daft_pug, entity_config::daft_pug_path, entity_config::daft_pug_frame, {});
-}
-sprite::sprite sprite_builders::build_pavlov(){
-    return sprite_builders::build_decoration_sprite(textures::pavlov, entity_config::pavlov_path, entity_config::pavlov_frame, {});
-}
-sprite::sprite sprite_builders::build_polish_cow(){
-    return sprite_builders::build_decoration_sprite(textures::polish_cow, entity_config::polish_cow_path, entity_config::polish_cow_frame, {});
-}
-sprite::sprite sprite_builders::build_poker_table(){
-    return build_decoration_sprite(textures::poker_table, entity_config::poker_table_decoration_path, entity_config::poker_table_frame, {});
-}
-sprite::sprite sprite_builders::build_dog_painting(){
-    return build_decoration_sprite(textures::dog_painting, entity_config::dog_painting_decoration_path, entity_config::dog_painting_frame, {});
 }
 sprite::sprite sprite_builders:: build_ficus_lytra(){
     return build_decoration_sprite(textures::ficus_lytra, entity_config::ficus_lytra_decoration_path,  entity_config::ficus_lytra_frame, {});
 }
+sprite::sprite sprite_builders::build_dog_balloons(){
+    return build_test_decoration_sprite(entity_config::dog_balloons_frame);
+}
+sprite::sprite sprite_builders::build_dog_painting(){
+    return build_decoration_sprite(textures::dog_painting, entity_config::dog_painting_decoration_path, entity_config::dog_painting_frame, {});
+}
+sprite::sprite sprite_builders::build_doggie_bags(){
+    return build_test_decoration_sprite(entity_config::doggie_bags_frame);
+}
+sprite::sprite sprite_builders::build_eldritch_mushrooms(){
+    return build_test_decoration_sprite(entity_config::eldritch_mushrooms_frame);
+}
+sprite::sprite sprite_builders::build_fire_hydrant_a(){
+    return build_test_decoration_sprite(entity_config::fire_hydrant_a_frame);
+}
+sprite::sprite sprite_builders::build_fire_hydrant_b(){
+    return build_test_decoration_sprite(entity_config::fire_hydrant_b_frame);
+}
+sprite::sprite sprite_builders::build_fire_hydrant_c(){
+    return build_test_decoration_sprite(entity_config::fire_hydrant_c_frame);
+}
 sprite::sprite sprite_builders::build_frangipani(){
     return build_decoration_sprite(textures::frangipani, entity_config::frangipani_decoration_path, entity_config::frangipani_frame, {});
+}
+sprite::sprite sprite_builders::build_galahs(){
+    return build_test_decoration_sprite(entity_config::galahs_frame);
 }
 sprite::sprite sprite_builders::build_gargoyle(){
         return build_decoration_sprite(textures::gargoyle_void, entity_config::gargoyle_void_decoration_path, entity_config::gargoyle_decoration_frame, {});
 }
+sprite::sprite sprite_builders::build_george_arr_arr_martin(){
+    return build_test_decoration_sprite(entity_config::george_arr_arr_martin_frame);
+}
+sprite::sprite sprite_builders::build_husky_choir(){
+    return build_test_decoration_sprite(entity_config::husky_choir_frame);
+}
+sprite::sprite sprite_builders::build_koi_pond(){
+    return build_test_decoration_sprite(entity_config::koi_pond_frame);
+}
+sprite::sprite sprite_builders::build_lady_and_the_tramp(){
+    return build_test_decoration_sprite(entity_config::lady_and_the_tramp_frame);
+}
+sprite::sprite sprite_builders::build_le_poisson_steve(){
+    return build_test_decoration_sprite(entity_config::le_poisson_steve_frame);
+}
+sprite::sprite sprite_builders::build_monsterra(){
+    return build_test_decoration_sprite(entity_config::monsterra_frame);
+}
+sprite::sprite sprite_builders::build_pavlov(){
+    return sprite_builders::build_decoration_sprite(textures::pavlov, entity_config::pavlov_path, entity_config::pavlov_frame, {});
+}
+sprite::sprite sprite_builders::build_pisa_dogs(){
+    return build_test_decoration_sprite(entity_config::pisa_dogs_frame);
+}
+sprite::sprite sprite_builders::build_poker_table(){
+    return build_decoration_sprite(textures::poker_table, entity_config::poker_table_decoration_path, entity_config::poker_table_frame, {});
+}
+sprite::sprite sprite_builders::build_polish_cow(){
+    return sprite_builders::build_decoration_sprite(textures::polish_cow, entity_config::polish_cow_path, entity_config::polish_cow_frame, {});
+}
+sprite::sprite sprite_builders::build_remy_skating(){
+    return build_test_decoration_sprite(entity_config::remy_skating_frame);
+}
+sprite::sprite sprite_builders::build_straw_cerberus(){
+    return build_test_decoration_sprite(entity_config::straw_cerberus_frame);
+}
+sprite::sprite sprite_builders::build_the_bone_throne(){
+    return build_test_decoration_sprite(entity_config::the_bone_throne_frame);
+}
+sprite::sprite sprite_builders::build_the_pawdcast(){
+    return build_test_decoration_sprite(entity_config::the_pawdcast_frame);
+}
+sprite::sprite sprite_builders::build_thinking_cat_statue(){
+    return build_test_decoration_sprite(entity_config::thinking_cat_statue_frame);
+}
+sprite::sprite sprite_builders::build_this_is_fine_dog(){
+    return build_test_decoration_sprite(entity_config::this_is_fine_dog_frame);
+}
+sprite::sprite sprite_builders::build_tony_and_joe(){
+    return build_test_decoration_sprite(entity_config::tony_and_joe_frame);
+}
 sprite::sprite sprite_builders::build_table_sprite(){
     return build_test_decoration_sprite(entity_config::table_frame);
-}
-    sprite::sprite sprite_builders::build_dining_table_sprite(){
-        return build_decoration_sprite(textures::dining_table, entity_config::dining_table_station_path, entity_config::dining_table_frame, {});
-    }
-    sprite::sprite sprite_builders::build_tiled_table_sprite(){
-        return build_decoration_sprite(textures::tiled_table, entity_config::tiled_table_station_path, entity_config::tiled_table_frame, {});
-    }
-    sprite::sprite sprite_builders::build_test_table(){
-        return sprite_builders::build_decoration_sprite(textures::table_test, entity_config::tiled_table_test_path, entity_config::tiled_table_frame, {});
-    }
-    sprite::sprite sprite_builders::build_tiled_table_orange_sprite(){
-        return sprite_builders::build_decoration_sprite(textures::tiled_table_orange, entity_config::tiled_table_orange_path, entity_config::tiled_table_frame, {});
-    }
-    sprite::sprite sprite_builders::build_tiled_table_red_sprite(){
-        return sprite_builders::build_decoration_sprite(textures::tiled_table_red, entity_config::tiled_table_red_path, entity_config::tiled_table_frame, {});
-    }
-    sprite::sprite sprite_builders::build_tiled_table_green_sprite(){
-        return sprite_builders::build_decoration_sprite(textures::tiled_table_green, entity_config::tiled_table_green_path, entity_config::tiled_table_frame, {});
-    }
-    sprite::sprite sprite_builders::build_tiled_table_blue_sprite(){
-        return sprite_builders::build_decoration_sprite(textures::tiled_table_blue, entity_config::tiled_table_blue_path, entity_config::tiled_table_frame, {});
-    }
-
-    sprite::sprite sprite_builders::build_wooden_food_counter_sprite(){
-        return build_decoration_sprite(textures::wooden_food_counter, entity_config::food_counter_station_path, entity_config::food_counter_frame, {});
-    }
-sprite::sprite sprite_builders::build_dishwasher_sprite(){
-    return build_test_decoration_sprite(entity_config::dishwasher_frame);
-}
-sprite::sprite sprite_builders::build_stove_sprite(){
-    return build_decoration_sprite(textures::stove, entity_config::stove_station_path, entity_config::stove_frame, {});
-}
-sprite::sprite sprite_builders::build_oven_sprite(){
-    return build_decoration_sprite(textures::oven, entity_config::oven_station_path, entity_config::oven_frame, {});
-}
-sprite::sprite sprite_builders::build_espresso_station_sprite(){
-    return build_decoration_sprite(textures::espresso_station, entity_config::espresso_station_path, entity_config::espresso_station_frame, {});
-}
-sprite::sprite sprite_builders::build_mini_fridge_sprite(){
-    return build_decoration_sprite(textures::mini_fridge, entity_config::mini_fridge_station_path, entity_config::mini_fridge_frame, {});
 }
 sprite::sprite sprite_builders::build_bush_sprite(){
     return build_decoration_sprite(textures::bush, entity_config::bush_station_path, entity_config::bush_frame, {});
@@ -184,23 +219,84 @@ sprite::sprite sprite_builders::build_bush_sprite(){
 sprite::sprite sprite_builders::build_chopping_board_sprite(){
     return build_decoration_sprite(textures::chopping_board, entity_config::chopping_board_station_path, entity_config::chopping_board_frame, {});
 }
+    sprite::sprite sprite_builders::build_dining_table_sprite(){
+        return build_decoration_sprite(textures::dining_table, entity_config::dining_table_station_path, entity_config::dining_table_frame, {});
+    }
+sprite::sprite sprite_builders::build_espresso_station_sprite(){
+    return build_decoration_sprite(textures::espresso_station, entity_config::espresso_station_path, entity_config::espresso_station_frame, {});
+}
+sprite::sprite sprite_builders::build_mini_fridge_sprite(){
+    return build_decoration_sprite(textures::mini_fridge, entity_config::mini_fridge_station_path, entity_config::mini_fridge_frame, {});
+}
+sprite::sprite sprite_builders::build_oven_sprite(){
+    return build_decoration_sprite(textures::oven, entity_config::oven_station_path, entity_config::oven_frame, {});
+}
+sprite::sprite sprite_builders::build_schmoov_brown_table_sprite(){
+    return build_test_decoration_sprite(entity_config::schmoov_brown_table_frame);
+}
+
+sprite::sprite sprite_builders::build_schmoov_cream_table_sprite(){
+    return build_test_decoration_sprite(entity_config::schmoov_cream_table_frame);
+}
+sprite::sprite sprite_builders::build_schmoov_green_table_sprite(){
+    return build_test_decoration_sprite(entity_config::schmoov_green_table_frame);
+}
+sprite::sprite sprite_builders::build_schmoov_pink_table_sprite(){
+    return build_test_decoration_sprite(entity_config::schmoov_pink_table_frame);
+}
+sprite::sprite sprite_builders::build_schmoov_red_table_sprite(){
+    return build_test_decoration_sprite(entity_config::schmoov_red_table_frame);
+}
+sprite::sprite sprite_builders::build_schmoov_yellow_table_sprite(){
+    return build_test_decoration_sprite(entity_config::schmoov_yellow_table_frame);
+}
+sprite::sprite sprite_builders::build_steel_food_counter_sprite(){
+    return build_test_decoration_sprite(entity_config::steel_food_counter_frame);
+}
+sprite::sprite sprite_builders::build_stove_sprite(){
+    return build_decoration_sprite(textures::stove, entity_config::stove_station_path, entity_config::stove_frame, {});
+}
+    sprite::sprite sprite_builders::build_test_table(){
+        return sprite_builders::build_decoration_sprite(textures::table_test, entity_config::tiled_table_test_path, entity_config::tiled_table_frame, {});
+    }
+sprite::sprite sprite_builders::build_dishwasher_sprite(){
+    return build_test_decoration_sprite(entity_config::dishwasher_frame);
+}
+    sprite::sprite sprite_builders::build_tiled_table_sprite(){
+        return build_decoration_sprite(textures::tiled_table, entity_config::tiled_table_station_path, entity_config::tiled_table_frame, {});
+    }
+    sprite::sprite sprite_builders::build_tiled_table_blue_sprite(){
+        return sprite_builders::build_decoration_sprite(textures::tiled_table_blue, entity_config::tiled_table_blue_path, entity_config::tiled_table_frame, {});
+    }
+    sprite::sprite sprite_builders::build_tiled_table_green_sprite(){
+        return sprite_builders::build_decoration_sprite(textures::tiled_table_green, entity_config::tiled_table_green_path, entity_config::tiled_table_frame, {});
+    }
+    sprite::sprite sprite_builders::build_tiled_table_orange_sprite(){
+        return sprite_builders::build_decoration_sprite(textures::tiled_table_orange, entity_config::tiled_table_orange_path, entity_config::tiled_table_frame, {});
+    }
+    sprite::sprite sprite_builders::build_tiled_table_red_sprite(){
+        return sprite_builders::build_decoration_sprite(textures::tiled_table_red, entity_config::tiled_table_red_path, entity_config::tiled_table_frame, {});
+    }
+    sprite::sprite sprite_builders::build_wooden_food_counter_sprite(){
+        return build_decoration_sprite(textures::wooden_food_counter, entity_config::food_counter_station_path, entity_config::food_counter_frame, {});
+    }
  
 sprite::sprite sprite_builders::build_food_sprite(size_t texture_id, const char* food_path, Vector2 frame){
     return sprite::sprite(textures::textures_.get_texture(static_cast<int>(texture_id), food_path),
         animation_builders::build_food_animations(
             frame.x, frame.y));
 }
-sprite::sprite sprite_builders::build_lasagna_sprite(){
+sprite::sprite sprite_builders::build_bird_sprite(){
     return build_food_sprite(textures::lasagna,
         entity_config::lasagna_food_path, entity_config::food_frame);
 }
-sprite::sprite sprite_builders::build_espresso_sprite(){
-    return build_food_sprite(textures::espresso,
-        entity_config::espresso_food_path, entity_config::food_frame);
+sprite::sprite sprite_builders::build_blueberries_sprite(){
+    return build_food_sprite(textures::blueberries,
+        entity_config::blueberries_food_path, entity_config::food_frame);
 }
-sprite::sprite sprite_builders::build_cutlets_sprite(){
-    return build_food_sprite(textures::cutlets,
-        entity_config::cutlets_food_path, entity_config::food_frame);
+sprite::sprite sprite_builders::build_bone_biscuits_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
 }
 sprite::sprite sprite_builders::build_mutton_sprite(){
     return build_food_sprite(textures::mutton,
@@ -210,21 +306,93 @@ sprite::sprite sprite_builders::build_muttoff_sprite(){
     return build_food_sprite(textures::muttoff,
         entity_config::muttoff_food_path, entity_config::food_frame);
 }
-sprite::sprite sprite_builders::build_prozac_sprite(){
-    return build_food_sprite(textures::prozac,
-        entity_config::prozac_food_path, entity_config::food_frame);
+sprite::sprite sprite_builders::build_bucket_of_pizzels_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_bunnings_snag_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_butter_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_carbonara_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_charpoocherie_board_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_cutlets_sprite(){
+    return build_food_sprite(textures::cutlets,
+        entity_config::cutlets_food_path, entity_config::food_frame);
 }
 sprite::sprite sprite_builders::build_escargot_sprite(){
     return build_food_sprite(textures::escargot,
         entity_config::escargot_food_path, entity_config::food_frame);
 }
-sprite::sprite sprite_builders::build_tiger_pie_sprite(){
-    return build_food_sprite(textures::tiger_pie,
-        entity_config::tiger_pie_food_path, entity_config::food_frame);
+sprite::sprite sprite_builders::build_espresso_sprite(){
+    return build_food_sprite(textures::espresso,
+        entity_config::espresso_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_fish_and_a_ricecake_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_haianese_chicken_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_lasagna_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_lemongrass_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_pandoro_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_pork_knuckles_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_prozac_sprite(){
+    return build_food_sprite(textures::prozac,
+        entity_config::prozac_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_pup_cup_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_puppardelle_ragu_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_risotto_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
 }
 sprite::sprite sprite_builders::build_sandvich_sprite(){
     return build_food_sprite(textures::sandvich,
         entity_config::sandvich_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_sausage_on_a_stick_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_shishamo_sprite(){
+    return build_food_sprite(textures::lasagna,
+        entity_config::lasagna_food_path, entity_config::food_frame);
+}
+sprite::sprite sprite_builders::build_tiger_pie_sprite(){
+    return build_food_sprite(textures::tiger_pie,
+        entity_config::tiger_pie_food_path, entity_config::food_frame);
 }
 sprite::sprite sprite_builders::build_nine_corner_piece(){
     return build_sprite(textures::textures_.get_texture(textures::nine_sprite_corner, hud_config::nine_sprite_corner_path),
@@ -318,32 +486,65 @@ sprite::sprite sprite_builders::build_previous_page_button_sprite(){
 sprite::sprite sprite_builders::build_item_sprite(size_t category, size_t id){
     if(category == entity_config::station_category){
         switch(id){
-            case entity_config::stations::dining_table: return build_dining_table_sprite();
-            case entity_config::stations::tiled_table: return build_tiled_table_sprite();
-            case entity_config::stations::test_table: return build_test_table();
-            case entity_config::stations::tiled_table_orange: return build_tiled_table_orange_sprite();
-            case entity_config::stations::tiled_table_red: return build_tiled_table_red_sprite();
-            case entity_config::stations::tiled_table_green: return build_tiled_table_green_sprite();
-            case entity_config::stations::tiled_table_blue: return build_tiled_table_blue_sprite();
-            case entity_config::stations::wooden_food_counter: return build_wooden_food_counter_sprite();
-            case entity_config::stations::stove: return build_stove_sprite();
-            case entity_config::stations::oven: return build_oven_sprite();
-            case entity_config::stations::espresso_station: return build_espresso_station_sprite();
-            case entity_config::stations::mini_fridge: return build_mini_fridge_sprite();
             case entity_config::stations::bush: return build_bush_sprite();
             case entity_config::stations::chopping_board: return build_chopping_board_sprite();
+            case entity_config::stations::dining_table: return build_dining_table_sprite();
+            case entity_config::stations::espresso_station: return build_espresso_station_sprite();
+            case entity_config::stations::mini_fridge: return build_mini_fridge_sprite();
+            case entity_config::stations::oven: return build_oven_sprite();
+            case entity_config::stations::schmoov_brown_table: return build_schmoov_brown_table_sprite();
+            case entity_config::stations::schmoov_cream_table: return build_schmoov_cream_table_sprite();
+            case entity_config::stations::schmoov_green_table: return build_schmoov_green_table_sprite();
+            case entity_config::stations::schmoov_pink_table: return build_schmoov_pink_table_sprite();
+            case entity_config::stations::schmoov_red_table: return build_schmoov_red_table_sprite();
+            case entity_config::stations::schmoov_yellow_table: return build_schmoov_yellow_table_sprite();
+            case entity_config::stations::steel_food_counter: return build_steel_food_counter_sprite();
+            case entity_config::stations::stove: return build_stove_sprite();
+            case entity_config::stations::test_table: return build_test_table();
+            case entity_config::stations::tiled_table: return build_tiled_table_sprite();
+            case entity_config::stations::tiled_table_blue: return build_tiled_table_blue_sprite();
+            case entity_config::stations::tiled_table_green: return build_tiled_table_green_sprite();
+            case entity_config::stations::tiled_table_orange: return build_tiled_table_orange_sprite();
+            case entity_config::stations::tiled_table_red: return build_tiled_table_red_sprite();
+            case entity_config::stations::wooden_food_counter: return build_wooden_food_counter_sprite();
             default: return build_test_decoration_sprite(entity_config::test_decoration_frame);
         }
     }
     switch(id){
+        case entity_config::decorations::bone_temple: return build_bone_temple();
+        case entity_config::decorations::bottlebrush_tree: return build_bottlebrush_tree();
+        case entity_config::decorations::brother_may_i_have_some_oats: return build_brother_may_i_have_some_oats();
+        case entity_config::decorations::cherry_tomatoes: return build_cherry_tomatoes();
         case entity_config::decorations::conversation_pit: return build_conversation_pit();
-        case entity_config::decorations::gargoyle: return build_gargoyle();
-        case entity_config::decorations::pavlov: return build_pavlov();
-        case entity_config::decorations::polish_cow: return build_polish_cow();
-        case entity_config::decorations::poker_table: return build_poker_table();
+        case entity_config::decorations::daft_pug: return build_daft_pug();
+        case entity_config::decorations::dog_balloons: return build_dog_balloons();
         case entity_config::decorations::dog_painting: return build_dog_painting();
+        case entity_config::decorations::doggie_bags: return build_doggie_bags();
+        case entity_config::decorations::eldritch_mushrooms: return build_eldritch_mushrooms();
         case entity_config::decorations::ficus_lytra: return build_ficus_lytra();
+        case entity_config::decorations::fire_hydrant_a: return build_fire_hydrant_a();
+        case entity_config::decorations::fire_hydrant_b: return build_fire_hydrant_b();
+        case entity_config::decorations::fire_hyrandt_c: return build_fire_hydrant_c();
         case entity_config::decorations::frangipani: return build_frangipani();
+        case entity_config::decorations::galahs: return build_galahs();
+        case entity_config::decorations::gargoyle: return build_gargoyle();
+        case entity_config::decorations::george_arr_arr_martin: return build_george_arr_arr_martin();
+        case entity_config::decorations::husky_choir: return build_husky_choir();
+        case entity_config::decorations::koi_pond: return build_koi_pond();
+        case entity_config::decorations::lady_and_the_tramp: return build_lady_and_the_tramp();
+        case entity_config::decorations::le_poisson_steve: return build_le_poisson_steve();
+        case entity_config::decorations::monsterra: return build_monsterra();
+        case entity_config::decorations::pavlov: return build_pavlov();
+        case entity_config::decorations::pisa_dogs: return build_pisa_dogs();
+        case entity_config::decorations::poker_table: return build_poker_table();
+        case entity_config::decorations::polish_cow: return build_polish_cow();
+        case entity_config::decorations::remy_skating: return build_remy_skating();
+        case entity_config::decorations::straw_cerberus: return build_straw_cerberus();
+        case entity_config::decorations::the_bone_throne: return build_the_bone_throne();
+        case entity_config::decorations::the_pawdcast: return build_the_pawdcast();
+        case entity_config::decorations::thinking_cat_statue: return build_thinking_cat_statue();
+        case entity_config::decorations::this_is_fine_dog: return build_this_is_fine_dog();
+        case entity_config::decorations::tony_and_joe: return build_tony_and_joe();
         default: return build_test_decoration_sprite(entity_config::test_decoration_frame);
     }
 }

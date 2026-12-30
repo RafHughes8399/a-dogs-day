@@ -32,7 +32,7 @@ namespace dog_config{
         player_work_station = events::ids::player_work_station_id,
         interaction_finished = events::ids::interaction_finished_id,
         order_served = events::ids::order_served_id,
-        food_dropped = events::ids::food_dropped_id,
+        food_placed = events::ids::food_placed_id,
         food_collected = events::ids::waiter_collected_food_id,
         meal_finished = events::ids::customer_finished_meal_id,
         customer_leaving = events::ids::customer_left

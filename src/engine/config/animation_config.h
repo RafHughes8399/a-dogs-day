@@ -149,10 +149,8 @@ namespace animation_config{
     inline const int greyscale_row = 3; 
     // * FOOD ANIMATIONS * //
     inline const int food_animations  = 2;
+    inline const int being_eaten_row = 1;
     inline const int food_eaten_frames = 4;
     inline const int food_eaten_speed = dog_config::eating_duration_s / food_eaten_frames;
-    inline const int eaten_row = 1;
-    inline const int finished_row = 1;
-    inline const int finished_frames = 1;
 }
 #endif

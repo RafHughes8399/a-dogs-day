@@ -16,13 +16,24 @@ namespace state_machine_config{
 
 
     enum button_states{
-        enabled = 0,
-        disabled,
+        disabled = 0,
+        enabled,
+        hover,
         button_states_size
     };
     enum button_state_transitions{
+        button_disabled = events::ids::button_disabled_id,
         button_enabled = events::ids::button_enabled_id,
-        button_disabled = events::ids::button_disabled_id
+        button_hover = events::ids::button_hover_id,
+    };
+
+    enum food_states{
+        base = 0,
+        being_eaten,
+        food_states_size
+    };
+    enum food_state_transitions{
+        started_eating = events::ids::order_served_id,
     };
 }
 #endif

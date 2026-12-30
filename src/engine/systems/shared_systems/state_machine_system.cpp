@@ -1,5 +1,7 @@
 #include "config/config.h"
+#include "config/game_config.h"
 #include "events_interface.h"
+#include <algorithm>
 #include <memory>
 #include "config/state_machine_config.h"
 #include "dog_events.h"
@@ -15,6 +17,19 @@ void systems::state_machine_system::on_button_disabled(const events::button_disa
 }
 void systems::state_machine_system::on_button_enabled(const events::button_enabled& event){
     transition(event.get_button_id(), state_machine_config::button_state_transitions::button_enabled);
+}
+void systems::state_machine_system::on_button_hover(const events::button_hover& event){
+    int unhover_button = event.get_unhovered_button_id();
+    int hover_button = event.get_hovered_button_id();
+    
+    // current hover transition it to hover
+    if(hover_button != game_config::empty_entity){
+        transition(static_cast<size_t>(hover_button), event.get_static_type());
+    }
+    if(unhover_button != game_config::empty_entity){
+        transition(static_cast<size_t>(unhover_button), event.get_static_type());
+    }
+    return;  
 }
 void systems::state_machine_system::on_collected_food(const events::waiter_collected_food& event){
     transition(event.get_waiter_id(), dog_config::food_collected, event.get_food_id());
@@ -34,8 +49,8 @@ void systems::state_machine_system::on_customer_left(const events::customer_dog_
 void systems::state_machine_system::on_finished_meal(const events::customer_finished_meal& event){
     transition(event.get_customer_id(), dog_config::meal_finished);
 }
-void systems::state_machine_system::on_food_dropped(const events::food_dropped& event){
-    transition(event.get_waiter_id(), dog_config::food_dropped);
+void systems::state_machine_system::on_food_placed(const events::food_placed& event){
+    transition(event.get_waiter_id(), dog_config::food_placed);
 }
 void systems::state_machine_system::on_interaction_finished(const events::interaction_finished& event){
     debug::log("[state_machine_system::on_interaction_finished] CLEANUP - interactor: "
@@ -50,23 +65,16 @@ void systems::state_machine_system::on_interaction_finished(const events::intera
         return;
     }
     transition(event.get_interactee_id(), state_machine_config::player_disengaged);
-    // TODO extract the element checks to a button helper
-    if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
-        for(auto element : hud->get_elements()){
-            transition(element, state_machine_config::button_state_transitions::button_enabled);
-            
-        }
-    }
+    transition_buttons(event.get_interactee_id(), state_machine_config::button_state_transitions::button_enabled);
 }
 void systems::state_machine_system::on_interaction_started(const events::interaction_started& event){
-    if(auto hud = component_managers::hud_manager_.get_component(event.get_interactee_id())){
-        for(auto element : hud->get_elements()){
-            transition(element, state_machine_config::button_state_transitions::button_disabled);
-        }
-    }
+    transition_buttons(event.get_interactee_id(), state_machine_config::button_state_transitions::button_disabled);
 }
 void systems::state_machine_system::on_order_served(const events::order_served& event){
-    transition(event.get_waiter_id(), dog_config::order_served);
+    // transition the cusomter and the food 
+    transition(event.get_customer_id(), dog_config::order_served);
+    transition(event.get_food_id(), dog_config::order_served);
+
 }
 void systems::state_machine_system::on_player_work_station(const events::player_work_station& event){
     debug::log("[state_machine_system::on_player_work_station] START - interactor: "
@@ -76,7 +84,6 @@ void systems::state_machine_system::on_player_work_station(const events::player_
     transition(event.get_station_id(), state_machine_config::player_engaged);
 }
 
-// //fewfnio
 void systems::state_machine_system::on_started_path(const events::dog_started_path& event){
     transition(event.get_id(), dog_config::path_created);
 }
@@ -114,4 +121,13 @@ void systems::state_machine_system::update(float delta){
     for(auto& [entity, component] : component_managers::entity_state_machine_manager_){
         component.get_machine().update(entity, delta);
     }
+}
+
+
+void systems::state_machine_system::transition_buttons(size_t entity, size_t transition_id){
+    auto hud_cmp = component_managers::hud_manager_.get_component(entity);
+    if(not hud_cmp){return;}
+    std::for_each(hud_cmp->get_elements().begin(), hud_cmp->get_elements().end(), [this, transition_id] (auto& hud_element) -> void{
+        transition(hud_element, transition_id);
+    });
 }

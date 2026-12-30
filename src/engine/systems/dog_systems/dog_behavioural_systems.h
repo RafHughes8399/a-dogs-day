@@ -52,7 +52,7 @@ namespace dbs {
             }
             ~customer_table_system(){
                 event_interface::unsubscribe<events::customer_finished_meal>(customer_finished_meal_handler_);
-                event_interface::unsubscribe<events::order_served>(order_served_handler_);
+                event_interface::unsubscribe<events::food_placed>(food_placed_handler_);
                 event_interface::unsubscribe<events::table_created>(table_created_handler_);
                 event_interface::unsubscribe<events::table_destroyed>(table_destroyed_handler_);
             }
@@ -62,6 +62,7 @@ namespace dbs {
             customer_table_system& operator=(customer_table_system&& other) = delete;
         public: // * methods
             bool customer_on_footpath(size_t customer);
+            bool find_table(size_t table_id);
             bool free_tables();
             bool holds_reservation(size_t customer_id) const;
             int pick_customer();
@@ -77,7 +78,7 @@ namespace dbs {
             void customer_cleanup();
             void destroy_customer_dog(size_t id);
             void on_customer_finished_meal(const events::customer_finished_meal& event);
-            void on_order_served(const events::order_served& event);
+            void on_food_placed(const events::food_placed& event);
             void on_table_created(const events::table_created& event);
             void on_table_destroyed(const events::table_destroyed& event);
             void register_customer(size_t id);
@@ -106,11 +107,11 @@ namespace dbs {
             customer_table_system()
             : tables_({}), customers_({}), 
             customer_finished_meal_handler_([this](const events::customer_finished_meal& event) -> void {on_customer_finished_meal(event);}),
-            order_served_handler_([this](const events::order_served& event) -> void { on_order_served(event);}),
+            food_placed_handler_([this](const events::food_placed& event) -> void { on_food_placed(event);}),
             table_created_handler_([this](const events::table_created& event) -> void { on_table_created(event);}),
             table_destroyed_handler_([this](const events::table_destroyed& event) -> void { on_table_destroyed(event);}){
                 event_interface::subscribe<events::customer_finished_meal>(customer_finished_meal_handler_);
-                event_interface::subscribe<events::order_served>(order_served_handler_);
+                event_interface::subscribe<events::food_placed>(food_placed_handler_);
                 event_interface::subscribe<events::table_created>(table_created_handler_);
                 event_interface::subscribe<events::table_destroyed>(table_destroyed_handler_);
             }
@@ -122,7 +123,7 @@ namespace dbs {
 
             // * handlers *
             events::event_handler<events::customer_finished_meal> customer_finished_meal_handler_; 
-            events::event_handler<events::order_served> order_served_handler_;
+            events::event_handler<events::food_placed> food_placed_handler_;
             events::event_handler<events::table_created> table_created_handler_;
             events::event_handler<events::table_destroyed> table_destroyed_handler_;
     };
